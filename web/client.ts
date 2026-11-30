@@ -32,6 +32,7 @@ import {
 } from '../src/tablets.js';
 import { MintFlow, type MintDeps, type MintView } from '../src/mintFlow.js';
 import { UPLOAD, uploadAuthMessage } from '../src/uploadAuth.js';
+import { renderTabletPng, renderTabletRgb, setTabletSlabPng, TABLET_TEMPLATE } from '../src/tabletTemplate.js';
 import { initWalletUi } from './walletUi.js';
 
 type PageInfo = { page: 'gallery' | 'tablet' | 'publish'; id?: number; blobUpload?: boolean };
@@ -741,7 +742,84 @@ async function onUpload(file: File, kind: 'publish' | 'edit' = 'publish') {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// tablet template (deterministic carved slab)
+// ---------------------------------------------------------------------------
+
+let templateReady = false;
+let templateTimer: ReturnType<typeof setTimeout> | 0 = 0;
+
+async function loadTabletTemplate() {
+  try {
+    const res = await fetch('/tablet-template/slab.png');
+    if (!res.ok) throw new Error('Could not load the tablet template.');
+    setTabletSlabPng(new Uint8Array(await res.arrayBuffer()));
+    templateReady = true;
+    refreshTemplatePreview('publish');
+    refreshTemplatePreview('edit');
+  } catch {
+    const n = $('templateNote');
+    if (n) n.textContent = 'The tablet template could not be loaded. You can still upload or paste an image.';
+  }
+}
+
+function prophecyText(kind: 'publish' | 'edit'): string {
+  return ($<HTMLTextAreaElement>(kind === 'publish' ? 'prophecyText' : 'editProphecyText')?.value || '');
+}
+
+function refreshTemplatePreview(kind: 'publish' | 'edit') {
+  const canvas = $<HTMLCanvasElement>(kind === 'publish' ? 'templatePreviewCanvas' : 'editTemplatePreviewCanvas');
+  const wrap = $(kind === 'publish' ? 'templatePreview' : 'editTemplatePreview');
+  const btn = $<HTMLButtonElement>(kind === 'publish' ? 'useTemplateBtn' : 'editUseTemplateBtn');
+  if (!canvas || !wrap) return;
+  if (!templateReady) {
+    if (btn) btn.disabled = true;
+    return;
+  }
+  try {
+    const w = TABLET_TEMPLATE.width;
+    const h = TABLET_TEMPLATE.height;
+    const rgb = renderTabletRgb(prophecyText(kind));
+    const rgba = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0, j = 0; i < rgb.length; i += 3, j += 4) {
+      rgba[j] = rgb[i];
+      rgba[j + 1] = rgb[i + 1];
+      rgba[j + 2] = rgb[i + 2];
+      rgba[j + 3] = 255;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('No canvas.');
+    ctx.putImageData(new ImageData(rgba, w, h), 0, 0);
+    wrap.style.display = 'block';
+    if (btn) btn.disabled = !prophecyText(kind).trim();
+  } catch {
+    if (btn) btn.disabled = true;
+  }
+}
+
+function scheduleTemplatePreview(kind: 'publish' | 'edit') {
+  if (templateTimer) clearTimeout(templateTimer);
+  templateTimer = setTimeout(() => refreshTemplatePreview(kind), 160);
+}
+
+async function useTemplateImage(kind: 'publish' | 'edit') {
+  const msg = $(kind === 'publish' ? 'publishMsg' : 'updateMsg');
+  const text = prophecyText(kind).trim();
+  if (!text) return showMsg(msg, 'bad', 'Type the prophecy that goes on the tablet first.');
+  if (!templateReady) return showMsg(msg, 'bad', 'The tablet template is still loading. Try again in a moment.');
+  try {
+    const png = renderTabletPng(text);
+    const slot = uploadSlot(kind);
+    const file = new File([png.slice()], slot ? `prophecy-${slot}.png` : 'prophecy-tablet.png', { type: 'image/png' });
+    await onUpload(file, kind);
+  } catch (e) {
+    showMsg(msg, 'bad', 'Could not build the tablet image: ' + esc(explain(e)));
+  }
+}
+
 function bootPublish() {
+
   $('switchBtn')?.addEventListener('click', async () => {
     await switchToBase();
     await onWalletChanged();
@@ -764,6 +842,11 @@ function bootPublish() {
     const f = (e.target as HTMLInputElement).files?.[0];
     if (f) void onUpload(f);
   });
+  $('prophecyText')?.addEventListener('input', () => scheduleTemplatePreview('publish'));
+  $('editProphecyText')?.addEventListener('input', () => scheduleTemplatePreview('edit'));
+  $('useTemplateBtn')?.addEventListener('click', () => void useTemplateImage('publish'));
+  $('editUseTemplateBtn')?.addEventListener('click', () => void useTemplateImage('edit'));
+  void loadTabletTemplate();
 }
 
 // ---------------------------------------------------------------------------

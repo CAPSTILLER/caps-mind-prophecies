@@ -1,0 +1,12 @@
+tablet-v1 assets for the prophecy tablet template.
+
+slab.png
+  The blue stone slab from CAPs Mind Prophecy Tablet #1, with the carved
+  text removed so every new tablet shares the same stone, white inlay
+  and framing. Size 1022×453, including a 1px AA fringe around the
+  1020×451 slab.
+
+montserrat-bold.json
+  Outline and kerning data derived from Montserrat Bold (SIL Open Font
+  License 1.1). See OFL.txt in this folder. The live renderer does not
+  load the original .ttf; it uses this JSON so output is deterministic.

@@ -1,11 +1,11 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __esm = (fn, res, err) => function __init() {
-  if (err) throw err[0];
+var __esm = (fn, res, err2) => function __init() {
+  if (err2) throw err2[0];
   try {
     return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
   } catch (e) {
-    throw err = [e], e;
+    throw err2 = [e], e;
   }
 };
 var __export = (target, all) => {
@@ -100,10 +100,10 @@ function formatAbiParameter(abiParameter) {
   if (tupleRegex.test(abiParameter.type) && "components" in abiParameter) {
     type = "(";
     const length = abiParameter.components.length;
-    for (let i = 0; i < length; i++) {
-      const component = abiParameter.components[i];
+    for (let i2 = 0; i2 < length; i2++) {
+      const component = abiParameter.components[i2];
       type += formatAbiParameter(component);
-      if (i < length - 1)
+      if (i2 < length - 1)
         type += ", ";
     }
     const result = execTyped(tupleRegex, abiParameter.type);
@@ -131,10 +131,10 @@ var init_formatAbiParameter = __esm({
 function formatAbiParameters(abiParameters) {
   let params = "";
   const length = abiParameters.length;
-  for (let i = 0; i < length; i++) {
-    const abiParameter = abiParameters[i];
+  for (let i2 = 0; i2 < length; i2++) {
+    const abiParameter = abiParameters[i2];
     params += formatAbiParameter(abiParameter);
-    if (i !== length - 1)
+    if (i2 !== length - 1)
       params += ", ";
   }
   return params;
@@ -575,8 +575,8 @@ function parseFunctionSignature(signature, structs = {}) {
   const inputParams = splitParameters(match.parameters);
   const inputs = [];
   const inputLength = inputParams.length;
-  for (let i = 0; i < inputLength; i++) {
-    inputs.push(parseAbiParameter(inputParams[i], {
+  for (let i2 = 0; i2 < inputLength; i2++) {
+    inputs.push(parseAbiParameter(inputParams[i2], {
       modifiers: functionModifiers,
       structs,
       type: "function"
@@ -586,8 +586,8 @@ function parseFunctionSignature(signature, structs = {}) {
   if (match.returns) {
     const outputParams = splitParameters(match.returns);
     const outputLength = outputParams.length;
-    for (let i = 0; i < outputLength; i++) {
-      outputs.push(parseAbiParameter(outputParams[i], {
+    for (let i2 = 0; i2 < outputLength; i2++) {
+      outputs.push(parseAbiParameter(outputParams[i2], {
         modifiers: functionModifiers,
         structs,
         type: "function"
@@ -609,8 +609,8 @@ function parseEventSignature(signature, structs = {}) {
   const params = splitParameters(match.parameters);
   const abiParameters = [];
   const length = params.length;
-  for (let i = 0; i < length; i++)
-    abiParameters.push(parseAbiParameter(params[i], {
+  for (let i2 = 0; i2 < length; i2++)
+    abiParameters.push(parseAbiParameter(params[i2], {
       modifiers: eventModifiers,
       structs,
       type: "event"
@@ -624,8 +624,8 @@ function parseErrorSignature(signature, structs = {}) {
   const params = splitParameters(match.parameters);
   const abiParameters = [];
   const length = params.length;
-  for (let i = 0; i < length; i++)
-    abiParameters.push(parseAbiParameter(params[i], { structs, type: "error" }));
+  for (let i2 = 0; i2 < length; i2++)
+    abiParameters.push(parseAbiParameter(params[i2], { structs, type: "error" }));
   return { name: match.name, type: "error", inputs: abiParameters };
 }
 function parseConstructorSignature(signature, structs = {}) {
@@ -635,8 +635,8 @@ function parseConstructorSignature(signature, structs = {}) {
   const params = splitParameters(match.parameters);
   const abiParameters = [];
   const length = params.length;
-  for (let i = 0; i < length; i++)
-    abiParameters.push(parseAbiParameter(params[i], { structs, type: "constructor" }));
+  for (let i2 = 0; i2 < length; i2++)
+    abiParameters.push(parseAbiParameter(params[i2], { structs, type: "constructor" }));
   return {
     type: "constructor",
     stateMutability: match.stateMutability ?? "nonpayable",
@@ -672,8 +672,8 @@ function parseAbiParameter(param, options) {
     const params = splitParameters(match.type);
     const components_ = [];
     const length = params.length;
-    for (let i = 0; i < length; i++) {
-      components_.push(parseAbiParameter(params[i], { structs }));
+    for (let i2 = 0; i2 < length; i2++) {
+      components_.push(parseAbiParameter(params[i2], { structs }));
     }
     components = { components: components_ };
   } else if (match.type in structs) {
@@ -713,9 +713,9 @@ function parseAbiParameter(param, options) {
 }
 function splitParameters(params, result = [], current = "", depth = 0) {
   const length = params.trim().length;
-  for (let i = 0; i < length; i++) {
-    const char = params[i];
-    const tail = params.slice(i + 1);
+  for (let i2 = 0; i2 < length; i2++) {
+    const char = params[i2];
+    const tail = params.slice(i2 + 1);
     switch (char) {
       case ",":
         return depth === 0 ? splitParameters(tail, [...result, current.trim()]) : splitParameters(tail, result, `${current}${char}`, depth);
@@ -764,8 +764,8 @@ var init_utils = __esm({
 function parseStructs(signatures) {
   const shallowStructs = {};
   const signaturesLength = signatures.length;
-  for (let i = 0; i < signaturesLength; i++) {
-    const signature = signatures[i];
+  for (let i2 = 0; i2 < signaturesLength; i2++) {
+    const signature = signatures[i2];
     if (!isStructSignature(signature))
       continue;
     const match = execStructSignature(signature);
@@ -791,8 +791,8 @@ function parseStructs(signatures) {
   const resolvedStructs = {};
   const entries = Object.entries(shallowStructs);
   const entriesLength = entries.length;
-  for (let i = 0; i < entriesLength; i++) {
-    const [name, parameters] = entries[i];
+  for (let i2 = 0; i2 < entriesLength; i2++) {
+    const [name, parameters] = entries[i2];
     resolvedStructs[name] = resolveStructs(parameters, shallowStructs);
   }
   return resolvedStructs;
@@ -800,8 +800,8 @@ function parseStructs(signatures) {
 function resolveStructs(abiParameters = [], structs = {}, ancestors = /* @__PURE__ */ new Set()) {
   const components = [];
   const length = abiParameters.length;
-  for (let i = 0; i < length; i++) {
-    const abiParameter = abiParameters[i];
+  for (let i2 = 0; i2 < length; i2++) {
+    const abiParameter = abiParameters[i2];
     const isTuple = isTupleRegex.test(abiParameter.type);
     if (isTuple)
       components.push(abiParameter);
@@ -847,8 +847,8 @@ function parseAbi(signatures) {
   const structs = parseStructs(signatures);
   const abi2 = [];
   const length = signatures.length;
-  for (let i = 0; i < length; i++) {
-    const signature = signatures[i];
+  for (let i2 = 0; i2 < length; i2++) {
+    const signature = signatures[i2];
     if (isStructSignature(signature))
       continue;
     abi2.push(parseSignature(signature, structs));
@@ -871,8 +871,8 @@ function parseAbiItem(signature) {
   else {
     const structs = parseStructs(signature);
     const length = signature.length;
-    for (let i = 0; i < length; i++) {
-      const signature_ = signature[i];
+    for (let i2 = 0; i2 < length; i2++) {
+      const signature_ = signature[i2];
       if (isStructSignature(signature_))
         continue;
       abiItem = parseSignature(signature_, structs);
@@ -898,14 +898,14 @@ function parseAbiParameters(params) {
   if (typeof params === "string") {
     const parameters = splitParameters(params);
     const length = parameters.length;
-    for (let i = 0; i < length; i++) {
-      abiParameters.push(parseAbiParameter(parameters[i], { modifiers }));
+    for (let i2 = 0; i2 < length; i2++) {
+      abiParameters.push(parseAbiParameter(parameters[i2], { modifiers }));
     }
   } else {
     const structs = parseStructs(params);
     const length = params.length;
-    for (let i = 0; i < length; i++) {
-      const signature = params[i];
+    for (let i2 = 0; i2 < length; i2++) {
+      const signature = params[i2];
       if (isStructSignature(signature))
         continue;
       const parameters = splitParameters(signature);
@@ -997,12 +997,12 @@ var init_version2 = __esm({
 });
 
 // node_modules/viem/_esm/errors/base.js
-function walk(err, fn) {
-  if (fn?.(err))
-    return err;
-  if (err && typeof err === "object" && "cause" in err && err.cause !== void 0)
-    return walk(err.cause, fn);
-  return fn ? null : err;
+function walk(err2, fn) {
+  if (fn?.(err2))
+    return err2;
+  if (err2 && typeof err2 === "object" && "cause" in err2 && err2.cause !== void 0)
+    return walk(err2.cause, fn);
+  return fn ? null : err2;
 }
 var errorConfig, BaseError2;
 var init_base = __esm({
@@ -1288,10 +1288,10 @@ var init_abi = __esm({
       }
     };
     AbiItemAmbiguityError = class extends BaseError2 {
-      constructor(x, y) {
+      constructor(x2, y) {
         super("Found ambiguous types in overloaded ABI items.", {
           metaMessages: [
-            `\`${x.type}\` in \`${formatAbiItem2(x.abiItem)}\`, and`,
+            `\`${x2.type}\` in \`${formatAbiItem2(x2.abiItem)}\`, and`,
             `\`${y.type}\` in \`${formatAbiItem2(y.abiItem)}\``,
             "",
             "These types encode differently and cannot be distinguished at runtime.",
@@ -1448,9 +1448,9 @@ function padBytes(bytes, { dir, size: size5 = 32 } = {}) {
       type: "bytes"
     });
   const paddedBytes = new Uint8Array(size5);
-  for (let i = 0; i < size5; i++) {
+  for (let i2 = 0; i2 < size5; i2++) {
     const padEnd = dir === "right";
-    paddedBytes[padEnd ? i : size5 - i - 1] = bytes[padEnd ? i : bytes.length - i - 1];
+    paddedBytes[padEnd ? i2 : size5 - i2 - 1] = bytes[padEnd ? i2 : bytes.length - i2 - 1];
   }
   return paddedBytes;
 }
@@ -1466,8 +1466,8 @@ var init_encoding = __esm({
   "node_modules/viem/_esm/errors/encoding.js"() {
     init_base();
     IntegerOutOfRangeError = class extends BaseError2 {
-      constructor({ max, min, signed, size: size5, value }) {
-        super(`Number "${value}" is not in safe ${size5 ? `${size5 * 8}-bit ${signed ? "signed" : "unsigned"} ` : ""}integer range ${max ? `(${min} to ${max})` : `(above ${min})`}`, { name: "IntegerOutOfRangeError" });
+      constructor({ max: max2, min, signed, size: size5, value }) {
+        super(`Number "${value}" is not in safe ${size5 ? `${size5 * 8}-bit ${signed ? "signed" : "unsigned"} ` : ""}integer range ${max2 ? `(${min} to ${max2})` : `(above ${min})`}`, { name: "IntegerOutOfRangeError" });
       }
     };
     InvalidBytesBooleanError = class extends BaseError2 {
@@ -1494,8 +1494,8 @@ var init_encoding = __esm({
 function trim(hexOrBytes, { dir = "left" } = {}) {
   let data = typeof hexOrBytes === "string" ? hexOrBytes.replace("0x", "") : hexOrBytes;
   let sliceLength = 0;
-  for (let i = 0; i < data.length - 1; i++) {
-    if (data[dir === "left" ? i : data.length - i - 1].toString() === "0")
+  for (let i2 = 0; i2 < data.length - 1; i2++) {
+    if (data[dir === "left" ? i2 : data.length - i2 - 1].toString() === "0")
       sliceLength++;
     else
       break;
@@ -1529,8 +1529,8 @@ function hexToBigInt(hex, opts = {}) {
   if (!signed)
     return value;
   const size5 = Math.ceil((hex.length - 2) / 2);
-  const max = (1n << BigInt(size5) * 8n - 1n) - 1n;
-  if (value <= max)
+  const max2 = (1n << BigInt(size5) * 8n - 1n) - 1n;
+  if (value <= max2)
     return value;
   return value - BigInt(`0x${"f".padStart(size5 * 2, "f")}`) - 1n;
 }
@@ -1588,8 +1588,8 @@ function boolToHex(value, opts = {}) {
 }
 function bytesToHex(value, opts = {}) {
   let string = "";
-  for (let i = 0; i < value.length; i++) {
-    string += hexes[value[i]];
+  for (let i2 = 0; i2 < value.length; i2++) {
+    string += hexes[value[i2]];
   }
   const hex = `0x${string}`;
   if (typeof opts.size === "number") {
@@ -1636,7 +1636,7 @@ var init_toHex = __esm({
     init_encoding();
     init_pad();
     init_fromHex();
-    hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i) => i.toString(16).padStart(2, "0"));
+    hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i2) => i2.toString(16).padStart(2, "0"));
     encoder = /* @__PURE__ */ new TextEncoder();
   }
 });
@@ -1732,9 +1732,9 @@ function split(lst, le = false) {
   const len = lst.length;
   let Ah = new Uint32Array(len);
   let Al = new Uint32Array(len);
-  for (let i = 0; i < len; i++) {
-    const { h, l } = fromBig(lst[i], le);
-    [Ah[i], Al[i]] = [h, l];
+  for (let i2 = 0; i2 < len; i2++) {
+    const { h, l } = fromBig(lst[i2], le);
+    [Ah[i2], Al[i2]] = [h, l];
   }
   return [Ah, Al];
 }
@@ -1795,8 +1795,8 @@ function u32(arr) {
   return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
 }
 function clean(...arrays) {
-  for (let i = 0; i < arrays.length; i++) {
-    arrays[i].fill(0);
+  for (let i2 = 0; i2 < arrays.length; i2++) {
+    arrays[i2].fill(0);
   }
 }
 function createView(arr) {
@@ -1809,8 +1809,8 @@ function byteSwap(word) {
   return word << 24 & 4278190080 | word << 8 & 16711680 | word >>> 8 & 65280 | word >>> 24 & 255;
 }
 function byteSwap32(arr) {
-  for (let i = 0; i < arr.length; i++) {
-    arr[i] = byteSwap(arr[i]);
+  for (let i2 = 0; i2 < arr.length; i2++) {
+    arr[i2] = byteSwap(arr[i2]);
   }
   return arr;
 }
@@ -1827,14 +1827,14 @@ function toBytes2(data) {
 }
 function concatBytes(...arrays) {
   let sum = 0;
-  for (let i = 0; i < arrays.length; i++) {
-    const a = arrays[i];
+  for (let i2 = 0; i2 < arrays.length; i2++) {
+    const a = arrays[i2];
     abytes(a);
     sum += a.length;
   }
   const res = new Uint8Array(sum);
-  for (let i = 0, pad4 = 0; i < arrays.length; i++) {
-    const a = arrays[i];
+  for (let i2 = 0, pad4 = 0; i2 < arrays.length; i2++) {
+    const a = arrays[i2];
     res.set(a, pad4);
     pad4 += a.length;
   }
@@ -1872,18 +1872,18 @@ var init_utils2 = __esm({
 function keccakP(s, rounds = 24) {
   const B = new Uint32Array(5 * 2);
   for (let round = 24 - rounds; round < 24; round++) {
-    for (let x = 0; x < 10; x++)
-      B[x] = s[x] ^ s[x + 10] ^ s[x + 20] ^ s[x + 30] ^ s[x + 40];
-    for (let x = 0; x < 10; x += 2) {
-      const idx1 = (x + 8) % 10;
-      const idx0 = (x + 2) % 10;
+    for (let x2 = 0; x2 < 10; x2++)
+      B[x2] = s[x2] ^ s[x2 + 10] ^ s[x2 + 20] ^ s[x2 + 30] ^ s[x2 + 40];
+    for (let x2 = 0; x2 < 10; x2 += 2) {
+      const idx1 = (x2 + 8) % 10;
+      const idx0 = (x2 + 2) % 10;
       const B0 = B[idx0];
       const B1 = B[idx0 + 1];
       const Th = rotlH(B0, B1, 1) ^ B[idx1];
       const Tl = rotlL(B0, B1, 1) ^ B[idx1 + 1];
       for (let y = 0; y < 50; y += 10) {
-        s[x + y] ^= Th;
-        s[x + y + 1] ^= Tl;
+        s[x2 + y] ^= Th;
+        s[x2 + y + 1] ^= Tl;
       }
     }
     let curH = s[2];
@@ -1899,10 +1899,10 @@ function keccakP(s, rounds = 24) {
       s[PI + 1] = Tl;
     }
     for (let y = 0; y < 50; y += 10) {
-      for (let x = 0; x < 10; x++)
-        B[x] = s[y + x];
-      for (let x = 0; x < 10; x++)
-        s[y + x] ^= ~B[(x + 2) % 10] & B[(x + 4) % 10];
+      for (let x2 = 0; x2 < 10; x2++)
+        B[x2] = s[y + x2];
+      for (let x2 = 0; x2 < 10; x2++)
+        s[y + x2] ^= ~B[(x2 + 2) % 10] & B[(x2 + 4) % 10];
     }
     s[0] ^= SHA3_IOTA_H[round];
     s[1] ^= SHA3_IOTA_L[round];
@@ -1923,9 +1923,9 @@ var init_sha3 = __esm({
     SHA3_PI = [];
     SHA3_ROTL = [];
     _SHA3_IOTA = [];
-    for (let round = 0, R = _1n, x = 1, y = 0; round < 24; round++) {
-      [x, y] = [y, (2 * x + 3 * y) % 5];
-      SHA3_PI.push(2 * (5 * y + x));
+    for (let round = 0, R = _1n, x2 = 1, y = 0; round < 24; round++) {
+      [x2, y] = [y, (2 * x2 + 3 * y) % 5];
+      SHA3_PI.push(2 * (5 * y + x2));
       SHA3_ROTL.push((round + 1) * (round + 2) / 2 % 64);
       let t = _0n;
       for (let j = 0; j < 7; j++) {
@@ -1978,7 +1978,7 @@ var init_sha3 = __esm({
         const len = data.length;
         for (let pos = 0; pos < len; ) {
           const take = Math.min(blockLen - this.pos, len - pos);
-          for (let i = 0; i < take; i++)
+          for (let i2 = 0; i2 < take; i2++)
             state[this.pos++] ^= data[pos++];
           if (this.pos === blockLen)
             this.keccak();
@@ -2093,8 +2093,8 @@ function normalizeSignature(signature) {
   let level = 0;
   let result = "";
   let valid = false;
-  for (let i = 0; i < signature.length; i++) {
-    const char = signature[i];
+  for (let i2 = 0; i2 < signature.length; i2++) {
+    const char = signature[i2];
     if (["(", ")", ","].includes(char))
       active = true;
     if (char === "(")
@@ -2116,7 +2116,7 @@ function normalizeSignature(signature) {
       continue;
     }
     if (char === " ") {
-      if (signature[i - 1] !== "," && current !== "," && current !== ",(") {
+      if (signature[i2 - 1] !== "," && current !== "," && current !== ",(") {
         current = "";
         active = false;
       }
@@ -2236,12 +2236,12 @@ function checksumAddress(address_, chainId) {
   const hexAddress = chainId ? `${chainId}${address_.toLowerCase()}` : address_.substring(2).toLowerCase();
   const hash3 = keccak256(stringToBytes(hexAddress), "bytes");
   const address = (chainId ? hexAddress.substring(`${chainId}0x`.length) : hexAddress).split("");
-  for (let i = 0; i < 40; i += 2) {
-    if (hash3[i >> 1] >> 4 >= 8 && address[i]) {
-      address[i] = address[i].toUpperCase();
+  for (let i2 = 0; i2 < 40; i2 += 2) {
+    if (hash3[i2 >> 1] >> 4 >= 8 && address[i2]) {
+      address[i2] = address[i2].toUpperCase();
     }
-    if ((hash3[i >> 1] & 15) >= 8 && address[i + 1]) {
-      address[i + 1] = address[i + 1].toUpperCase();
+    if ((hash3[i2 >> 1] & 15) >= 8 && address[i2 + 1]) {
+      address[i2 + 1] = address[i2 + 1].toUpperCase();
     }
   }
   const result = `0x${address.join("")}`;
@@ -2313,7 +2313,7 @@ function concatBytes2(values) {
   return result;
 }
 function concatHex(values) {
-  return `0x${values.reduce((acc, x) => acc + x.replace("0x", ""), "")}`;
+  return `0x${values.reduce((acc, x2) => acc + x2.replace("0x", ""), "")}`;
 }
 var init_concat = __esm({
   "node_modules/viem/_esm/utils/data/concat.js"() {
@@ -2393,8 +2393,8 @@ function encodeAbiParameters(params, values) {
 }
 function prepareParams({ params, values }) {
   const preparedParams = [];
-  for (let i = 0; i < params.length; i++) {
-    preparedParams.push(prepareParam({ param: params[i], value: values[i] }));
+  for (let i2 = 0; i2 < params.length; i2++) {
+    preparedParams.push(prepareParam({ param: params[i2], value: values[i2] }));
   }
   return preparedParams;
 }
@@ -2435,8 +2435,8 @@ function prepareParam({ param, value }) {
 }
 function encodeParams(preparedParams) {
   let staticSize = 0;
-  for (let i = 0; i < preparedParams.length; i++) {
-    const { dynamic, encoded } = preparedParams[i];
+  for (let i2 = 0; i2 < preparedParams.length; i2++) {
+    const { dynamic, encoded } = preparedParams[i2];
     if (dynamic)
       staticSize += 32;
     else
@@ -2445,8 +2445,8 @@ function encodeParams(preparedParams) {
   const staticParams = [];
   const dynamicParams = [];
   let dynamicSize = 0;
-  for (let i = 0; i < preparedParams.length; i++) {
-    const { dynamic, encoded } = preparedParams[i];
+  for (let i2 = 0; i2 < preparedParams.length; i2++) {
+    const { dynamic, encoded } = preparedParams[i2];
     if (dynamic) {
       staticParams.push(numberToHex(staticSize + dynamicSize, { size: 32 }));
       dynamicParams.push(encoded);
@@ -2474,8 +2474,8 @@ function encodeArray(value, { length, param }) {
     });
   let dynamicChild = value.length === 0 && isDynamicType(param);
   const preparedParams = [];
-  for (let i = 0; i < value.length; i++) {
-    const preparedParam = prepareParam({ param, value: value[i] });
+  for (let i2 = 0; i2 < value.length; i2++) {
+    const preparedParam = prepareParam({ param, value: value[i2] });
     if (preparedParam.dynamic)
       dynamicChild = true;
     preparedParams.push(preparedParam);
@@ -2529,11 +2529,11 @@ function encodeBool(value) {
 }
 function encodeNumber(value, { signed, size: size5 = 256 }) {
   if (typeof size5 === "number") {
-    const max = 2n ** (BigInt(size5) - (signed ? 1n : 0n)) - 1n;
-    const min = signed ? -max - 1n : 0n;
-    if (value > max || value < min)
+    const max2 = 2n ** (BigInt(size5) - (signed ? 1n : 0n)) - 1n;
+    const min = signed ? -max2 - 1n : 0n;
+    if (value > max2 || value < min)
       throw new IntegerOutOfRangeError({
-        max: max.toString(),
+        max: max2.toString(),
         min: min.toString(),
         signed,
         size: size5 / 8,
@@ -2552,8 +2552,8 @@ function encodeString(value) {
   const hexValue = stringToHex(value);
   const partsLength = Math.ceil(size(hexValue) / 32);
   const parts = [];
-  for (let i = 0; i < partsLength; i++) {
-    parts.push(padHex(slice(hexValue, i * 32, (i + 1) * 32), {
+  for (let i2 = 0; i2 < partsLength; i2++) {
+    parts.push(padHex(slice(hexValue, i2 * 32, (i2 + 1) * 32), {
       dir: "right"
     }));
   }
@@ -2568,9 +2568,9 @@ function encodeString(value) {
 function encodeTuple(value, { param }) {
   let dynamic = false;
   const preparedParams = [];
-  for (let i = 0; i < param.components.length; i++) {
-    const param_ = param.components[i];
-    const index2 = Array.isArray(value) ? i : param_.name;
+  for (let i2 = 0; i2 < param.components.length; i2++) {
+    const param_ = param.components[i2];
+    const index2 = Array.isArray(value) ? i2 : param_.name;
     const preparedParam = prepareParam({
       param: param_,
       value: value[index2]
@@ -2712,7 +2712,7 @@ function isArgOfType(arg, abiParameter) {
       if (/^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/.test(abiParameterType))
         return argType === "string" || arg instanceof Uint8Array;
       if (/[a-z]+[1-9]{0,3}(\[[0-9]{0,}\])+$/.test(abiParameterType)) {
-        return Array.isArray(arg) && arg.every((x) => isArgOfType(x, {
+        return Array.isArray(arg) && arg.every((x2) => isArgOfType(x2, {
           ...abiParameter,
           // Pop off `[]` or `[M]` from end of type
           type: abiParameterType.replace(/(\[[0-9]{0,}\])$/, "")
@@ -3109,8 +3109,8 @@ function decodeAbiParameters(params, data) {
     });
   let consumed = 0;
   const values = [];
-  for (let i = 0; i < params.length; ++i) {
-    const param = params[i];
+  for (let i2 = 0; i2 < params.length; ++i2) {
+    const param = params[i2];
     if (consumed < bytes.length)
       cursor.setPosition(consumed);
     const [data2, consumed_] = decodeParameter(cursor, param, {
@@ -3157,8 +3157,8 @@ function decodeArray(cursor, param, { length, staticPosition }) {
     const dynamicChild = hasDynamicChild(param);
     let consumed2 = 0;
     const value2 = [];
-    for (let i = 0; i < length2; ++i) {
-      cursor.setPosition(startOfData + (dynamicChild ? i * 32 : consumed2));
+    for (let i2 = 0; i2 < length2; ++i2) {
+      cursor.setPosition(startOfData + (dynamicChild ? i2 * 32 : consumed2));
       const [data, consumed_] = decodeParameter(cursor, param, {
         staticPosition: startOfData
       });
@@ -3176,8 +3176,8 @@ function decodeArray(cursor, param, { length, staticPosition }) {
     const offset = bytesToNumber(cursor.readBytes(sizeOfOffset));
     const start = staticPosition + offset;
     const value2 = [];
-    for (let i = 0; i < length; ++i) {
-      cursor.setPosition(start + i * 32);
+    for (let i2 = 0; i2 < length; ++i2) {
+      cursor.setPosition(start + i2 * 32);
       const [data] = decodeParameter(cursor, param, {
         staticPosition: start
       });
@@ -3188,7 +3188,7 @@ function decodeArray(cursor, param, { length, staticPosition }) {
   }
   let consumed = 0;
   const value = [];
-  for (let i = 0; i < length; ++i) {
+  for (let i2 = 0; i2 < length; ++i2) {
     const [data, consumed_] = decodeParameter(cursor, param, {
       staticPosition: staticPosition + consumed
     });
@@ -3237,24 +3237,24 @@ function decodeTuple(cursor, param, { staticPosition }) {
   if (hasDynamicChild(param)) {
     const offset = bytesToNumber(cursor.readBytes(sizeOfOffset));
     const start = staticPosition + offset;
-    for (let i = 0; i < param.components.length; ++i) {
-      const component = param.components[i];
+    for (let i2 = 0; i2 < param.components.length; ++i2) {
+      const component = param.components[i2];
       cursor.setPosition(start + consumed);
       const [data, consumed_] = decodeParameter(cursor, component, {
         staticPosition: start
       });
       consumed += consumed_;
-      value[hasUnnamedChild ? i : component?.name] = data;
+      value[hasUnnamedChild ? i2 : component?.name] = data;
     }
     cursor.setPosition(staticPosition + 32);
     return [value, 32];
   }
-  for (let i = 0; i < param.components.length; ++i) {
-    const component = param.components[i];
+  for (let i2 = 0; i2 < param.components.length; ++i2) {
+    const component = param.components[i2];
     const [data, consumed_] = decodeParameter(cursor, component, {
       staticPosition
     });
-    value[hasUnnamedChild ? i : component?.name] = data;
+    value[hasUnnamedChild ? i2 : component?.name] = data;
     consumed += consumed_;
   }
   return [value, consumed];
@@ -3312,7 +3312,7 @@ function decodeErrorResult(parameters) {
   if (signature === "0x")
     throw new AbiDecodingZeroDataError({ cause });
   const abi_ = [...abi2 || [], solidityError, solidityPanic];
-  const abiItem = abi_.find((x) => x.type === "error" && signature === toFunctionSelector(formatAbiItem2(x)));
+  const abiItem = abi_.find((x2) => x2.type === "error" && signature === toFunctionSelector(formatAbiItem2(x2)));
   if (!abiItem)
     throw new AbiErrorSignatureNotFoundError(signature, {
       docsPath: "/docs/contract/decodeErrorResult",
@@ -3354,7 +3354,7 @@ function formatAbiItemWithArgs({ abiItem, args, includeFunctionName = true, incl
     return;
   if (!abiItem.inputs)
     return;
-  return `${includeFunctionName ? abiItem.name : ""}(${abiItem.inputs.map((input, i) => `${includeName && input.name ? `${input.name}: ` : ""}${typeof args[i] === "object" ? stringify(args[i]) : args[i]}`).join(", ")})`;
+  return `${includeFunctionName ? abiItem.name : ""}(${abiItem.inputs.map((input, i2) => `${includeName && input.name ? `${input.name}: ` : ""}${typeof args[i2] === "object" ? stringify(args[i2]) : args[i2]}`).join(", ")})`;
 }
 var init_formatAbiItemWithArgs = __esm({
   "node_modules/viem/_esm/utils/abi/formatAbiItemWithArgs.js"() {
@@ -3421,15 +3421,15 @@ function from(value, decimals = 0) {
 }
 function carry(digits) {
   const out = digits.split("");
-  let i = out.length - 1;
-  while (i >= 0) {
-    const d = Number.parseInt(out[i], 10) + 1;
+  let i2 = out.length - 1;
+  while (i2 >= 0) {
+    const d = Number.parseInt(out[i2], 10) + 1;
     if (d < 10) {
-      out[i] = String(d);
+      out[i2] = String(d);
       return out.join("");
     }
-    out[i] = "0";
-    i--;
+    out[i2] = "0";
+    i2--;
   }
   return `1${out.join("")}`;
 }
@@ -3875,8 +3875,8 @@ ${prettyStateOverride(stateOverride)}`;
                 formattedArgs && formattedArgs !== "()" ? `       ${[...Array(errorName?.length ?? 0).keys()].map(() => " ").join("")}${formattedArgs}` : ""
               ];
             }
-          } catch (err) {
-            cause = err;
+          } catch (err2) {
+            cause = err2;
           }
         } else if (message)
           reason = message;
@@ -4620,8 +4620,8 @@ var init_md = __esm({
           this.process(view, 0);
           pos = 0;
         }
-        for (let i = pos; i < blockLen; i++)
-          buffer2[i] = 0;
+        for (let i2 = pos; i2 < blockLen; i2++)
+          buffer2[i2] = 0;
         setBigUint64(view, blockLen - 8, BigInt(this.length * 8), isLE2);
         this.process(view, 0);
         const oview = createView(out);
@@ -4632,8 +4632,8 @@ var init_md = __esm({
         const state = this.get();
         if (outLen > state.length)
           throw new Error("_sha2: outputLen bigger than state");
-        for (let i = 0; i < outLen; i++)
-          oview.setUint32(4 * i, state[i], isLE2);
+        for (let i2 = 0; i2 < outLen; i2++)
+          oview.setUint32(4 * i2, state[i2], isLE2);
       }
       digest() {
         const { buffer: buffer2, outputLen } = this;
@@ -4772,19 +4772,19 @@ var init_sha2 = __esm({
         this.H = H | 0;
       }
       process(view, offset) {
-        for (let i = 0; i < 16; i++, offset += 4)
-          SHA256_W[i] = view.getUint32(offset, false);
-        for (let i = 16; i < 64; i++) {
-          const W15 = SHA256_W[i - 15];
-          const W2 = SHA256_W[i - 2];
+        for (let i2 = 0; i2 < 16; i2++, offset += 4)
+          SHA256_W[i2] = view.getUint32(offset, false);
+        for (let i2 = 16; i2 < 64; i2++) {
+          const W15 = SHA256_W[i2 - 15];
+          const W2 = SHA256_W[i2 - 2];
           const s0 = rotr(W15, 7) ^ rotr(W15, 18) ^ W15 >>> 3;
           const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
-          SHA256_W[i] = s1 + SHA256_W[i - 7] + s0 + SHA256_W[i - 16] | 0;
+          SHA256_W[i2] = s1 + SHA256_W[i2 - 7] + s0 + SHA256_W[i2 - 16] | 0;
         }
         let { A, B, C, D, E, F, G, H } = this;
-        for (let i = 0; i < 64; i++) {
+        for (let i2 = 0; i2 < 64; i2++) {
           const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
-          const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i] + SHA256_W[i] | 0;
+          const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i2] + SHA256_W[i2] | 0;
           const sigma0 = rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22);
           const T2 = sigma0 + Maj(A, B, C) | 0;
           H = G;
@@ -4838,12 +4838,12 @@ var init_hmac = __esm({
         const blockLen = this.blockLen;
         const pad4 = new Uint8Array(blockLen);
         pad4.set(key.length > blockLen ? hash3.create().update(key).digest() : key);
-        for (let i = 0; i < pad4.length; i++)
-          pad4[i] ^= 54;
+        for (let i2 = 0; i2 < pad4.length; i2++)
+          pad4[i2] ^= 54;
         this.iHash.update(pad4);
         this.oHash = hash3.create();
-        for (let i = 0; i < pad4.length; i++)
-          pad4[i] ^= 54 ^ 92;
+        for (let i2 = 0; i2 < pad4.length; i2++)
+          pad4[i2] ^= 54 ^ 92;
         this.oHash.update(pad4);
         clean(pad4);
       }
@@ -4918,8 +4918,8 @@ function bytesToHex2(bytes) {
   if (hasHexBuiltin)
     return bytes.toHex();
   let hex = "";
-  for (let i = 0; i < bytes.length; i++) {
-    hex += hexes2[bytes[i]];
+  for (let i2 = 0; i2 < bytes.length; i2++) {
+    hex += hexes2[bytes[i2]];
   }
   return hex;
 }
@@ -4986,14 +4986,14 @@ function ensureBytes(title, hex, expectedLength) {
 }
 function concatBytes3(...arrays) {
   let sum = 0;
-  for (let i = 0; i < arrays.length; i++) {
-    const a = arrays[i];
+  for (let i2 = 0; i2 < arrays.length; i2++) {
+    const a = arrays[i2];
     abytes2(a);
     sum += a.length;
   }
   const res = new Uint8Array(sum);
-  for (let i = 0, pad4 = 0; i < arrays.length; i++) {
-    const a = arrays[i];
+  for (let i2 = 0, pad4 = 0; i2 < arrays.length; i2++) {
+    const a = arrays[i2];
     res.set(a, pad4);
     pad4 += a.length;
   }
@@ -5004,12 +5004,12 @@ function utf8ToBytes2(str) {
     throw new Error("string expected");
   return new Uint8Array(new TextEncoder().encode(str));
 }
-function inRange(n, min, max) {
-  return isPosBig(n) && isPosBig(min) && isPosBig(max) && min <= n && n < max;
+function inRange(n, min, max2) {
+  return isPosBig(n) && isPosBig(min) && isPosBig(max2) && min <= n && n < max2;
 }
-function aInRange(title, n, min, max) {
-  if (!inRange(n, min, max))
-    throw new Error("expected valid " + title + ": " + min + " <= n < " + max + ", got " + n);
+function aInRange(title, n, min, max2) {
+  if (!inRange(n, min, max2))
+    throw new Error("expected valid " + title + ": " + min + " <= n < " + max2 + ", got " + n);
 }
 function bitLen(n) {
   let len;
@@ -5026,11 +5026,11 @@ function createHmacDrbg(hashLen, qByteLen, hmacFn) {
     throw new Error("hmacFn must be a function");
   let v = u8n(hashLen);
   let k = u8n(hashLen);
-  let i = 0;
+  let i2 = 0;
   const reset = () => {
     v.fill(1);
     k.fill(0);
-    i = 0;
+    i2 = 0;
   };
   const h = (...b) => hmacFn(k, v, ...b);
   const reseed = (seed = u8n(0)) => {
@@ -5042,7 +5042,7 @@ function createHmacDrbg(hashLen, qByteLen, hmacFn) {
     v = h();
   };
   const gen2 = () => {
-    if (i++ >= 1e3)
+    if (i2++ >= 1e3)
       throw new Error("drbg: tried 1000 values");
     let len = 0;
     const out = [];
@@ -5101,7 +5101,7 @@ var init_utils4 = __esm({
     _1n2 = /* @__PURE__ */ BigInt(1);
     hasHexBuiltin = // @ts-ignore
     typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function";
-    hexes2 = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+    hexes2 = /* @__PURE__ */ Array.from({ length: 256 }, (_, i2) => i2.toString(16).padStart(2, "0"));
     asciis = { _0: 48, _9: 57, A: 65, F: 70, a: 97, f: 102 };
     isPosBig = (n) => typeof n === "bigint" && _0n2 <= n;
     bitMask = (n) => (_1n2 << BigInt(n)) - _1n2;
@@ -5126,8 +5126,8 @@ function mod(a, b) {
   const result = a % b;
   return result >= _0n3 ? result : b + result;
 }
-function pow2(x, power, modulo) {
-  let res = x;
+function pow2(x2, power, modulo) {
+  let res = x2;
   while (power-- > _0n3) {
     res *= res;
     res %= modulo;
@@ -5141,18 +5141,18 @@ function invert(number, modulo) {
     throw new Error("invert: expected positive modulus, got " + modulo);
   let a = mod(number, modulo);
   let b = modulo;
-  let x = _0n3, y = _1n3, u = _1n3, v = _0n3;
+  let x2 = _0n3, y = _1n3, u = _1n3, v = _0n3;
   while (a !== _0n3) {
     const q = b / a;
     const r = b % a;
-    const m = x - u * q;
+    const m = x2 - u * q;
     const n = y - v * q;
-    b = a, a = r, x = u, y = v, u = m, v = n;
+    b = a, a = r, x2 = u, y = v, u = m, v = n;
   }
   const gcd = b;
   if (gcd !== _1n3)
     throw new Error("invert: does not exist");
-  return mod(x, modulo);
+  return mod(x2, modulo);
 }
 function sqrt3mod4(Fp, n) {
   const p1div4 = (Fp.ORDER + _1n3) / _4n;
@@ -5166,8 +5166,8 @@ function sqrt5mod8(Fp, n) {
   const n2 = Fp.mul(n, _2n2);
   const v = Fp.pow(n2, p5div8);
   const nv = Fp.mul(n, v);
-  const i = Fp.mul(Fp.mul(nv, _2n2), v);
-  const root = Fp.mul(nv, Fp.sub(i, Fp.ONE));
+  const i2 = Fp.mul(Fp.mul(nv, _2n2), v);
+  const root = Fp.mul(nv, Fp.sub(i2, Fp.ONE));
   if (!Fp.eql(Fp.sqr(root), n))
     throw new Error("Cannot find square root");
   return root;
@@ -5203,17 +5203,17 @@ function tonelliShanks(P) {
     while (!Fp.eql(t, Fp.ONE)) {
       if (Fp.is0(t))
         return Fp.ZERO;
-      let i = 1;
+      let i2 = 1;
       let t_tmp = Fp.sqr(t);
       while (!Fp.eql(t_tmp, Fp.ONE)) {
-        i++;
+        i2++;
         t_tmp = Fp.sqr(t_tmp);
-        if (i === M)
+        if (i2 === M)
           throw new Error("Cannot find square root");
       }
-      const exponent = _1n3 << BigInt(M - i - 1);
+      const exponent = _1n3 << BigInt(M - i2 - 1);
       const b = Fp.pow(c, exponent);
-      M = i;
+      M = i2;
       c = Fp.sqr(b);
       t = Fp.mul(t, c);
       R = Fp.mul(R, b);
@@ -5260,17 +5260,17 @@ function FpPow(Fp, num2, power) {
 }
 function FpInvertBatch(Fp, nums, passZero = false) {
   const inverted = new Array(nums.length).fill(passZero ? Fp.ZERO : void 0);
-  const multipliedAcc = nums.reduce((acc, num2, i) => {
+  const multipliedAcc = nums.reduce((acc, num2, i2) => {
     if (Fp.is0(num2))
       return acc;
-    inverted[i] = acc;
+    inverted[i2] = acc;
     return Fp.mul(acc, num2);
   }, Fp.ONE);
   const invertedAcc = Fp.inv(multipliedAcc);
-  nums.reduceRight((acc, num2, i) => {
+  nums.reduceRight((acc, num2, i2) => {
     if (Fp.is0(num2))
       return acc;
-    inverted[i] = Fp.mul(acc, inverted[i]);
+    inverted[i2] = Fp.mul(acc, inverted[i2]);
     return Fp.mul(acc, num2);
   }, invertedAcc);
   return inverted;
@@ -5407,9 +5407,9 @@ function constTimeNegate(condition, item) {
   const neg = item.negate();
   return condition ? neg : item;
 }
-function validateW(W, bits) {
-  if (!Number.isSafeInteger(W) || W <= 0 || W > bits)
-    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W);
+function validateW(W, bits2) {
+  if (!Number.isSafeInteger(W) || W <= 0 || W > bits2)
+    throw new Error("invalid window size, expected [1.." + bits2 + "], got W=" + W);
 }
 function calcWOpts(W, scalarBits) {
   validateW(W, scalarBits);
@@ -5422,16 +5422,16 @@ function calcWOpts(W, scalarBits) {
 }
 function calcOffsets(n, window2, wOpts) {
   const { windowSize, mask, maxNumber, shiftBy } = wOpts;
-  let wbits = Number(n & mask);
+  let wbits2 = Number(n & mask);
   let nextN = n >> shiftBy;
-  if (wbits > windowSize) {
-    wbits -= maxNumber;
+  if (wbits2 > windowSize) {
+    wbits2 -= maxNumber;
     nextN += _1n4;
   }
   const offsetStart = window2 * windowSize;
-  const offset = offsetStart + Math.abs(wbits) - 1;
-  const isZero = wbits === 0;
-  const isNeg = wbits < 0;
+  const offset = offsetStart + Math.abs(wbits2) - 1;
+  const isZero = wbits2 === 0;
+  const isNeg = wbits2 < 0;
   const isNegF = window2 % 2 !== 0;
   const offsetF = offsetStart;
   return { nextN, offset, isZero, isNeg, isNegF, offsetF };
@@ -5439,23 +5439,23 @@ function calcOffsets(n, window2, wOpts) {
 function validateMSMPoints(points, c) {
   if (!Array.isArray(points))
     throw new Error("array expected");
-  points.forEach((p, i) => {
+  points.forEach((p, i2) => {
     if (!(p instanceof c))
-      throw new Error("invalid point at index " + i);
+      throw new Error("invalid point at index " + i2);
   });
 }
 function validateMSMScalars(scalars, field) {
   if (!Array.isArray(scalars))
     throw new Error("array of scalars expected");
-  scalars.forEach((s, i) => {
+  scalars.forEach((s, i2) => {
     if (!field.isValid(s))
-      throw new Error("invalid scalar at index " + i);
+      throw new Error("invalid scalar at index " + i2);
   });
 }
 function getW(P) {
   return pointWindowSizes.get(P) || 1;
 }
-function wNAF(c, bits) {
+function wNAF(c, bits2) {
   return {
     constTimeNegate,
     hasPrecomputes(elm) {
@@ -5485,14 +5485,14 @@ function wNAF(c, bits) {
      * @returns precomputed point tables flattened to a single array
      */
     precomputeWindow(elm, W) {
-      const { windows, windowSize } = calcWOpts(W, bits);
+      const { windows, windowSize } = calcWOpts(W, bits2);
       const points = [];
       let p = elm;
       let base2 = p;
       for (let window2 = 0; window2 < windows; window2++) {
         base2 = p;
         points.push(base2);
-        for (let i = 1; i < windowSize; i++) {
+        for (let i2 = 1; i2 < windowSize; i2++) {
           base2 = base2.add(p);
           points.push(base2);
         }
@@ -5510,7 +5510,7 @@ function wNAF(c, bits) {
     wNAF(W, precomputes, n) {
       let p = c.ZERO;
       let f = c.BASE;
-      const wo = calcWOpts(W, bits);
+      const wo = calcWOpts(W, bits2);
       for (let window2 = 0; window2 < wo.windows; window2++) {
         const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets(n, window2, wo);
         n = nextN;
@@ -5531,7 +5531,7 @@ function wNAF(c, bits) {
      * @returns point
      */
     wNAFUnsafe(W, precomputes, n, acc = c.ZERO) {
-      const wo = calcWOpts(W, bits);
+      const wo = calcWOpts(W, bits2);
       for (let window2 = 0; window2 < wo.windows; window2++) {
         if (n === _0n4)
           break;
@@ -5569,7 +5569,7 @@ function wNAF(c, bits) {
     // using windowed method. This specifies window size and
     // stores precomputed values. Usually only base point would be precomputed.
     setWindowSize(P, W) {
-      validateW(W, bits);
+      validateW(W, bits2);
       pointWindowSizes.set(P, W);
       pointPrecomputes.delete(P);
     }
@@ -5583,24 +5583,24 @@ function pippenger(c, fieldN, points, scalars) {
   if (plength !== slength)
     throw new Error("arrays of points and scalars must have equal length");
   const zero = c.ZERO;
-  const wbits = bitLen(BigInt(plength));
+  const wbits2 = bitLen(BigInt(plength));
   let windowSize = 1;
-  if (wbits > 12)
-    windowSize = wbits - 3;
-  else if (wbits > 4)
-    windowSize = wbits - 2;
-  else if (wbits > 0)
+  if (wbits2 > 12)
+    windowSize = wbits2 - 3;
+  else if (wbits2 > 4)
+    windowSize = wbits2 - 2;
+  else if (wbits2 > 0)
     windowSize = 2;
   const MASK = bitMask(windowSize);
   const buckets = new Array(Number(MASK) + 1).fill(zero);
   const lastBits = Math.floor((fieldN.BITS - 1) / windowSize) * windowSize;
   let sum = zero;
-  for (let i = lastBits; i >= 0; i -= windowSize) {
+  for (let i2 = lastBits; i2 >= 0; i2 -= windowSize) {
     buckets.fill(zero);
     for (let j = 0; j < slength; j++) {
       const scalar = scalars[j];
-      const wbits2 = Number(scalar >> BigInt(i) & MASK);
-      buckets[wbits2] = buckets[wbits2].add(points[j]);
+      const wbits3 = Number(scalar >> BigInt(i2) & MASK);
+      buckets[wbits3] = buckets[wbits3].add(points[j]);
     }
     let resI = zero;
     for (let j = buckets.length - 1, sumI = zero; j > 0; j--) {
@@ -5608,7 +5608,7 @@ function pippenger(c, fieldN, points, scalars) {
       resI = resI.add(sumI);
     }
     sum = sum.add(resI);
-    if (i !== 0)
+    if (i2 !== 0)
       for (let j = 0; j < windowSize; j++)
         sum = sum.double();
   }
@@ -5688,19 +5688,19 @@ function weierstrassPoints(opts) {
   });
   const fromBytes4 = CURVE.fromBytes || ((bytes) => {
     const tail = bytes.subarray(1);
-    const x = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
+    const x2 = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
     const y = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
-    return { x, y };
+    return { x: x2, y };
   });
-  function weierstrassEquation(x) {
+  function weierstrassEquation(x2) {
     const { a, b } = CURVE;
-    const x2 = Fp.sqr(x);
-    const x3 = Fp.mul(x2, x);
-    return Fp.add(Fp.add(x3, Fp.mul(x, a)), b);
+    const x22 = Fp.sqr(x2);
+    const x3 = Fp.mul(x22, x2);
+    return Fp.add(Fp.add(x3, Fp.mul(x2, a)), b);
   }
-  function isValidXY(x, y) {
+  function isValidXY(x2, y) {
     const left = Fp.sqr(y);
-    const right = weierstrassEquation(x);
+    const right = weierstrassEquation(x2);
     return Fp.eql(left, right);
   }
   if (!isValidXY(CURVE.Gx, CURVE.Gy))
@@ -5737,13 +5737,13 @@ function weierstrassPoints(opts) {
       throw new Error("ProjectivePoint expected");
   }
   const toAffineMemo = memoized((p, iz) => {
-    const { px: x, py: y, pz: z } = p;
+    const { px: x2, py: y, pz: z } = p;
     if (Fp.eql(z, Fp.ONE))
-      return { x, y };
+      return { x: x2, y };
     const is0 = p.is0();
     if (iz == null)
       iz = is0 ? Fp.ONE : Fp.inv(z);
-    const ax = Fp.mul(x, iz);
+    const ax = Fp.mul(x2, iz);
     const ay = Fp.mul(y, iz);
     const zz = Fp.mul(z, iz);
     if (is0)
@@ -5758,10 +5758,10 @@ function weierstrassPoints(opts) {
         return;
       throw new Error("bad point: ZERO");
     }
-    const { x, y } = p.toAffine();
-    if (!Fp.isValid(x) || !Fp.isValid(y))
+    const { x: x2, y } = p.toAffine();
+    if (!Fp.isValid(x2) || !Fp.isValid(y))
       throw new Error("bad point: x or y not FE");
-    if (!isValidXY(x, y))
+    if (!isValidXY(x2, y))
       throw new Error("bad point: equation left != right");
     if (!p.isTorsionFree())
       throw new Error("bad point: not in prime-order subgroup");
@@ -5783,15 +5783,15 @@ function weierstrassPoints(opts) {
     // Does not validate if the point is on-curve.
     // Use fromHex instead, or call assertValidity() later.
     static fromAffine(p) {
-      const { x, y } = p || {};
-      if (!p || !Fp.isValid(x) || !Fp.isValid(y))
+      const { x: x2, y } = p || {};
+      if (!p || !Fp.isValid(x2) || !Fp.isValid(y))
         throw new Error("invalid affine point");
       if (p instanceof Point2)
         throw new Error("projective point not allowed");
-      const is0 = (i) => Fp.eql(i, Fp.ZERO);
-      if (is0(x) && is0(y))
+      const is0 = (i2) => Fp.eql(i2, Fp.ZERO);
+      if (is0(x2) && is0(y))
         return Point2.ZERO;
-      return new Point2(x, y, Fp.ONE);
+      return new Point2(x2, y, Fp.ONE);
     }
     get x() {
       return this.toAffine().x;
@@ -5807,7 +5807,7 @@ function weierstrassPoints(opts) {
      */
     static normalizeZ(points) {
       const toInv = FpInvertBatch(Fp, points.map((p) => p.pz));
-      return points.map((p, i) => p.toAffine(toInv[i])).map(Point2.fromAffine);
+      return points.map((p, i2) => p.toAffine(toInv[i2])).map(Point2.fromAffine);
     }
     /**
      * Converts hash string or Uint8Array to Point.
@@ -6109,13 +6109,13 @@ function weierstrass(curveDef) {
     ...CURVE,
     toBytes(_c, point, isCompressed) {
       const a = point.toAffine();
-      const x = Fp.toBytes(a.x);
+      const x2 = Fp.toBytes(a.x);
       const cat = concatBytes3;
       abool("isCompressed", isCompressed);
       if (isCompressed) {
-        return cat(Uint8Array.from([point.hasEvenY() ? 2 : 3]), x);
+        return cat(Uint8Array.from([point.hasEvenY() ? 2 : 3]), x2);
       } else {
-        return cat(Uint8Array.from([4]), x, Fp.toBytes(a.y));
+        return cat(Uint8Array.from([4]), x2, Fp.toBytes(a.y));
       }
     },
     fromBytes(bytes) {
@@ -6123,10 +6123,10 @@ function weierstrass(curveDef) {
       const head = bytes[0];
       const tail = bytes.subarray(1);
       if (len === compressedLen && (head === 2 || head === 3)) {
-        const x = bytesToNumberBE(tail);
-        if (!inRange(x, _1n5, Fp.ORDER))
+        const x2 = bytesToNumberBE(tail);
+        if (!inRange(x2, _1n5, Fp.ORDER))
           throw new Error("Point is not on curve");
-        const y2 = weierstrassEquation(x);
+        const y2 = weierstrassEquation(x2);
         let y;
         try {
           y = Fp.sqrt(y2);
@@ -6138,11 +6138,11 @@ function weierstrass(curveDef) {
         const isHeadOdd = (head & 1) === 1;
         if (isHeadOdd !== isYOdd)
           y = Fp.neg(y);
-        return { x, y };
+        return { x: x2, y };
       } else if (len === uncompressedLen && head === 4) {
-        const x = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
+        const x2 = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
         const y = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
-        return { x, y };
+        return { x: x2, y };
       } else {
         const cl = compressedLen;
         const ul = uncompressedLen;
@@ -6449,8 +6449,8 @@ function SWUFpSqrtRatio(Fp, Z) {
     tv5 = Fp.mul(tv4, tv1);
     tv3 = Fp.cmov(tv2, tv3, isQR);
     tv4 = Fp.cmov(tv5, tv4, isQR);
-    for (let i = c1; i > _1n5; i--) {
-      let tv52 = i - _2n3;
+    for (let i2 = c1; i2 > _1n5; i2--) {
+      let tv52 = i2 - _2n3;
       tv52 = _2n3 << tv52 - _1n5;
       let tvv5 = Fp.pow(tv4, tv52);
       const e1 = Fp.eql(tvv5, Fp.ONE);
@@ -6488,7 +6488,7 @@ function mapToCurveSimpleSWU(Fp, opts) {
   if (!Fp.isOdd)
     throw new Error("Fp.isOdd is not implemented!");
   return (u) => {
-    let tv1, tv2, tv3, tv4, tv5, tv6, x, y;
+    let tv1, tv2, tv3, tv4, tv5, tv6, x2, y;
     tv1 = Fp.sqr(u);
     tv1 = Fp.mul(tv1, opts.Z);
     tv2 = Fp.sqr(tv1);
@@ -6505,17 +6505,17 @@ function mapToCurveSimpleSWU(Fp, opts) {
     tv6 = Fp.mul(tv6, tv4);
     tv5 = Fp.mul(tv6, opts.B);
     tv2 = Fp.add(tv2, tv5);
-    x = Fp.mul(tv1, tv3);
+    x2 = Fp.mul(tv1, tv3);
     const { isValid, value } = sqrtRatio(tv2, tv6);
     y = Fp.mul(tv1, u);
     y = Fp.mul(y, value);
-    x = Fp.cmov(x, tv3, isValid);
+    x2 = Fp.cmov(x2, tv3, isValid);
     y = Fp.cmov(y, value, isValid);
     const e1 = Fp.isOdd(u) === Fp.isOdd(y);
     y = Fp.cmov(Fp.neg(y), y, e1);
     const tv4_inv = FpInvertBatch(Fp, [tv4], true)[0];
-    x = Fp.mul(x, tv4_inv);
-    return { x, y };
+    x2 = Fp.mul(x2, tv4_inv);
+    return { x: x2, y };
   };
 }
 var DERErr, DER, _0n5, _1n5, _2n3, _3n2, _4n2;
@@ -6664,16 +6664,16 @@ function i2osp(value, length) {
   if (value < 0 || value >= 1 << 8 * length)
     throw new Error("invalid I2OSP input: " + value);
   const res = Array.from({ length }).fill(0);
-  for (let i = length - 1; i >= 0; i--) {
-    res[i] = value & 255;
+  for (let i2 = length - 1; i2 >= 0; i2--) {
+    res[i2] = value & 255;
     value >>>= 8;
   }
   return new Uint8Array(res);
 }
 function strxor(a, b) {
   const arr = new Uint8Array(a.length);
-  for (let i = 0; i < a.length; i++) {
-    arr[i] = a[i] ^ b[i];
+  for (let i2 = 0; i2 < a.length; i2++) {
+    arr[i2] = a[i2] ^ b[i2];
   }
   return arr;
 }
@@ -6697,9 +6697,9 @@ function expand_message_xmd(msg, DST, lenInBytes, H) {
   const b = new Array(ell);
   const b_0 = H(concatBytes3(Z_pad, msg, l_i_b_str, i2osp(0, 1), DST_prime));
   b[0] = H(concatBytes3(b_0, i2osp(1, 1), DST_prime));
-  for (let i = 1; i <= ell; i++) {
-    const args = [strxor(b_0, b[i - 1]), i2osp(i + 1, 1), DST_prime];
-    b[i] = H(concatBytes3(...args));
+  for (let i2 = 1; i2 <= ell; i2++) {
+    const args = [strxor(b_0, b[i2 - 1]), i2osp(i2 + 1, 1), DST_prime];
+    b[i2] = H(concatBytes3(...args));
   }
   const pseudo_random_bytes = concatBytes3(...b);
   return pseudo_random_bytes.slice(0, lenInBytes);
@@ -6742,25 +6742,25 @@ function hash_to_field(msg, count, options) {
     throw new Error('expand must be "xmd" or "xof"');
   }
   const u = new Array(count);
-  for (let i = 0; i < count; i++) {
+  for (let i2 = 0; i2 < count; i2++) {
     const e = new Array(m);
     for (let j = 0; j < m; j++) {
-      const elm_offset = L * (j + i * m);
+      const elm_offset = L * (j + i2 * m);
       const tv = prb.subarray(elm_offset, elm_offset + L);
       e[j] = mod(os2ip(tv), p);
     }
-    u[i] = e;
+    u[i2] = e;
   }
   return u;
 }
 function isogenyMap(field, map) {
-  const coeff = map.map((i) => Array.from(i).reverse());
-  return (x, y) => {
-    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i) => field.add(field.mul(acc, x), i)));
+  const coeff = map.map((i2) => Array.from(i2).reverse());
+  return (x2, y) => {
+    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i2) => field.add(field.mul(acc, x2), i2)));
     const [xd_inv, yd_inv] = FpInvertBatch(field, [xd, yd], true);
-    x = field.mul(xn, xd_inv);
+    x2 = field.mul(xn, xd_inv);
     y = field.mul(y, field.mul(yn, yd_inv));
-    return { x, y };
+    return { x: x2, y };
   };
 }
 function createHasher2(Point2, mapToCurve, defaults) {
@@ -6796,8 +6796,8 @@ function createHasher2(Point2, mapToCurve, defaults) {
     mapToCurve(scalars) {
       if (!Array.isArray(scalars))
         throw new Error("expected array of bigints");
-      for (const i of scalars)
-        if (typeof i !== "bigint")
+      for (const i2 of scalars)
+        if (typeof i2 !== "bigint")
           throw new Error("expected array of bigints");
       return clear(map(scalars));
     }
@@ -6858,14 +6858,14 @@ function schnorrGetExtPubKey(priv) {
   const scalar = p.hasEvenY() ? d_ : modN(-d_);
   return { scalar, bytes: pointToBytes(p) };
 }
-function lift_x(x) {
-  aInRange("x", x, _1n6, secp256k1P);
-  const xx = modP(x * x);
-  const c = modP(xx * x + BigInt(7));
+function lift_x(x2) {
+  aInRange("x", x2, _1n6, secp256k1P);
+  const xx = modP(x2 * x2);
+  const c = modP(xx * x2 + BigInt(7));
   let y = sqrtMod(c);
   if (y % _2n4 !== _0n6)
     y = modP(-y);
-  const p = new Point(x, y, _1n6);
+  const p = new Point(x2, y, _1n6);
   p.assertValidity();
   return p;
 }
@@ -6971,8 +6971,8 @@ var init_secp256k1 = __esm({
     TAGGED_HASH_PREFIXES = {};
     pointToBytes = (point) => point.toRawBytes(true).slice(1);
     numTo32b = (n) => numberToBytesBE(n, 32);
-    modP = (x) => mod(x, secp256k1P);
-    modN = (x) => mod(x, secp256k1N);
+    modP = (x2) => mod(x2, secp256k1P);
+    modN = (x2) => mod(x2, secp256k1N);
     Point = /* @__PURE__ */ (() => secp256k1.ProjectivePoint)();
     GmulAdd = (Q, a, b) => Point.BASE.multiplyAndAddUnsafe(Q, a, b);
     num = bytesToNumberBE;
@@ -7020,15 +7020,15 @@ var init_secp256k1 = __esm({
         "0x0000000000000000000000000000000000000000000000000000000000000001"
         // LAST 1
       ]
-    ].map((i) => i.map((j) => BigInt(j)))))();
+    ].map((i2) => i2.map((j) => BigInt(j)))))();
     mapSWU = /* @__PURE__ */ (() => mapToCurveSimpleSWU(Fpk1, {
       A: BigInt("0x3f8731abdd661adca08a5558f0f5d272e953d363cb6f0e5d405447c01a444533"),
       B: BigInt("1771"),
       Z: Fpk1.create(BigInt("-11"))
     }))();
     secp256k1_hasher = /* @__PURE__ */ (() => createHasher2(secp256k1.ProjectivePoint, (scalars) => {
-      const { x, y } = mapSWU(Fpk1.create(scalars[0]));
-      return isoMap(x, y);
+      const { x: x2, y } = mapSWU(Fpk1.create(scalars[0]));
+      return isoMap(x2, y);
     }, {
       DST: "secp256k1_XMD:SHA-256_SSWU_RO_",
       encodeDST: "secp256k1_XMD:SHA-256_SSWU_NU_",
@@ -7230,51 +7230,51 @@ var init_node = __esm({
 });
 
 // node_modules/viem/_esm/utils/errors/getNodeError.js
-function getNodeError(err, args) {
-  const message = (err.details || "").toLowerCase();
-  const executionRevertedError = err instanceof BaseError2 ? err.walk((e) => e?.code === ExecutionRevertedError.code) : err;
+function getNodeError(err2, args) {
+  const message = (err2.details || "").toLowerCase();
+  const executionRevertedError = err2 instanceof BaseError2 ? err2.walk((e) => e?.code === ExecutionRevertedError.code) : err2;
   if (executionRevertedError instanceof BaseError2)
     return new ExecutionRevertedError({
-      cause: err,
+      cause: err2,
       message: executionRevertedError.details
     });
   if (ExecutionRevertedError.nodeMessage.test(message))
     return new ExecutionRevertedError({
-      cause: err,
-      message: err.details
+      cause: err2,
+      message: err2.details
     });
   if (FeeCapTooHighError.nodeMessage.test(message))
     return new FeeCapTooHighError({
-      cause: err,
+      cause: err2,
       maxFeePerGas: args?.maxFeePerGas
     });
   if (FeeCapTooLowError.nodeMessage.test(message))
     return new FeeCapTooLowError({
-      cause: err,
+      cause: err2,
       maxFeePerGas: args?.maxFeePerGas
     });
   if (NonceTooHighError.nodeMessage.test(message))
-    return new NonceTooHighError({ cause: err, nonce: args?.nonce });
+    return new NonceTooHighError({ cause: err2, nonce: args?.nonce });
   if (NonceTooLowError.nodeMessage.test(message))
-    return new NonceTooLowError({ cause: err, nonce: args?.nonce });
+    return new NonceTooLowError({ cause: err2, nonce: args?.nonce });
   if (NonceMaxValueError.nodeMessage.test(message))
-    return new NonceMaxValueError({ cause: err, nonce: args?.nonce });
+    return new NonceMaxValueError({ cause: err2, nonce: args?.nonce });
   if (InsufficientFundsError.nodeMessage.test(message))
-    return new InsufficientFundsError({ cause: err });
+    return new InsufficientFundsError({ cause: err2 });
   if (IntrinsicGasTooHighError.nodeMessage.test(message))
-    return new IntrinsicGasTooHighError({ cause: err, gas: args?.gas });
+    return new IntrinsicGasTooHighError({ cause: err2, gas: args?.gas });
   if (IntrinsicGasTooLowError.nodeMessage.test(message))
-    return new IntrinsicGasTooLowError({ cause: err, gas: args?.gas });
+    return new IntrinsicGasTooLowError({ cause: err2, gas: args?.gas });
   if (TransactionTypeNotSupportedError.nodeMessage.test(message))
-    return new TransactionTypeNotSupportedError({ cause: err });
+    return new TransactionTypeNotSupportedError({ cause: err2 });
   if (TipAboveFeeCapError.nodeMessage.test(message))
     return new TipAboveFeeCapError({
-      cause: err,
+      cause: err2,
       maxFeePerGas: args?.maxFeePerGas,
       maxPriorityFeePerGas: args?.maxPriorityFeePerGas
     });
   return new UnknownNodeError({
-    cause: err
+    cause: err2
   });
 }
 var init_getNodeError = __esm({
@@ -7344,7 +7344,7 @@ function formatTransactionRequest(request, _) {
     rpcRequest.blobVersionedHashes = request.blobVersionedHashes;
   if (typeof request.blobs !== "undefined") {
     if (typeof request.blobs[0] !== "string")
-      rpcRequest.blobs = request.blobs.map((x) => bytesToHex(x));
+      rpcRequest.blobs = request.blobs.map((x2) => bytesToHex(x2));
     else
       rpcRequest.blobs = request.blobs;
   }
@@ -7670,12 +7670,12 @@ var init_errors2 = __esm({
 });
 
 // node_modules/ox/_esm/core/Errors.js
-function walk2(err, fn) {
-  if (fn?.(err))
-    return err;
-  if (err && typeof err === "object" && "cause" in err && err.cause)
-    return walk2(err.cause, fn);
-  return fn ? null : err;
+function walk2(err2, fn) {
+  if (fn?.(err2))
+    return err2;
+  if (err2 && typeof err2 === "object" && "cause" in err2 && err2.cause)
+    return walk2(err2.cause, fn);
+  return fn ? null : err2;
 }
 var BaseError3;
 var init_Errors = __esm({
@@ -7719,7 +7719,7 @@ var init_Errors = __esm({
             docsPath8 ? `See: ${docs}` : void 0,
             showVersion ? `Version: ${version4}` : void 0
           ] : []
-        ].filter((x) => typeof x === "string").join("\n");
+        ].filter((x2) => typeof x2 === "string").join("\n");
         super(message, options.cause ? { cause: options.cause } : void 0);
         Object.defineProperty(this, "details", {
           enumerable: true,
@@ -7849,9 +7849,9 @@ function pad2(bytes, options = {}) {
       type: "Bytes"
     });
   const paddedBytes = new Uint8Array(size5);
-  for (let i = 0; i < size5; i++) {
+  for (let i2 = 0; i2 < size5; i2++) {
     const padEnd = dir === "right";
-    paddedBytes[padEnd ? i : size5 - i - 1] = bytes[padEnd ? i : bytes.length - i - 1];
+    paddedBytes[padEnd ? i2 : size5 - i2 - 1] = bytes[padEnd ? i2 : bytes.length - i2 - 1];
   }
   return paddedBytes;
 }
@@ -7859,8 +7859,8 @@ function trim2(value, options = {}) {
   const { dir = "left" } = options;
   let data = value;
   let sliceLength = 0;
-  for (let i = 0; i < data.length - 1; i++) {
-    if (data[dir === "left" ? i : data.length - i - 1].toString() === "0")
+  for (let i2 = 0; i2 < data.length - 1; i2++) {
+    if (data[dir === "left" ? i2 : data.length - i2 - 1].toString() === "0")
       sliceLength++;
     else
       break;
@@ -7925,8 +7925,8 @@ function trim3(value, options = {}) {
   const { dir = "left" } = options;
   let data = value.replace("0x", "");
   let sliceLength = 0;
-  for (let i = 0; i < data.length - 1; i++) {
-    if (data[dir === "left" ? i : data.length - i - 1].toString() === "0")
+  for (let i2 = 0; i2 < data.length - 1; i2++) {
+    if (data[dir === "left" ? i2 : data.length - i2 - 1].toString() === "0")
       sliceLength++;
     else
       break;
@@ -8166,7 +8166,7 @@ function assert2(value, options = {}) {
     throw new InvalidHexValueError(value);
 }
 function concat2(...values) {
-  return `0x${values.reduce((acc, x) => acc + x.replace("0x", ""), "")}`;
+  return `0x${values.reduce((acc, x2) => acc + x2.replace("0x", ""), "")}`;
 }
 function from3(value) {
   if (value instanceof Uint8Array)
@@ -8185,8 +8185,8 @@ function fromBoolean(value, options = {}) {
 }
 function fromBytes(value, options = {}) {
   let string = "";
-  for (let i = 0; i < value.length; i++)
-    string += hexes3[value[i]];
+  for (let i2 = 0; i2 < value.length; i2++)
+    string += hexes3[value[i2]];
   const hex = `0x${string}`;
   if (typeof options.size === "number") {
     assertSize3(hex, options.size);
@@ -8282,10 +8282,10 @@ var init_Hex = __esm({
     init_hex();
     init_Json();
     encoder4 = /* @__PURE__ */ new TextEncoder();
-    hexes3 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i) => i.toString(16).padStart(2, "0"));
+    hexes3 = /* @__PURE__ */ Array.from({ length: 256 }, (_v, i2) => i2.toString(16).padStart(2, "0"));
     IntegerOutOfRangeError2 = class extends BaseError3 {
-      constructor({ max, min, signed, size: size5, value }) {
-        super(`Number \`${value}\` is not in safe${size5 ? ` ${size5 * 8}-bit` : ""}${signed ? " signed" : " unsigned"} integer range ${max ? `(\`${min}\` to \`${max}\`)` : `(above \`${min}\`)`}`);
+      constructor({ max: max2, min, signed, size: size5, value }) {
+        super(`Number \`${value}\` is not in safe${size5 ? ` ${size5 * 8}-bit` : ""}${signed ? " signed" : " unsigned"} integer range ${max2 ? `(\`${min}\` to \`${max2}\`)` : `(above \`${min}\`)`}`);
         Object.defineProperty(this, "name", {
           enumerable: true,
           configurable: true,
@@ -9035,7 +9035,7 @@ function encodeDeployData(parameters) {
   const { abi: abi2, args, bytecode } = parameters;
   if (!args || args.length === 0)
     return bytecode;
-  const description = abi2.find((x) => "type" in x && x.type === "constructor");
+  const description = abi2.find((x2) => "type" in x2 && x2.type === "constructor");
   if (!description)
     throw new AbiConstructorNotFoundError({ docsPath: docsPath5 });
   if (!("inputs" in description))
@@ -9081,11 +9081,11 @@ var init_getChainContractAddress = __esm({
 });
 
 // node_modules/viem/_esm/utils/errors/getCallError.js
-function getCallError(err, { docsPath: docsPath8, ...args }) {
+function getCallError(err2, { docsPath: docsPath8, ...args }) {
   const cause = (() => {
-    const cause2 = getNodeError(err, args);
+    const cause2 = getNodeError(err2, args);
     if (cause2 instanceof UnknownNodeError)
-      return err;
+      return err2;
     return cause2;
   })();
   return new CallExecutionError(cause, {
@@ -9127,14 +9127,14 @@ function createBatchScheduler({ fn, id, shouldSplitBatch, wait: wait2 = 0, sort 
     fn(args).then((data) => {
       if (sort && Array.isArray(data))
         data.sort(sort);
-      for (let i = 0; i < scheduler.length; i++) {
-        const { resolve } = scheduler[i];
-        resolve?.([data[i], data]);
+      for (let i2 = 0; i2 < scheduler.length; i2++) {
+        const { resolve } = scheduler[i2];
+        resolve?.([data[i2], data]);
       }
-    }).catch((err) => {
-      for (let i = 0; i < scheduler.length; i++) {
-        const { reject } = scheduler[i];
-        reject?.(err);
+    }).catch((err2) => {
+      for (let i2 = 0; i2 < scheduler.length; i2++) {
+        const { reject } = scheduler[i2];
+        reject?.(err2);
       }
     });
   };
@@ -9225,7 +9225,7 @@ var init_ccip = __esm({
 function decodeFunctionData(parameters) {
   const { abi: abi2, data } = parameters;
   const signature = slice(data, 0, 4);
-  const description = abi2.find((x) => x.type === "function" && signature === toFunctionSelector(formatAbiItem2(x)));
+  const description = abi2.find((x2) => x2.type === "function" && signature === toFunctionSelector(formatAbiItem2(x2)));
   if (!description)
     throw new AbiFunctionSignatureNotFoundError(signature, {
       docsPath: "/docs/contract/decodeFunctionData"
@@ -9321,13 +9321,13 @@ async function localBatchGatewayRequest(parameters) {
   const { args: [queries] } = decodeFunctionData({ abi: batchGatewayAbi, data });
   const failures = [];
   const responses = [];
-  await Promise.all(queries.map(async (query, i) => {
+  await Promise.all(queries.map(async (query, i2) => {
     try {
-      responses[i] = query.urls.includes(localBatchGatewayUrl) ? await localBatchGatewayRequest({ data: query.data, ccipRequest: ccipRequest2 }) : await ccipRequest2(query);
-      failures[i] = false;
-    } catch (err) {
-      failures[i] = true;
-      responses[i] = encodeError(err);
+      responses[i2] = query.urls.includes(localBatchGatewayUrl) ? await localBatchGatewayRequest({ data: query.data, ccipRequest: ccipRequest2 }) : await ccipRequest2(query);
+      failures[i2] = false;
+    } catch (err2) {
+      failures[i2] = true;
+      responses[i2] = encodeError(err2);
     }
   }));
   return encodeFunctionResult({
@@ -9395,14 +9395,14 @@ async function offchainLookup(client, { blockNumber, blockTag, data, requestOpti
       to
     });
     return data_;
-  } catch (err) {
+  } catch (err2) {
     if (requestOptions?.signal?.aborted)
       throw getAbortError(requestOptions.signal);
-    if (isAbortError(err))
-      throw err;
+    if (isAbortError(err2))
+      throw err2;
     throw new OffchainLookupError({
       callbackSelector,
-      cause: err,
+      cause: err2,
       data,
       extraData,
       sender,
@@ -9412,10 +9412,10 @@ async function offchainLookup(client, { blockNumber, blockTag, data, requestOpti
 }
 async function ccipRequest({ data, requestOptions, sender, urls }) {
   let error = new Error("An unknown error occurred.");
-  for (let i = 0; i < urls.length; i++) {
+  for (let i2 = 0; i2 < urls.length; i2++) {
     if (requestOptions?.signal?.aborted)
       throw getAbortError(requestOptions.signal);
-    const url = urls[i];
+    const url = urls[i2];
     const method = url.includes("{data}") ? "GET" : "POST";
     const body = method === "POST" ? { data, sender } : void 0;
     const headers = method === "POST" ? { "Content-Type": "application/json" } : {};
@@ -9450,14 +9450,14 @@ async function ccipRequest({ data, requestOptions, sender, urls }) {
         continue;
       }
       return result;
-    } catch (err) {
+    } catch (err2) {
       if (requestOptions?.signal?.aborted)
         throw getAbortError(requestOptions.signal);
-      if (isAbortError(err))
-        throw err;
+      if (isAbortError(err2))
+        throw err2;
       error = new HttpRequestError({
         body,
-        details: err.message,
+        details: err2.message,
         url
       });
     }
@@ -9581,9 +9581,9 @@ async function call(client, args) {
             requireCanonical,
             rpcStateOverride
           });
-      } catch (err) {
-        if (!(err instanceof ClientChainNotConfiguredError) && !(err instanceof ChainDoesNotSupportContract))
-          throw err;
+      } catch (err2) {
+        if (!(err2 instanceof ClientChainNotConfiguredError) && !(err2 instanceof ChainDoesNotSupportContract))
+          throw err2;
       }
     }
     const params = (() => {
@@ -9606,12 +9606,12 @@ async function call(client, args) {
     if (response === "0x")
       return { data: void 0 };
     return { data: response };
-  } catch (err) {
+  } catch (err2) {
     if (requestOptions?.signal?.aborted)
       throw getAbortError(requestOptions.signal);
-    if (isAbortError(err))
-      throw err;
-    const data2 = getRevertErrorData(err);
+    if (isAbortError(err2))
+      throw err2;
+    const data2 = getRevertErrorData(err2);
     const { offchainLookup: offchainLookup2, offchainLookupSignature: offchainLookupSignature2 } = await Promise.resolve().then(() => (init_ccip2(), ccip_exports));
     if (client.ccipRead !== false && data2?.slice(0, 10) === offchainLookupSignature2 && to)
       return {
@@ -9619,7 +9619,7 @@ async function call(client, args) {
       };
     if (deploylessCall && data2?.slice(0, 10) === "0x101bb98d")
       throw new CounterfactualDeploymentFailedError({ factory });
-    throw getCallError(err, {
+    throw getCallError(err2, {
       ...args,
       account: account2,
       chain: client.chain
@@ -9634,7 +9634,7 @@ function shouldPerformMulticall({ request }) {
     return false;
   if (!to)
     return false;
-  if (Object.values(request_).filter((x) => typeof x !== "undefined").length > 0)
+  if (Object.values(request_).filter((x2) => typeof x2 !== "undefined").length > 0)
     return false;
   return true;
 }
@@ -9741,10 +9741,10 @@ function toDeploylessCallViaFactoryData(parameters) {
     args: [to, data, factory, factoryData]
   });
 }
-function getRevertErrorData(err) {
-  if (!(err instanceof BaseError2))
+function getRevertErrorData(err2) {
+  if (!(err2 instanceof BaseError2))
     return void 0;
-  const error = err.walk();
+  const error = err2.walk();
   return typeof error?.data === "object" ? error.data?.data : error.data;
 }
 var requestOptionsId, requestOptionsIds;
@@ -9823,12 +9823,12 @@ function encodeEventTopics(parameters) {
   let topics = [];
   if (args && "inputs" in abiItem) {
     const indexedInputs = abiItem.inputs?.filter((param) => "indexed" in param && param.indexed);
-    const args_ = Array.isArray(args) ? args : Object.values(args).length > 0 ? indexedInputs?.map((x) => args[x.name]) ?? [] : [];
+    const args_ = Array.isArray(args) ? args : Object.values(args).length > 0 ? indexedInputs?.map((x2) => args[x2.name]) ?? [] : [];
     if (args_.length > 0) {
-      topics = indexedInputs?.map((param, i) => {
-        if (Array.isArray(args_[i]))
-          return args_[i].map((_, j) => encodeArg({ param, value: args_[i][j] }));
-        return typeof args_[i] !== "undefined" && args_[i] !== null ? encodeArg({ param, value: args_[i] }) : null;
+      topics = indexedInputs?.map((param, i2) => {
+        if (Array.isArray(args_[i2]))
+          return args_[i2].map((_, j) => encodeArg({ param, value: args_[i2][j] }));
+        return typeof args_[i2] !== "undefined" && args_[i2] !== null ? encodeArg({ param, value: args_[i2] }) : null;
       }) ?? [];
     }
   }
@@ -9904,22 +9904,22 @@ init_contract();
 init_request();
 init_rpc();
 var EXECUTION_REVERTED_ERROR_CODE = 3;
-function getContractError(err, { abi: abi2, address, args, docsPath: docsPath8, functionName, sender }) {
-  const error = err instanceof RawContractError ? err : err instanceof BaseError2 ? err.walk((err2) => typeof err2 === "object" && err2 !== null && "data" in err2) || err.walk() : {};
+function getContractError(err2, { abi: abi2, address, args, docsPath: docsPath8, functionName, sender }) {
+  const error = err2 instanceof RawContractError ? err2 : err2 instanceof BaseError2 ? err2.walk((err3) => typeof err3 === "object" && err3 !== null && "data" in err3) || err2.walk() : {};
   const { code, data, details, message, shortMessage } = error;
   const cause = (() => {
-    if (err instanceof AbiDecodingZeroDataError)
-      return new ContractFunctionZeroDataError({ functionName, cause: err });
+    if (err2 instanceof AbiDecodingZeroDataError)
+      return new ContractFunctionZeroDataError({ functionName, cause: err2 });
     if ([EXECUTION_REVERTED_ERROR_CODE, InternalRpcError.code].includes(code) && (data || details || message || shortMessage) || code === InvalidInputRpcError.code && details === "execution reverted" && data) {
       return new ContractFunctionRevertedError({
         abi: abi2,
         data: typeof data === "object" ? data.data : data,
         functionName,
         message: error instanceof RpcRequestError ? details : shortMessage ?? message,
-        cause: err
+        cause: err2
       });
     }
-    return err;
+    return err2;
   })();
   return new ContractFunctionExecutionError(cause, {
     abi: abi2,
@@ -10003,11 +10003,11 @@ function toRlp(bytes, to = "hex") {
 }
 function getEncodable(bytes) {
   if (Array.isArray(bytes))
-    return getEncodableList(bytes.map((x) => getEncodable(x)));
+    return getEncodableList(bytes.map((x2) => getEncodable(x2)));
   return getEncodableBytes(bytes);
 }
 function getEncodableList(list) {
-  const bodyLength = list.reduce((acc, x) => acc + x.length, 0);
+  const bodyLength = list.reduce((acc, x2) => acc + x2.length, 0);
   const sizeOfBodyLength = getSizeOfLength(bodyLength);
   const length = (() => {
     if (bodyLength <= 55)
@@ -10152,11 +10152,11 @@ var EstimateGasExecutionError = class extends BaseError2 {
 // node_modules/viem/_esm/utils/errors/getEstimateGasError.js
 init_node();
 init_getNodeError();
-function getEstimateGasError(err, { docsPath: docsPath8, ...args }) {
+function getEstimateGasError(err2, { docsPath: docsPath8, ...args }) {
   const cause = (() => {
-    const cause2 = getNodeError(err, args);
+    const cause2 = getNodeError(err2, args);
     if (cause2 instanceof UnknownNodeError)
-      return err;
+      return err2;
     return cause2;
   })();
   return new EstimateGasExecutionError(cause, {
@@ -10471,11 +10471,11 @@ init_toHex();
 function blobsToCommitments(parameters) {
   const { kzg } = parameters;
   const to = parameters.to ?? (typeof parameters.blobs[0] === "string" ? "hex" : "bytes");
-  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x) => hexToBytes(x)) : parameters.blobs;
+  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x2) => hexToBytes(x2)) : parameters.blobs;
   const commitments = [];
   for (const blob of blobs)
     commitments.push(Uint8Array.from(kzg.blobToKzgCommitment(blob)));
-  return to === "bytes" ? commitments : commitments.map((x) => bytesToHex(x));
+  return to === "bytes" ? commitments : commitments.map((x2) => bytesToHex(x2));
 }
 
 // node_modules/viem/_esm/utils/blob/blobsToProofs.js
@@ -10484,15 +10484,15 @@ init_toHex();
 function blobsToProofs(parameters) {
   const { kzg } = parameters;
   const to = parameters.to ?? (typeof parameters.blobs[0] === "string" ? "hex" : "bytes");
-  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x) => hexToBytes(x)) : parameters.blobs;
-  const commitments = typeof parameters.commitments[0] === "string" ? parameters.commitments.map((x) => hexToBytes(x)) : parameters.commitments;
+  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x2) => hexToBytes(x2)) : parameters.blobs;
+  const commitments = typeof parameters.commitments[0] === "string" ? parameters.commitments.map((x2) => hexToBytes(x2)) : parameters.commitments;
   const proofs = [];
-  for (let i = 0; i < blobs.length; i++) {
-    const blob = blobs[i];
-    const commitment = commitments[i];
+  for (let i2 = 0; i2 < blobs.length; i2++) {
+    const blob = blobs[i2];
+    const commitment = commitments[i2];
     proofs.push(Uint8Array.from(kzg.computeBlobKzgProof(blob, commitment)));
   }
-  return to === "bytes" ? proofs : proofs.map((x) => bytesToHex(x));
+  return to === "bytes" ? proofs : proofs.map((x2) => bytesToHex(x2));
 }
 
 // node_modules/viem/_esm/utils/blob/commitmentToVersionedHash.js
@@ -10621,7 +10621,7 @@ function toBlobs(parameters) {
     }
     blobs.push(blob);
   }
-  return to === "bytes" ? blobs.map((x) => x.bytes) : blobs.map((x) => bytesToHex(x.bytes));
+  return to === "bytes" ? blobs.map((x2) => x2.bytes) : blobs.map((x2) => bytesToHex(x2.bytes));
 }
 
 // node_modules/viem/_esm/utils/blob/toBlobSidecars.js
@@ -10631,11 +10631,11 @@ function toBlobSidecars(parameters) {
   const commitments = parameters.commitments ?? blobsToCommitments({ blobs, kzg, to });
   const proofs = parameters.proofs ?? blobsToProofs({ blobs, commitments, kzg, to });
   const sidecars = [];
-  for (let i = 0; i < blobs.length; i++)
+  for (let i2 = 0; i2 < blobs.length; i2++)
     sidecars.push({
-      blob: blobs[i],
-      commitment: commitments[i],
-      proof: proofs[i]
+      blob: blobs[i2],
+      commitment: commitments[i2],
+      proof: proofs[i2]
     });
   return sidecars;
 }
@@ -10672,11 +10672,11 @@ init_transaction();
 init_node();
 init_transaction();
 init_getNodeError();
-function getTransactionError(err, { docsPath: docsPath8, ...args }) {
+function getTransactionError(err2, { docsPath: docsPath8, ...args }) {
   const cause = (() => {
-    const cause2 = getNodeError(err, args);
+    const cause2 = getNodeError(err2, args);
     if (cause2 instanceof UnknownNodeError)
-      return err;
+      return err2;
     return cause2;
   })();
   return new TransactionExecutionError(cause, {
@@ -10802,8 +10802,8 @@ async function fillTransaction(client, parameters) {
       },
       ...response.capabilities ? { capabilities: response.capabilities } : {}
     };
-  } catch (err) {
-    throw getTransactionError(err, {
+  } catch (err2) {
+    throw getTransactionError(err2, {
       ...parameters,
       chain: client.chain
     });
@@ -11102,8 +11102,8 @@ async function estimateGas(client, args) {
         rpcStateOverride
       ] : block ? [request, block] : [request]
     }));
-  } catch (err) {
-    throw getEstimateGasError(err, {
+  } catch (err2) {
+    throw getEstimateGasError(err2, {
       ...args,
       account: account2,
       chain: client.chain
@@ -11178,17 +11178,17 @@ function decodeEventLog(parameters) {
   const [signature, ...argTopics] = topics;
   if (!signature)
     throw new AbiEventSignatureEmptyTopicsError({ docsPath: docsPath3 });
-  const abiItem = abi2.find((x) => x.type === "event" && signature === toEventSelector(formatAbiItem2(x)));
+  const abiItem = abi2.find((x2) => x2.type === "event" && signature === toEventSelector(formatAbiItem2(x2)));
   if (!(abiItem && "name" in abiItem) || abiItem.type !== "event")
     throw new AbiEventSignatureNotFoundError(signature, { docsPath: docsPath3 });
   const { name, inputs } = abiItem;
-  const isUnnamed = inputs?.some((x) => !("name" in x && x.name));
+  const isUnnamed = inputs?.some((x2) => !("name" in x2 && x2.name));
   const args = isUnnamed ? [] : {};
-  const indexedInputs = inputs.map((x, i) => [x, i]).filter(([x]) => "indexed" in x && x.indexed);
+  const indexedInputs = inputs.map((x2, i2) => [x2, i2]).filter(([x2]) => "indexed" in x2 && x2.indexed);
   const missingIndexedInputs = [];
-  for (let i = 0; i < indexedInputs.length; i++) {
-    const [param, argIndex] = indexedInputs[i];
-    const topic = argTopics[i];
+  for (let i2 = 0; i2 < indexedInputs.length; i2++) {
+    const [param, argIndex] = indexedInputs[i2];
+    const topic = argTopics[i2];
     if (!topic) {
       if (strict)
         throw new DecodeLogTopicsMismatch({
@@ -11203,7 +11203,7 @@ function decodeEventLog(parameters) {
       value: topic
     });
   }
-  const nonIndexedInputs = inputs.filter((x) => !("indexed" in x && x.indexed));
+  const nonIndexedInputs = inputs.filter((x2) => !("indexed" in x2 && x2.indexed));
   const inputsToDecode = strict ? nonIndexedInputs : [...missingIndexedInputs.map(([param]) => param), ...nonIndexedInputs];
   if (inputsToDecode.length > 0) {
     if (data && data !== "0x") {
@@ -11217,23 +11217,23 @@ function decodeEventLog(parameters) {
             }
           }
           if (isUnnamed) {
-            for (let i = 0; i < inputs.length; i++)
-              if (args[i] === void 0 && dataIndex < decodedData.length)
-                args[i] = decodedData[dataIndex++];
+            for (let i2 = 0; i2 < inputs.length; i2++)
+              if (args[i2] === void 0 && dataIndex < decodedData.length)
+                args[i2] = decodedData[dataIndex++];
           } else
-            for (let i = 0; i < nonIndexedInputs.length; i++)
-              args[nonIndexedInputs[i].name] = decodedData[dataIndex++];
+            for (let i2 = 0; i2 < nonIndexedInputs.length; i2++)
+              args[nonIndexedInputs[i2].name] = decodedData[dataIndex++];
         }
-      } catch (err) {
+      } catch (err2) {
         if (strict) {
-          if (err instanceof AbiDecodingDataSizeTooSmallError || err instanceof PositionOutOfBoundsError)
+          if (err2 instanceof AbiDecodingDataSizeTooSmallError || err2 instanceof PositionOutOfBoundsError)
             throw new DecodeLogDataMismatch({
               abiItem,
               data,
               params: inputsToDecode,
               size: size(data)
             });
-          throw err;
+          throw err2;
         }
       }
     } else if (strict) {
@@ -11300,7 +11300,7 @@ function parseEventLogs(parameters) {
           strict: false
         });
       } catch {
-        const isUnnamed = abiItem.abi.inputs?.some((x) => !("name" in x && x.name));
+        const isUnnamed = abiItem.abi.inputs?.some((x2) => !("name" in x2 && x2.name));
         return {
           ...formattedLog,
           args: isUnnamed ? [] : {},
@@ -11412,7 +11412,7 @@ async function getLogs(client, { address, blockHash, fromBlock, toBlock, event, 
 async function getContractEvents(client, parameters) {
   const { abi: abi2, address, args, blockHash, eventName, fromBlock, toBlock, strict } = parameters;
   const event = eventName ? getAbiItem({ abi: abi2, name: eventName }) : void 0;
-  const events = !event ? abi2.filter((x) => x.type === "event") : void 0;
+  const events = !event ? abi2.filter((x2) => x2.type === "event") : void 0;
   return getAction(client, getLogs, "getLogs")({
     address,
     args,
@@ -11767,10 +11767,10 @@ function watchContractEvent(client, parameters) {
           else
             for (const log of logs)
               emit.onLogs([log]);
-        } catch (err) {
-          if (filter && err instanceof InvalidInputRpcError)
+        } catch (err2) {
+          if (filter && err2 instanceof InvalidInputRpcError)
             initialized = false;
-          emit.onError?.(err);
+          emit.onError?.(err2);
         }
       }, {
         emitOnBegin: true,
@@ -11833,14 +11833,14 @@ function watchContractEvent(client, parameters) {
                   eventName: eventName2
                 });
                 emit.onLogs([formatted]);
-              } catch (err) {
+              } catch (err2) {
                 let eventName2;
                 let isUnnamed;
-                if (err instanceof DecodeLogDataMismatch || err instanceof DecodeLogTopicsMismatch) {
+                if (err2 instanceof DecodeLogDataMismatch || err2 instanceof DecodeLogTopicsMismatch) {
                   if (strict_)
                     return;
-                  eventName2 = err.abiItem.name;
-                  isUnnamed = err.abiItem.inputs?.some((x) => !("name" in x && x.name));
+                  eventName2 = err2.abiItem.name;
+                  isUnnamed = err2.abiItem.inputs?.some((x2) => !("name" in x2 && x2.name));
                 }
                 const formatted = formatLog(log, {
                   args: isUnnamed ? [] : {},
@@ -11856,8 +11856,8 @@ function watchContractEvent(client, parameters) {
           unsubscribe = unsubscribe_;
           if (!active)
             unsubscribe();
-        } catch (err) {
-          onError?.(err);
+        } catch (err2) {
+          onError?.(err2);
         }
       })();
       return () => unsubscribe();
@@ -12079,12 +12079,12 @@ async function sendTransaction(client, parameters) {
       docsPath: "/docs/actions/wallet/sendTransaction",
       type: account2?.type
     });
-  } catch (err) {
-    if (err instanceof AccountTypeNotSupportedError)
-      throw err;
+  } catch (err2) {
+    if (err2 instanceof AccountTypeNotSupportedError)
+      throw err2;
     if (nonceManagerParameters)
       account2?.nonceManager?.reset(nonceManagerParameters);
-    throw getTransactionError(err, {
+    throw getTransactionError(err2, {
       ...parameters,
       account: account2,
       chain: parameters.chain || void 0
@@ -12167,8 +12167,8 @@ function withRetry(fn, { delay: delay_ = 100, retryCount = 2, shouldRetry: shoul
         if (delay) {
           try {
             await wait(delay, { signal });
-          } catch (err) {
-            reject(err);
+          } catch (err2) {
+            reject(err2);
             return;
           }
         }
@@ -12177,18 +12177,18 @@ function withRetry(fn, { delay: delay_ = 100, retryCount = 2, shouldRetry: shoul
       try {
         const data = await fn();
         resolve(data);
-      } catch (err) {
+      } catch (err2) {
         if (signal?.aborted) {
           reject(getAbortError(signal));
           return;
         }
-        if (isAbortError(err)) {
-          reject(err);
+        if (isAbortError(err2)) {
+          reject(err2);
           return;
         }
-        if (count < retryCount && await shouldRetry2({ count, error: err }))
-          return retry({ error: err });
-        reject(err);
+        if (count < retryCount && await shouldRetry2({ count, error: err2 }))
+          return retry({ error: err2 });
+        reject(err2);
       }
     };
     void attemptRetry().catch(reject);
@@ -12294,8 +12294,8 @@ async function sendCalls(client, parameters) {
     if (typeof response === "string")
       return { id: response };
     return response;
-  } catch (err) {
-    const error = err;
+  } catch (err2) {
+    const error = err2;
     if (experimental_fallback && (error.name === "MethodNotFoundRpcError" || error.name === "MethodNotSupportedRpcError" || error.name === "UnknownRpcError" || error.details.toLowerCase() === "this request method is not supported" || error.details.toLowerCase().includes("does not exist / is not available") || error.details.toLowerCase().includes("missing or invalid. request()") || error.details.toLowerCase().includes("did not match any variant of untagged enum") || error.details.toLowerCase().includes("account upgraded to unsupported contract") || error.details.toLowerCase().includes("eip-7702 not supported") || error.details.toLowerCase().includes("unsupported wc_ method") || // magic.link
     error.details.toLowerCase().includes("feature toggled misconfigured") || // Trust Wallet
     error.details.toLowerCase().includes("jsonrpcengine: response has no error or result for request"))) {
@@ -12346,7 +12346,7 @@ async function sendCalls(client, parameters) {
         ])
       };
     }
-    throw getTransactionError(err, {
+    throw getTransactionError(err2, {
       ...parameters,
       account: account2,
       chain: parameters.chain
@@ -12488,7 +12488,7 @@ function uid(length = 11) {
   if (!buffer || index + length > size4 * 2) {
     buffer = "";
     index = 0;
-    for (let i = 0; i < size4; i++) {
+    for (let i2 = 0; i2 < size4; i2++) {
       buffer += (256 + Math.random() * 256 | 0).toString(16).substring(1);
     }
   }
@@ -12589,10 +12589,10 @@ init_toHex();
 // node_modules/viem/_esm/utils/ens/errors.js
 init_base();
 init_contract();
-function isNullUniversalResolverError(err) {
-  if (!(err instanceof BaseError2))
+function isNullUniversalResolverError(err2) {
+  if (!(err2 instanceof BaseError2))
     return false;
-  const cause = err.walk((e) => e instanceof ContractFunctionRevertedError);
+  const cause = err2.walk((e) => e instanceof ContractFunctionRevertedError);
   if (!(cause instanceof ContractFunctionRevertedError))
     return false;
   if (cause.data?.errorName === "HttpError")
@@ -12640,9 +12640,9 @@ function namehash(name) {
   if (!name)
     return bytesToHex(result);
   const labels = name.split(".");
-  for (let i = labels.length - 1; i >= 0; i -= 1) {
-    const hashFromEncodedLabel = encodedLabelToLabelhash(labels[i]);
-    const hashed = hashFromEncodedLabel ? toBytes(hashFromEncodedLabel) : keccak256(stringToBytes(labels[i]), "bytes");
+  for (let i2 = labels.length - 1; i2 >= 0; i2 -= 1) {
+    const hashFromEncodedLabel = encodedLabelToLabelhash(labels[i2]);
+    const hashed = hashFromEncodedLabel ? toBytes(hashFromEncodedLabel) : keccak256(stringToBytes(labels[i2]), "bytes");
     result = keccak256(concat([result, hashed]), "bytes");
   }
   return bytesToHex(result);
@@ -12675,10 +12675,10 @@ function packetToBytes(packet) {
   const bytes = new Uint8Array(stringToBytes(value).byteLength + 2);
   let offset = 0;
   const list = value.split(".");
-  for (let i = 0; i < list.length; i++) {
-    let encoded = stringToBytes(list[i]);
+  for (let i2 = 0; i2 < list.length; i2++) {
+    let encoded = stringToBytes(list[i2]);
     if (encoded.byteLength > 255)
-      encoded = stringToBytes(encodeLabelhash(labelhash(list[i])));
+      encoded = stringToBytes(encodeLabelhash(labelhash(list[i2])));
     bytes[offset] = encoded.length;
     bytes.set(encoded, offset + 1);
     offset += encoded.length + 1;
@@ -12739,12 +12739,12 @@ async function getEnsAddress(client, parameters) {
     if (trim(address) === "0x00")
       return null;
     return address;
-  } catch (err) {
+  } catch (err2) {
     if (strict)
-      throw err;
-    if (isNullUniversalResolverError(err))
+      throw err2;
+    if (isNullUniversalResolverError(err2))
       return null;
-    throw err;
+    throw err2;
   }
 }
 function decodeAddress2({ coinType, data, args }) {
@@ -12755,13 +12755,13 @@ function decodeAddress2({ coinType, data, args }) {
       functionName: "addr",
       data
     });
-  } catch (err) {
+  } catch (err2) {
     if (coinType == null)
-      throw err;
+      throw err2;
     const address = trim(data);
     if (size(address) === 20)
       return getAddress(address);
-    throw err;
+    throw err2;
   }
 }
 
@@ -13049,12 +13049,12 @@ async function getEnsText(client, parameters) {
       data: res[0]
     });
     return record === "" ? null : record;
-  } catch (err) {
+  } catch (err2) {
     if (strict)
-      throw err;
-    if (isNullUniversalResolverError(err))
+      throw err2;
+    if (isNullUniversalResolverError(err2))
       return null;
-    throw err;
+    throw err2;
   }
 }
 
@@ -13111,12 +13111,12 @@ async function getEnsName(client, parameters) {
     const readContractAction = getAction(client, readContract, "readContract");
     const [name] = await readContractAction(readContractParameters);
     return name || null;
-  } catch (err) {
+  } catch (err2) {
     if (strict)
-      throw err;
-    if (isNullUniversalResolverError(err))
+      throw err2;
+    if (isNullUniversalResolverError(err2))
       return null;
-    throw err;
+    throw err2;
   }
 }
 
@@ -13207,8 +13207,8 @@ async function createAccessList(client, args) {
       accessList: response.accessList,
       gasUsed: BigInt(response.gasUsed)
     };
-  } catch (err) {
-    throw getCallError(err, {
+  } catch (err2) {
+    throw getCallError(err2, {
       ...args,
       account: account2,
       chain: client.chain
@@ -13610,8 +13610,8 @@ function serializeAccessList(accessList) {
   if (!accessList || accessList.length === 0)
     return [];
   const serializedAccessList = [];
-  for (let i = 0; i < accessList.length; i++) {
-    const { address, storageKeys } = accessList[i];
+  for (let i2 = 0; i2 < accessList.length; i2++) {
+    const { address, storageKeys } = accessList[i2];
     for (let j = 0; j < storageKeys.length; j++) {
       if (storageKeys[j].length - 2 !== 64) {
         throw new InvalidStorageKeySizeError({ storageKey: storageKeys[j] });
@@ -13666,7 +13666,7 @@ function serializeTransactionEIP4844(transaction, signature) {
   let blobVersionedHashes = transaction.blobVersionedHashes;
   let sidecars = transaction.sidecars;
   if (transaction.blobs && (typeof blobVersionedHashes === "undefined" || typeof sidecars === "undefined")) {
-    const blobs2 = typeof transaction.blobs[0] === "string" ? transaction.blobs : transaction.blobs.map((x) => bytesToHex(x));
+    const blobs2 = typeof transaction.blobs[0] === "string" ? transaction.blobs : transaction.blobs.map((x2) => bytesToHex(x2));
     const kzg = transaction.kzg;
     const commitments2 = blobsToCommitments({
       blobs: blobs2,
@@ -13700,8 +13700,8 @@ function serializeTransactionEIP4844(transaction, signature) {
   const commitments = [];
   const proofs = [];
   if (sidecars)
-    for (let i = 0; i < sidecars.length; i++) {
-      const { blob, commitment, proof } = sidecars[i];
+    for (let i2 = 0; i2 < sidecars.length; i2++) {
+      const { blob, commitment, proof } = sidecars[i2];
       blobs.push(blob);
       commitments.push(commitment);
       proofs.push(proof);
@@ -13900,97 +13900,97 @@ function buildRequest(request, options = {}) {
           throw getAbortError(signal);
         if (isAbortError(err_))
           throw err_;
-        const err = err_;
-        switch (err.code) {
+        const err2 = err_;
+        switch (err2.code) {
           // -32700
           case ParseRpcError.code:
-            throw new ParseRpcError(err);
+            throw new ParseRpcError(err2);
           // -32600
           case InvalidRequestRpcError.code:
-            throw new InvalidRequestRpcError(err);
+            throw new InvalidRequestRpcError(err2);
           // -32601
           case MethodNotFoundRpcError.code:
-            throw new MethodNotFoundRpcError(err, { method: args.method });
+            throw new MethodNotFoundRpcError(err2, { method: args.method });
           // -32602
           case InvalidParamsRpcError.code:
-            throw new InvalidParamsRpcError(err);
+            throw new InvalidParamsRpcError(err2);
           // -32603
           case InternalRpcError.code:
-            throw new InternalRpcError(err);
+            throw new InternalRpcError(err2);
           // -32000
           case InvalidInputRpcError.code:
-            throw new InvalidInputRpcError(err);
+            throw new InvalidInputRpcError(err2);
           // -32001
           case ResourceNotFoundRpcError.code:
-            throw new ResourceNotFoundRpcError(err);
+            throw new ResourceNotFoundRpcError(err2);
           // -32002
           case ResourceUnavailableRpcError.code:
-            throw new ResourceUnavailableRpcError(err);
+            throw new ResourceUnavailableRpcError(err2);
           // -32003
           case TransactionRejectedRpcError.code:
-            throw new TransactionRejectedRpcError(err);
+            throw new TransactionRejectedRpcError(err2);
           // -32004
           case MethodNotSupportedRpcError.code:
-            throw new MethodNotSupportedRpcError(err, {
+            throw new MethodNotSupportedRpcError(err2, {
               method: args.method
             });
           // -32005
           case LimitExceededRpcError.code:
-            throw new LimitExceededRpcError(err);
+            throw new LimitExceededRpcError(err2);
           // -32006
           case JsonRpcVersionUnsupportedError.code:
-            throw new JsonRpcVersionUnsupportedError(err);
+            throw new JsonRpcVersionUnsupportedError(err2);
           // 4001
           case UserRejectedRequestError.code:
-            throw new UserRejectedRequestError(err);
+            throw new UserRejectedRequestError(err2);
           // 4100
           case UnauthorizedProviderError.code:
-            throw new UnauthorizedProviderError(err);
+            throw new UnauthorizedProviderError(err2);
           // 4200
           case UnsupportedProviderMethodError.code:
-            throw new UnsupportedProviderMethodError(err);
+            throw new UnsupportedProviderMethodError(err2);
           // 4900
           case ProviderDisconnectedError.code:
-            throw new ProviderDisconnectedError(err);
+            throw new ProviderDisconnectedError(err2);
           // 4901
           case ChainDisconnectedError.code:
-            throw new ChainDisconnectedError(err);
+            throw new ChainDisconnectedError(err2);
           // 4902
           case SwitchChainError.code:
-            throw new SwitchChainError(err);
+            throw new SwitchChainError(err2);
           // 5700
           case UnsupportedNonOptionalCapabilityError.code:
-            throw new UnsupportedNonOptionalCapabilityError(err);
+            throw new UnsupportedNonOptionalCapabilityError(err2);
           // 5710
           case UnsupportedChainIdError.code:
-            throw new UnsupportedChainIdError(err);
+            throw new UnsupportedChainIdError(err2);
           // 5720
           case DuplicateIdError.code:
-            throw new DuplicateIdError(err);
+            throw new DuplicateIdError(err2);
           // 5730
           case UnknownBundleIdError.code:
-            throw new UnknownBundleIdError(err);
+            throw new UnknownBundleIdError(err2);
           // 5740
           case BundleTooLargeError.code:
-            throw new BundleTooLargeError(err);
+            throw new BundleTooLargeError(err2);
           // 5750
           case AtomicReadyWalletRejectedUpgradeError.code:
-            throw new AtomicReadyWalletRejectedUpgradeError(err);
+            throw new AtomicReadyWalletRejectedUpgradeError(err2);
           // 5760
           case AtomicityNotSupportedError.code:
-            throw new AtomicityNotSupportedError(err);
+            throw new AtomicityNotSupportedError(err2);
           // CAIP-25: User Rejected Error
           // https://docs.walletconnect.com/2.0/specs/clients/sign/error-codes#rejected-caip-25
           case 5e3:
-            throw new UserRejectedRequestError(err);
+            throw new UserRejectedRequestError(err2);
           // WalletConnect: Session Settlement Failed
           // https://docs.walletconnect.com/2.0/specs/clients/sign/error-codes
           case WalletConnectSessionSettlementError.code:
-            throw new WalletConnectSessionSettlementError(err);
+            throw new WalletConnectSessionSettlementError(err2);
           default:
             if (err_ instanceof BaseError2)
               throw err_;
-            throw new UnknownRpcError(err);
+            throw new UnknownRpcError(err2);
         }
       }
     }, {
@@ -14048,8 +14048,8 @@ function shouldRetry(error) {
 function hashString(str, seed = 0) {
   let h1 = 3735928559 ^ seed;
   let h2 = 1103547991 ^ seed;
-  for (let i = 0; i < str.length; i++) {
-    const ch = str.charCodeAt(i);
+  for (let i2 = 0; i2 < str.length; i2++) {
+    const ch = str.charCodeAt(i2);
     h1 = Math.imul(h1 ^ ch, 2654435761);
     h2 = Math.imul(h2 ^ ch, 1597334677);
   }
@@ -14106,12 +14106,12 @@ function withTimeout(fn, { errorInstance = new Error("timed out"), timeout, sign
           }, timeout);
         }
         resolve(await fn({ signal: controller?.signal || null }));
-      } catch (err) {
-        if (controller?.signal.aborted && isAbortError(err)) {
+      } catch (err2) {
+        if (controller?.signal.aborted && isAbortError(err2)) {
           reject(errorInstance);
           return;
         }
-        reject(err);
+        reject(err2);
       } finally {
         clearTimeout(timeoutId);
       }
@@ -14190,9 +14190,9 @@ function getHttpRpcClient(url_, options = {}) {
           data = responseBody;
           try {
             data = JSON.parse(data || "{}");
-          } catch (err) {
+          } catch (err2) {
             if (response.ok)
-              throw err;
+              throw err2;
             data = { error: data };
           }
         }
@@ -14208,20 +14208,20 @@ function getHttpRpcClient(url_, options = {}) {
           });
         }
         return data;
-      } catch (err) {
+      } catch (err2) {
         if (signal_?.aborted)
           throw getAbortError(signal_);
-        if (isAbortError(err))
-          throw err;
-        if (err instanceof HttpRequestError)
-          throw err;
-        if (err instanceof ResponseBodyTooLargeError)
-          throw err;
-        if (err instanceof TimeoutError)
-          throw err;
+        if (isAbortError(err2))
+          throw err2;
+        if (err2 instanceof HttpRequestError)
+          throw err2;
+        if (err2 instanceof ResponseBodyTooLargeError)
+          throw err2;
+        if (err2 instanceof TimeoutError)
+          throw err2;
         throw new HttpRequestError({
           body,
-          cause: err,
+          cause: err2,
           url
         });
       }
@@ -14655,8 +14655,8 @@ init_Hex();
 init_Json();
 function assert3(publicKey, options = {}) {
   const { compressed } = options;
-  const { prefix, x, y } = publicKey;
-  if (compressed === false || typeof x === "bigint" && typeof y === "bigint") {
+  const { prefix, x: x2, y } = publicKey;
+  if (compressed === false || typeof x2 === "bigint" && typeof y === "bigint") {
     if (prefix !== 4)
       throw new InvalidPrefixError({
         prefix,
@@ -14664,7 +14664,7 @@ function assert3(publicKey, options = {}) {
       });
     return;
   }
-  if (compressed === true || typeof x === "bigint" && typeof y === "undefined") {
+  if (compressed === true || typeof x2 === "bigint" && typeof y === "undefined") {
     if (prefix !== 3 && prefix !== 2)
       throw new InvalidPrefixError({
         prefix,
@@ -14680,10 +14680,10 @@ function from4(value) {
       return fromHex2(value);
     if (validate(value))
       return fromBytes2(value);
-    const { prefix, x, y } = value;
-    if (typeof x === "bigint" && typeof y === "bigint")
-      return { prefix: prefix ?? 4, x, y };
-    return { prefix, x };
+    const { prefix, x: x2, y } = value;
+    if (typeof x2 === "bigint" && typeof y === "bigint")
+      return { prefix: prefix ?? 4, x: x2, y };
+    return { prefix, x: x2 };
   })();
   assert3(publicKey);
   return publicKey;
@@ -14695,38 +14695,38 @@ function fromHex2(publicKey) {
   if (publicKey.length !== 132 && publicKey.length !== 130 && publicKey.length !== 68)
     throw new InvalidSerializedSizeError({ publicKey });
   if (publicKey.length === 130) {
-    const x2 = BigInt(slice3(publicKey, 0, 32));
+    const x3 = BigInt(slice3(publicKey, 0, 32));
     const y = BigInt(slice3(publicKey, 32, 64));
     return {
       prefix: 4,
-      x: x2,
+      x: x3,
       y
     };
   }
   if (publicKey.length === 132) {
     const prefix2 = Number(slice3(publicKey, 0, 1));
-    const x2 = BigInt(slice3(publicKey, 1, 33));
+    const x3 = BigInt(slice3(publicKey, 1, 33));
     const y = BigInt(slice3(publicKey, 33, 65));
     return {
       prefix: prefix2,
-      x: x2,
+      x: x3,
       y
     };
   }
   const prefix = Number(slice3(publicKey, 0, 1));
-  const x = BigInt(slice3(publicKey, 1, 33));
+  const x2 = BigInt(slice3(publicKey, 1, 33));
   return {
     prefix,
-    x
+    x: x2
   };
 }
 function toHex2(publicKey, options = {}) {
   assert3(publicKey);
-  const { prefix, x, y } = publicKey;
+  const { prefix, x: x2, y } = publicKey;
   const { includePrefix = true } = options;
   const publicKey_ = concat2(
     includePrefix ? fromNumber(prefix, { size: 1 }) : "0x",
-    fromNumber(x, { size: 32 }),
+    fromNumber(x2, { size: 32 }),
     // If the public key is not compressed, add the y coordinate.
     typeof y === "bigint" ? fromNumber(y, { size: 32 }) : "0x"
   );
@@ -14827,12 +14827,12 @@ function checksum2(address) {
   const hexAddress = address.substring(2).toLowerCase();
   const hash3 = keccak2562(fromString(hexAddress), { as: "Bytes" });
   const characters = hexAddress.split("");
-  for (let i = 0; i < 40; i += 2) {
-    if (hash3[i >> 1] >> 4 >= 8 && characters[i]) {
-      characters[i] = characters[i].toUpperCase();
+  for (let i2 = 0; i2 < 40; i2 += 2) {
+    if (hash3[i2 >> 1] >> 4 >= 8 && characters[i2]) {
+      characters[i2] = characters[i2].toUpperCase();
     }
-    if ((hash3[i >> 1] & 15) >= 8 && characters[i + 1]) {
-      characters[i + 1] = characters[i + 1].toUpperCase();
+    if ((hash3[i2 >> 1] & 15) >= 8 && characters[i2 + 1]) {
+      characters[i2 + 1] = characters[i2 + 1].toUpperCase();
     }
   }
   const result = `0x${characters.join("")}`;
@@ -15050,8 +15050,8 @@ function decodeArray2(cursor, param, options) {
     const dynamicChild = hasDynamicChild2(param);
     let consumed2 = 0;
     const value2 = [];
-    for (let i = 0; i < length2; ++i) {
-      cursor.setPosition(startOfData + (dynamicChild ? i * 32 : consumed2));
+    for (let i2 = 0; i2 < length2; ++i2) {
+      cursor.setPosition(startOfData + (dynamicChild ? i2 * 32 : consumed2));
       const [data, consumed_] = decodeParameter2(cursor, param, {
         checksumAddress: checksumAddress2,
         staticPosition: startOfData
@@ -15070,8 +15070,8 @@ function decodeArray2(cursor, param, options) {
     const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
     const start = staticPosition + offset;
     const value2 = [];
-    for (let i = 0; i < length; ++i) {
-      cursor.setPosition(start + i * 32);
+    for (let i2 = 0; i2 < length; ++i2) {
+      cursor.setPosition(start + i2 * 32);
       const [data] = decodeParameter2(cursor, param, {
         checksumAddress: checksumAddress2,
         staticPosition: start
@@ -15083,7 +15083,7 @@ function decodeArray2(cursor, param, options) {
   }
   let consumed = 0;
   const value = [];
-  for (let i = 0; i < length; ++i) {
+  for (let i2 = 0; i2 < length; ++i2) {
     const [data, consumed_] = decodeParameter2(cursor, param, {
       checksumAddress: checksumAddress2,
       staticPosition: staticPosition + consumed
@@ -15134,26 +15134,26 @@ function decodeTuple2(cursor, param, options) {
   if (hasDynamicChild2(param)) {
     const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
     const start = staticPosition + offset;
-    for (let i = 0; i < param.components.length; ++i) {
-      const component = param.components[i];
+    for (let i2 = 0; i2 < param.components.length; ++i2) {
+      const component = param.components[i2];
       cursor.setPosition(start + consumed);
       const [data, consumed_] = decodeParameter2(cursor, component, {
         checksumAddress: checksumAddress2,
         staticPosition: start
       });
       consumed += consumed_;
-      value[hasUnnamedChild ? i : component?.name] = data;
+      value[hasUnnamedChild ? i2 : component?.name] = data;
     }
     cursor.setPosition(staticPosition + 32);
     return [value, 32];
   }
-  for (let i = 0; i < param.components.length; ++i) {
-    const component = param.components[i];
+  for (let i2 = 0; i2 < param.components.length; ++i2) {
+    const component = param.components[i2];
     const [data, consumed_] = decodeParameter2(cursor, component, {
       checksumAddress: checksumAddress2,
       staticPosition
     });
-    value[hasUnnamedChild ? i : component?.name] = data;
+    value[hasUnnamedChild ? i2 : component?.name] = data;
     consumed += consumed_;
   }
   return [value, consumed];
@@ -15174,11 +15174,11 @@ function decodeString2(cursor, { staticPosition }) {
 }
 function prepareParameters({ checksumAddress: checksumAddress2, parameters, values }) {
   const preparedParameters = [];
-  for (let i = 0; i < parameters.length; i++) {
+  for (let i2 = 0; i2 < parameters.length; i2++) {
     preparedParameters.push(prepareParameter({
       checksumAddress: checksumAddress2,
-      parameter: parameters[i],
-      value: values[i]
+      parameter: parameters[i2],
+      value: values[i2]
     }));
   }
   return preparedParameters;
@@ -15229,8 +15229,8 @@ function prepareParameter({ checksumAddress: checksumAddress2 = false, parameter
 }
 function encode(preparedParameters) {
   let staticSize = 0;
-  for (let i = 0; i < preparedParameters.length; i++) {
-    const { dynamic, encoded } = preparedParameters[i];
+  for (let i2 = 0; i2 < preparedParameters.length; i2++) {
+    const { dynamic, encoded } = preparedParameters[i2];
     if (dynamic)
       staticSize += 32;
     else
@@ -15239,8 +15239,8 @@ function encode(preparedParameters) {
   const staticParameters = [];
   const dynamicParameters = [];
   let dynamicSize = 0;
-  for (let i = 0; i < preparedParameters.length; i++) {
-    const { dynamic, encoded } = preparedParameters[i];
+  for (let i2 = 0; i2 < preparedParameters.length; i2++) {
+    const { dynamic, encoded } = preparedParameters[i2];
     if (dynamic) {
       staticParameters.push(fromNumber(staticSize + dynamicSize, { size: 32 }));
       dynamicParameters.push(encoded);
@@ -15272,11 +15272,11 @@ function encodeArray2(value, options) {
     });
   let dynamicChild = value.length === 0 && hasDynamicChild2(parameter);
   const preparedParameters = [];
-  for (let i = 0; i < value.length; i++) {
+  for (let i2 = 0; i2 < value.length; i2++) {
     const preparedParam = prepareParameter({
       checksumAddress: checksumAddress2,
       parameter,
-      value: value[i]
+      value: value[i2]
     });
     if (preparedParam.dynamic)
       dynamicChild = true;
@@ -15325,11 +15325,11 @@ function encodeBoolean(value) {
 }
 function encodeNumber2(value, { signed, size: size5 }) {
   if (typeof size5 === "number") {
-    const max = 2n ** (BigInt(size5) - (signed ? 1n : 0n)) - 1n;
-    const min = signed ? -max - 1n : 0n;
-    if (value > max || value < min)
+    const max2 = 2n ** (BigInt(size5) - (signed ? 1n : 0n)) - 1n;
+    const min = signed ? -max2 - 1n : 0n;
+    if (value > max2 || value < min)
       throw new IntegerOutOfRangeError2({
-        max: max.toString(),
+        max: max2.toString(),
         min: min.toString(),
         signed,
         size: size5 / 8,
@@ -15348,8 +15348,8 @@ function encodeString2(value) {
   const hexValue = fromString2(value);
   const partsLength = Math.ceil(size3(hexValue) / 32);
   const parts = [];
-  for (let i = 0; i < partsLength; i++) {
-    parts.push(padRight(slice3(hexValue, i * 32, (i + 1) * 32)));
+  for (let i2 = 0; i2 < partsLength; i2++) {
+    parts.push(padRight(slice3(hexValue, i2 * 32, (i2 + 1) * 32)));
   }
   return {
     dynamic: true,
@@ -15360,9 +15360,9 @@ function encodeTuple2(value, options) {
   const { checksumAddress: checksumAddress2, parameter } = options;
   let dynamic = false;
   const preparedParameters = [];
-  for (let i = 0; i < parameter.components.length; i++) {
-    const param_ = parameter.components[i];
-    const index2 = Array.isArray(value) ? i : param_.name;
+  for (let i2 = 0; i2 < parameter.components.length; i2++) {
+    const param_ = parameter.components[i2];
+    const index2 = Array.isArray(value) ? i2 : param_.name;
     const preparedParam = prepareParameter({
       checksumAddress: checksumAddress2,
       parameter: param_,
@@ -15621,8 +15621,8 @@ function decode(parameters, data, options = {}) {
     });
   let consumed = 0;
   const values = as === "Array" ? [] : {};
-  for (let i = 0; i < parameters.length; ++i) {
-    const param = parameters[i];
+  for (let i2 = 0; i2 < parameters.length; ++i2) {
+    const param = parameters[i2];
     if (consumed < bytes.length)
       cursor.setPosition(consumed);
     const [data2, consumed_] = decodeParameter2(cursor, param, {
@@ -15633,7 +15633,7 @@ function decode(parameters, data, options = {}) {
     if (as === "Array")
       values.push(data2);
     else
-      values[param.name ?? i] = data2;
+      values[param.name ?? i2] = data2;
   }
   return values;
 }
@@ -15661,9 +15661,9 @@ function encodePacked(types, values) {
       givenLength: values.length
     });
   const data = [];
-  for (let i = 0; i < types.length; i++) {
-    const type = types[i];
-    const value = values[i];
+  for (let i2 = 0; i2 < types.length; i2++) {
+    const type = types[i2];
+    const value = values[i2];
     data.push(encodePacked.encode(type, value));
   }
   return concat2(...data);
@@ -15683,8 +15683,8 @@ function encodePacked(types, values) {
       return padLeft(fromBoolean(value), isArray ? 32 : 1);
     const intMatch = type.match(integerRegex3);
     if (intMatch) {
-      const [_type, baseType, bits = "256"] = intMatch;
-      const size5 = Number.parseInt(bits, 10) / 8;
+      const [_type, baseType, bits2 = "256"] = intMatch;
+      const size5 = Number.parseInt(bits2, 10) / 8;
       return fromNumber(value, {
         size: isArray ? 32 : size5,
         signed: baseType === "int"
@@ -15704,8 +15704,8 @@ function encodePacked(types, values) {
     if (arrayMatch && Array.isArray(value)) {
       const [_type, childType] = arrayMatch;
       const data = [];
-      for (let i = 0; i < value.length; i++) {
-        data.push(encode4(childType, value[i], true));
+      for (let i2 = 0; i2 < value.length; i2++) {
+        data.push(encode4(childType, value[i2], true));
       }
       if (data.length === 0)
         return "0x";
@@ -15831,11 +15831,11 @@ function fromHex3(hex, options = {}) {
 }
 function getEncodable2(bytes) {
   if (Array.isArray(bytes))
-    return getEncodableList2(bytes.map((x) => getEncodable2(x)));
+    return getEncodableList2(bytes.map((x2) => getEncodable2(x2)));
   return getEncodableBytes2(bytes);
 }
 function getEncodableList2(list) {
-  const bodyLength = list.reduce((acc, x) => acc + x.length, 0);
+  const bodyLength = list.reduce((acc, x2) => acc + x2.length, 0);
   const sizeOfBodyLength = getSizeOfLength2(bodyLength);
   const length = (() => {
     if (bodyLength <= 55)
@@ -16412,8 +16412,8 @@ async function multicall(client, parameters) {
   const chunkedCalls = [[]];
   let currentChunk = 0;
   let currentChunkSize = 0;
-  for (let i = 0; i < contracts2.length; i++) {
-    const { abi: abi2, address, args, functionName } = contracts2[i];
+  for (let i2 = 0; i2 < contracts2.length; i2++) {
+    const { abi: abi2, address, args, functionName } = contracts2[i2];
     try {
       const callData = encodeFunctionData({ abi: abi2, args, functionName });
       currentChunkSize += (callData.length - 2) / 2;
@@ -16435,8 +16435,8 @@ async function multicall(client, parameters) {
           target: address
         }
       ];
-    } catch (err) {
-      const error = getContractError(err, {
+    } catch (err2) {
+      const error = getContractError(err2, {
         abi: abi2,
         address,
         args,
@@ -16489,12 +16489,12 @@ async function multicall(client, parameters) {
     });
   }));
   const results = [];
-  for (let i = 0; i < aggregate3Results.length; i++) {
-    const result = aggregate3Results[i];
+  for (let i2 = 0; i2 < aggregate3Results.length; i2++) {
+    const result = aggregate3Results[i2];
     if (result.status === "rejected") {
       if (!allowFailure)
         throw result.reason;
-      for (let j = 0; j < batches[i].length; j++) {
+      for (let j = 0; j < batches[i2].length; j++) {
         results.push({
           status: "failure",
           error: result.reason,
@@ -16506,7 +16506,7 @@ async function multicall(client, parameters) {
     const aggregate3Result = result.value;
     for (let j = 0; j < aggregate3Result.length; j++) {
       const { returnData, success } = aggregate3Result[j];
-      const { callData } = batches[i][j];
+      const { callData } = batches[i2][j];
       const { abi: abi2, address, functionName, args } = contracts2[results.length];
       try {
         if (callData === "0x")
@@ -16520,8 +16520,8 @@ async function multicall(client, parameters) {
           functionName
         });
         results.push(allowFailure ? { result: result2, status: "success" } : result2);
-      } catch (err) {
-        const error = getContractError(err, {
+      } catch (err2) {
+        const error = getContractError(err2, {
           abi: abi2,
           address,
           args,
@@ -16611,10 +16611,10 @@ async function simulateBlocks(client, parameters) {
         block
       ]
     });
-    return result.map((block2, i) => ({
+    return result.map((block2, i2) => ({
       ...formatBlock(block2),
       calls: block2.calls.map((call2, j) => {
-        const { abi: abi2, args, functionName, to } = blocks[i].calls[j];
+        const { abi: abi2, args, functionName, to } = blocks[i2].calls[j];
         const data = call2.error?.data ?? call2.returnData;
         const gasUsed = BigInt(call2.gasUsed);
         const maxUsedGas = call2.maxUsedGas === void 0 ? void 0 : BigInt(call2.maxUsedGas);
@@ -16680,8 +16680,8 @@ function normalizeSignature2(signature) {
   let level = 0;
   let result = "";
   let valid = false;
-  for (let i = 0; i < signature.length; i++) {
-    const char = signature[i];
+  for (let i2 = 0; i2 < signature.length; i2++) {
+    const char = signature[i2];
     if (["(", ")", ","].includes(char))
       active = true;
     if (char === "(")
@@ -16703,7 +16703,7 @@ function normalizeSignature2(signature) {
       continue;
     }
     if (char === " ") {
-      if (signature[i - 1] !== "," && current !== "," && current !== ",(") {
+      if (signature[i2 - 1] !== "," && current !== "," && current !== ",(") {
         current = "";
         active = false;
       }
@@ -16738,7 +16738,7 @@ function isArgOfType2(arg, abiParameter) {
       if (/^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/.test(abiParameterType))
         return argType === "string" || arg instanceof Uint8Array;
       if (/[a-z]+[1-9]{0,3}(\[[0-9]{0,}\])+$/.test(abiParameterType)) {
-        return Array.isArray(arg) && arg.every((x) => isArgOfType2(x, {
+        return Array.isArray(arg) && arg.every((x2) => isArgOfType2(x2, {
           ...abiParameter,
           // Pop off `[]` or `[M]` from end of type
           type: abiParameterType.replace(/(\[[0-9]{0,}\])$/, "")
@@ -16899,11 +16899,11 @@ function getSignatureHash(...parameters) {
   return keccak2562(fromString2(getSignature(abiItem)));
 }
 var AmbiguityError = class extends BaseError3 {
-  constructor(x, y) {
+  constructor(x2, y) {
     super("Found ambiguous types in overloaded ABI Items.", {
       metaMessages: [
         // TODO: abitype to add support for signature-formatted ABI items.
-        `\`${x.type}\` in \`${normalizeSignature2(formatAbiItem(x.abiItem))}\`, and`,
+        `\`${x2.type}\` in \`${normalizeSignature2(formatAbiItem(x2.abiItem))}\`, and`,
         `\`${y.type}\` in \`${normalizeSignature2(formatAbiItem(y.abiItem))}\``,
         "",
         "These types encode differently and cannot be distinguished at runtime.",
@@ -17190,26 +17190,26 @@ async function simulateCalls(client, parameters) {
   const symbols = (block_symbols?.calls ?? []).map((call2) => decodeAssetResult(call2, symbolFunction));
   const tokenURI = (block_tokenURI?.calls ?? []).map((call2) => decodeAssetResult(call2, tokenUriFunction));
   const changes = [];
-  for (const [i, balancePost] of balancesPost.entries()) {
-    const balancePre_ = balancesPre[i];
-    const preCall = balanceCallsPre[i];
-    const balancePre = typeof balancePre_ === "bigint" ? balancePre_ : i > 0 && preCall?.status === "success" && preCall.data === "0x" ? 0n : null;
+  for (const [i2, balancePost] of balancesPost.entries()) {
+    const balancePre_ = balancesPre[i2];
+    const preCall = balanceCallsPre[i2];
+    const balancePre = typeof balancePre_ === "bigint" ? balancePre_ : i2 > 0 && preCall?.status === "success" && preCall.data === "0x" ? 0n : null;
     if (typeof balancePost !== "bigint")
       continue;
     if (typeof balancePre !== "bigint")
       continue;
-    const decimals_ = decimals[i - 1];
-    const symbol_ = symbols[i - 1];
-    const tokenURI_ = tokenURI[i - 1];
+    const decimals_ = decimals[i2 - 1];
+    const symbol_ = symbols[i2 - 1];
+    const tokenURI_ = tokenURI[i2 - 1];
     const token = (() => {
-      if (i === 0)
+      if (i2 === 0)
         return {
           address: ethAddress,
           decimals: 18,
           symbol: "ETH"
         };
       return {
-        address: assetAddresses[i - 1],
+        address: assetAddresses[i2 - 1],
         decimals: tokenURI_ || decimals_ ? Number(decimals_ ?? 1) : void 0,
         symbol: symbol_ ?? void 0
       };
@@ -17651,9 +17651,9 @@ function watchBlockNumber(client, { emitOnBegin = false, emitMissed = false, onB
           if (blockNumber === prevBlockNumber)
             return;
           if (blockNumber - prevBlockNumber > 1 && emitMissed) {
-            for (let i = prevBlockNumber + 1n; i < blockNumber; i++) {
-              emit.onBlockNumber(i, prevBlockNumber);
-              prevBlockNumber = i;
+            for (let i2 = prevBlockNumber + 1n; i2 < blockNumber; i2++) {
+              emit.onBlockNumber(i2, prevBlockNumber);
+              prevBlockNumber = i2;
             }
           }
         }
@@ -17661,8 +17661,8 @@ function watchBlockNumber(client, { emitOnBegin = false, emitMissed = false, onB
           emit.onBlockNumber(blockNumber, prevBlockNumber);
           prevBlockNumber = blockNumber;
         }
-      } catch (err) {
-        emit.onError?.(err);
+      } catch (err2) {
+        emit.onError?.(err2);
       }
     }, {
       emitOnBegin,
@@ -17706,8 +17706,8 @@ function watchBlockNumber(client, { emitOnBegin = false, emitMissed = false, onB
           unsubscribe = unsubscribe_;
           if (!active)
             unsubscribe();
-        } catch (err) {
-          onError?.(err);
+        } catch (err2) {
+          onError?.(err2);
         }
       })();
       return () => unsubscribe();
@@ -17808,8 +17808,8 @@ async function waitForTransactionReceipt(client, parameters) {
           if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
             return;
           done(() => emit.resolve(receipt));
-        } catch (err) {
-          if (err instanceof TransactionNotFoundError || err instanceof TransactionReceiptNotFoundError) {
+        } catch (err2) {
+          if (err2 instanceof TransactionNotFoundError || err2 instanceof TransactionReceiptNotFoundError) {
             if (!transaction) {
               retrying = false;
               return;
@@ -17853,7 +17853,7 @@ async function waitForTransactionReceipt(client, parameters) {
               done(() => emit.reject(err_));
             }
           } else {
-            done(() => emit.reject(err));
+            done(() => emit.reject(err2));
           }
         }
       }
@@ -17909,8 +17909,8 @@ function watchBlockHeaders(client, { onBlockHeader, onError }) {
         unsubscribe = unsubscribe_;
         if (!active)
           unsubscribe();
-      } catch (err) {
-        emit.onError?.(err);
+      } catch (err2) {
+        emit.onError?.(err2);
       }
     })();
     return () => unsubscribe();
@@ -17951,9 +17951,9 @@ function watchBlocks(client, { blockTag = client.experimental_blockTag ?? "lates
           if (block.number === prevBlock.number)
             return;
           if (block.number - prevBlock.number > 1 && emitMissed) {
-            for (let i = prevBlock?.number + 1n; i < block.number; i++) {
+            for (let i2 = prevBlock?.number + 1n; i2 < block.number; i2++) {
               const block2 = await getAction(client, getBlock, "getBlock")({
-                blockNumber: i,
+                blockNumber: i2,
                 includeTransactions
               });
               emit.onBlock(block2, prevBlock);
@@ -17971,8 +17971,8 @@ function watchBlocks(client, { blockTag = client.experimental_blockTag ?? "lates
           emit.onBlock(block, prevBlock);
           prevBlock = block;
         }
-      } catch (err) {
-        emit.onError?.(err);
+      } catch (err2) {
+        emit.onError?.(err2);
       }
     }, {
       emitOnBegin,
@@ -18030,8 +18030,8 @@ function watchBlocks(client, { blockTag = client.experimental_blockTag ?? "lates
         unsubscribe = unsubscribe_;
         if (!active)
           unsubscribe();
-      } catch (err) {
-        onError?.(err);
+      } catch (err2) {
+        onError?.(err2);
       }
     })();
     return () => unsubscribe();
@@ -18116,10 +18116,10 @@ function watchEvent(client, { address, args, batch = true, event, events, fromBl
           else
             for (const log of logs)
               emit.onLogs([log]);
-        } catch (err) {
-          if (filter && err instanceof InvalidInputRpcError)
+        } catch (err2) {
+          if (filter && err2 instanceof InvalidInputRpcError)
             initialized = false;
-          emit.onError?.(err);
+          emit.onError?.(err2);
         }
       }, {
         emitOnBegin: true,
@@ -18173,14 +18173,14 @@ function watchEvent(client, { address, args, batch = true, event, events, fromBl
               });
               const formatted = formatLog(log, { args: args2, eventName });
               onLogs([formatted]);
-            } catch (err) {
+            } catch (err2) {
               let eventName;
               let isUnnamed;
-              if (err instanceof DecodeLogDataMismatch || err instanceof DecodeLogTopicsMismatch) {
+              if (err2 instanceof DecodeLogDataMismatch || err2 instanceof DecodeLogTopicsMismatch) {
                 if (strict_)
                   return;
-                eventName = err.abiItem.name;
-                isUnnamed = err.abiItem.inputs?.some((x) => !("name" in x && x.name));
+                eventName = err2.abiItem.name;
+                isUnnamed = err2.abiItem.inputs?.some((x2) => !("name" in x2 && x2.name));
               }
               const formatted = formatLog(log, {
                 args: isUnnamed ? [] : {},
@@ -18196,8 +18196,8 @@ function watchEvent(client, { address, args, batch = true, event, events, fromBl
         unsubscribe = unsubscribe_;
         if (!active)
           unsubscribe();
-      } catch (err) {
-        onError?.(err);
+      } catch (err2) {
+        onError?.(err2);
       }
     })();
     return () => unsubscribe();
@@ -18224,9 +18224,9 @@ function watchPendingTransactions(client, { batch = true, onError, onTransaction
             try {
               filter = await getAction(client, createPendingTransactionFilter, "createPendingTransactionFilter")({});
               return;
-            } catch (err) {
+            } catch (err2) {
               unwatch();
-              throw err;
+              throw err2;
             }
           }
           const hashes = await getAction(client, getFilterChanges, "getFilterChanges")({ filter });
@@ -18237,8 +18237,8 @@ function watchPendingTransactions(client, { batch = true, onError, onTransaction
           else
             for (const hash3 of hashes)
               emit.onTransactions([hash3]);
-        } catch (err) {
-          emit.onError?.(err);
+        } catch (err2) {
+          emit.onError?.(err2);
         }
       }, {
         emitOnBegin: true,
@@ -18271,8 +18271,8 @@ function watchPendingTransactions(client, { batch = true, onError, onTransaction
         unsubscribe = unsubscribe_;
         if (!active)
           unsubscribe();
-      } catch (err) {
-        onError?.(err);
+      } catch (err2) {
+        onError?.(err2);
       }
     })();
     return () => unsubscribe();
@@ -18736,12 +18736,12 @@ async function sendTransactionSync(client, parameters) {
       docsPath: "/docs/actions/wallet/sendTransactionSync",
       type: account2?.type
     });
-  } catch (err) {
-    if (err instanceof AccountTypeNotSupportedError)
-      throw err;
-    if (nonceManagerParameters && !(err instanceof TransactionReceiptRevertedError))
+  } catch (err2) {
+    if (err2 instanceof AccountTypeNotSupportedError)
+      throw err2;
+    if (nonceManagerParameters && !(err2 instanceof TransactionReceiptRevertedError))
       account2?.nonceManager?.reset(nonceManagerParameters);
-    throw getTransactionError(err, {
+    throw getTransactionError(err2, {
       ...parameters,
       account: account2,
       chain: parameters.chain || void 0
@@ -19441,8 +19441,8 @@ function fallback(transports_, config = {}) {
       name,
       async request({ method, params }) {
         let includes;
-        const fetch2 = async (i = 0) => {
-          const transport2 = transports[i]({
+        const fetch2 = async (i2 = 0) => {
+          const transport2 = transports[i2]({
             ...rest,
             chain,
             retryCount: 0,
@@ -19461,19 +19461,19 @@ function fallback(transports_, config = {}) {
               status: "success"
             });
             return response;
-          } catch (err) {
+          } catch (err2) {
             onResponse({
-              error: err,
+              error: err2,
               method,
               params,
               transport: transport2,
               status: "error"
             });
-            if (shouldThrow_(err))
-              throw err;
-            if (i === transports.length - 1)
-              throw err;
-            includes ??= transports.slice(i + 1).some((transport3) => {
+            if (shouldThrow_(err2))
+              throw err2;
+            if (i2 === transports.length - 1)
+              throw err2;
+            includes ??= transports.slice(i2 + 1).some((transport3) => {
               const { include, exclude } = transport3({ chain }).config.methods || {};
               if (include)
                 return include.includes(method);
@@ -19482,8 +19482,8 @@ function fallback(transports_, config = {}) {
               return true;
             });
             if (!includes)
-              throw err;
-            return fetch2(i + 1);
+              throw err2;
+            return fetch2(i2 + 1);
           }
         };
         return fetch2();
@@ -19542,20 +19542,20 @@ function rankTransports({ chain, interval = 4e3, onTransports, ping, sampleCount
     if (samples.length > sampleCount)
       samples.shift();
     const maxLatency = Math.max(...samples.map((sample2) => Math.max(...sample2.map(({ latency }) => latency))));
-    const scores = transports.map((_, i) => {
-      const latencies = samples.map((sample2) => sample2[i].latency);
+    const scores = transports.map((_, i2) => {
+      const latencies = samples.map((sample2) => sample2[i2].latency);
       const meanLatency = latencies.reduce((acc, latency) => acc + latency, 0) / latencies.length;
       const latencyScore = 1 - meanLatency / maxLatency;
-      const successes = samples.map((sample2) => sample2[i].success);
+      const successes = samples.map((sample2) => sample2[i2].success);
       const stabilityScore = successes.reduce((acc, success) => acc + success, 0) / successes.length;
       if (stabilityScore === 0)
-        return [0, i];
+        return [0, i2];
       return [
         latencyWeight * latencyScore + stabilityWeight * stabilityScore,
-        i
+        i2
       ];
     }).sort((a, b) => b[0] - a[0]);
-    onTransports(scores.map(([, i]) => transports[i]));
+    onTransports(scores.map(([, i2]) => transports[i2]));
     await wait(interval);
     rankTransports_();
   };
@@ -20224,10 +20224,10 @@ var MintFlow = class {
     const attempts = atBlock === void 0 ? [void 0, void 0] : [atBlock, atBlock, atBlock, atBlock, void 0];
     let lastErr = null;
     let ok = false;
-    for (let i = 0; i < attempts.length && !ok; i++) {
-      if (i > 0) await this.deps.sleep(1500);
+    for (let i2 = 0; i2 < attempts.length && !ok; i2++) {
+      if (i2 > 0) await this.deps.sleep(1500);
       try {
-        const b = attempts[i];
+        const b = attempts[i2];
         const [quote, allowance, balance] = await Promise.all([
           this.deps.readQuote(this.tabletId, b),
           this.deps.readAllowance(owner, b),
@@ -20333,7 +20333,7 @@ var MintFlow = class {
       (r) => receipt = r,
       () => void 0
     );
-    for (let i = 0; i < CONFIRM_MAX_POLLS; i++) {
+    for (let i2 = 0; i2 < CONFIRM_MAX_POLLS; i2++) {
       await this.deps.sleep(CONFIRM_POLL_MS);
       const r = receipt;
       if (r?.status === "reverted") return "reverted";
@@ -20394,7 +20394,7 @@ var MintFlow = class {
       (r) => receipt = r,
       () => void 0
     );
-    for (let i = 0; i < CONFIRM_MAX_POLLS; i++) {
+    for (let i2 = 0; i2 < CONFIRM_MAX_POLLS; i2++) {
       await this.deps.sleep(CONFIRM_POLL_MS);
       const r = receipt;
       if (r) return r;
@@ -20430,6 +20430,1308 @@ function uploadAuthMessage(address, keyId, folder, issuedAt) {
     `Issued: ${issuedAt}`,
     "This signature is free and sends nothing."
   ].join("\n");
+}
+
+// src/assets/tablet/montserrat-bold.json
+var montserrat_bold_default = { fontName: "Montserrat Bold", copyright: "Copyright 2024 The Montserrat.Git Project Authors. Licensed under the SIL Open Font License 1.1.", unitsPerEm: 1e3, capHeight: 700, ascender: 968, descender: -251, glyphs: { A: { adv: 766, cmds: [["M", -9, 0], ["L", 303, 700], ["L", 463, 700], ["L", 776, 0], ["L", 606, 0], ["L", 544, 150], ["L", 219, 150], ["L", 157, 0], ["Z"], ["M", 270, 273], ["L", 493, 273], ["L", 382, 540], ["Z"]] }, B: { adv: 765, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 425, 700], ["Q", 557, 700, 623.5, 650], ["Q", 690, 600, 690, 518], ["Q", 690, 465, 665.5, 426], ["Q", 641, 387, 598, 364], ["Q", 656, 345, 690.5, 301], ["Q", 725, 257, 725, 191], ["Q", 725, 101, 654, 50.5], ["Q", 583, 0, 445, 0], ["Z"], ["M", 244, 122], ["L", 433, 122], ["Q", 496, 122, 529, 142.5], ["Q", 562, 163, 562, 208], ["Q", 562, 295, 433, 295], ["L", 244, 295], ["Z"], ["M", 244, 413], ["L", 405, 413], ["Q", 527, 413, 527, 496], ["Q", 527, 578, 405, 578], ["L", 244, 578], ["Z"]] }, C: { adv: 724, cmds: [["M", 418, -12], ["Q", 337, -12, 267.5, 15], ["Q", 198, 42, 147, 90.5], ["Q", 96, 139, 67.5, 205], ["Q", 39, 271, 39, 350], ["Q", 39, 429, 67.5, 495], ["Q", 96, 561, 147.5, 609.5], ["Q", 199, 658, 268, 685], ["Q", 337, 712, 419, 712], ["Q", 510, 712, 584, 680], ["Q", 658, 648, 707, 588], ["L", 603, 492], ["Q", 531, 574, 427, 574], ["Q", 361, 574, 310.5, 545.5], ["Q", 260, 517, 231.5, 466.5], ["Q", 203, 416, 203, 350], ["Q", 203, 284, 231.5, 233.5], ["Q", 260, 183, 310.5, 154.5], ["Q", 361, 126, 427, 126], ["Q", 531, 126, 603, 209], ["L", 707, 113], ["Q", 658, 52, 584, 20], ["Q", 510, -12, 418, -12], ["Z"]] }, D: { adv: 826, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 401, 700], ["Q", 515, 700, 602, 656.5], ["Q", 689, 613, 738, 534.5], ["Q", 787, 456, 787, 350], ["Q", 787, 244, 738, 165.5], ["Q", 689, 87, 602, 43.5], ["Q", 515, 0, 401, 0], ["Z"], ["M", 245, 133], ["L", 393, 133], ["Q", 463, 133, 514.5, 159.5], ["Q", 566, 186, 594.5, 234.5], ["Q", 623, 283, 623, 350], ["Q", 623, 417, 594.5, 465.5], ["Q", 566, 514, 514.5, 540.5], ["Q", 463, 567, 393, 567], ["L", 245, 567], ["Z"]] }, E: { adv: 671, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 612, 700], ["L", 612, 570], ["L", 244, 570], ["L", 244, 418], ["L", 569, 418], ["L", 569, 292], ["L", 244, 292], ["L", 244, 130], ["L", 625, 130], ["L", 625, 0], ["Z"]] }, F: { adv: 639, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 612, 700], ["L", 612, 570], ["L", 245, 570], ["L", 245, 385], ["L", 569, 385], ["L", 569, 255], ["L", 245, 255], ["L", 245, 0], ["Z"]] }, G: { adv: 771, cmds: [["M", 421, -12], ["Q", 338, -12, 268.5, 15], ["Q", 199, 42, 147.5, 90.5], ["Q", 96, 139, 67.5, 205], ["Q", 39, 271, 39, 350], ["Q", 39, 429, 67.5, 495], ["Q", 96, 561, 148, 609.5], ["Q", 200, 658, 270, 685], ["Q", 340, 712, 424, 712], ["Q", 516, 712, 591, 681], ["Q", 666, 650, 717, 591], ["L", 613, 495], ["Q", 538, 574, 432, 574], ["Q", 364, 574, 312.5, 546], ["Q", 261, 518, 232, 467.5], ["Q", 203, 417, 203, 350], ["Q", 203, 285, 232, 234], ["Q", 261, 183, 312, 154.5], ["Q", 363, 126, 430, 126], ["Q", 463, 126, 494.5, 132.5], ["Q", 526, 139, 556, 155], ["L", 556, 361], ["L", 704, 361], ["L", 704, 77], ["Q", 646, 33, 571, 10.5], ["Q", 496, -12, 421, -12], ["Z"]] }, H: { adv: 808, cmds: [["M", 563, 0], ["L", 563, 287], ["L", 245, 287], ["L", 245, 0], ["L", 83, 0], ["L", 83, 700], ["L", 245, 700], ["L", 245, 424], ["L", 563, 424], ["L", 563, 700], ["L", 725, 700], ["L", 725, 0], ["Z"]] }, I: { adv: 328, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 245, 700], ["L", 245, 0], ["Z"]] }, J: { adv: 541, cmds: [["M", 212, -12], ["Q", 141, -12, 81.5, 14.5], ["Q", 22, 41, -16, 90], ["L", 74, 198], ["Q", 131, 121, 204, 121], ["Q", 303, 121, 303, 237], ["L", 303, 570], ["L", 57, 570], ["L", 57, 700], ["L", 464, 700], ["L", 464, 246], ["Q", 464, 116, 400, 52], ["Q", 336, -12, 212, -12], ["Z"]] }, K: { adv: 740, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 244, 700], ["L", 244, 373], ["L", 554, 700], ["L", 734, 700], ["L", 444, 388], ["L", 751, 0], ["L", 562, 0], ["L", 337, 275], ["L", 244, 177], ["L", 244, 0], ["Z"]] }, L: { adv: 604, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 245, 700], ["L", 245, 132], ["L", 596, 132], ["L", 596, 0], ["Z"]] }, M: { adv: 955, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 217, 700], ["L", 479, 265], ["L", 737, 700], ["L", 870, 700], ["L", 872, 0], ["L", 720, 0], ["L", 719, 419], ["L", 513, 74], ["L", 440, 74], ["L", 235, 412], ["L", 235, 0], ["Z"]] }, N: { adv: 808, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 217, 700], ["L", 565, 274], ["L", 565, 700], ["L", 725, 700], ["L", 725, 0], ["L", 592, 0], ["L", 243, 426], ["L", 243, 0], ["Z"]] }, O: { adv: 844, cmds: [["M", 422, -12], ["Q", 339, -12, 269.5, 15], ["Q", 200, 42, 148, 91], ["Q", 96, 140, 67.5, 206], ["Q", 39, 272, 39, 350], ["Q", 39, 428, 67.5, 494], ["Q", 96, 560, 148, 609], ["Q", 200, 658, 269.5, 685], ["Q", 339, 712, 422, 712], ["Q", 505, 712, 574.5, 685], ["Q", 644, 658, 696, 609.5], ["Q", 748, 561, 776.5, 494.5], ["Q", 805, 428, 805, 350], ["Q", 805, 272, 776.5, 205.5], ["Q", 748, 139, 696, 90.5], ["Q", 644, 42, 574.5, 15], ["Q", 505, -12, 422, -12], ["Z"], ["M", 422, 126], ["Q", 484, 126, 533.5, 154.5], ["Q", 583, 183, 612, 233.5], ["Q", 641, 284, 641, 350], ["Q", 641, 416, 612, 466.5], ["Q", 583, 517, 533.5, 545.5], ["Q", 484, 574, 422, 574], ["Q", 360, 574, 310.5, 545.5], ["Q", 261, 517, 232, 466.5], ["Q", 203, 416, 203, 350], ["Q", 203, 284, 232, 233.5], ["Q", 261, 183, 310.5, 154.5], ["Q", 360, 126, 422, 126], ["Z"]] }, P: { adv: 732, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 386, 700], ["Q", 479, 700, 547.5, 669.5], ["Q", 616, 639, 653, 582], ["Q", 690, 525, 690, 446], ["Q", 690, 368, 653, 311], ["Q", 616, 254, 547.5, 223.5], ["Q", 479, 193, 386, 193], ["L", 245, 193], ["L", 245, 0], ["Z"], ["M", 245, 325], ["L", 377, 325], ["Q", 451, 325, 488.5, 357], ["Q", 526, 389, 526, 446], ["Q", 526, 504, 488.5, 536], ["Q", 451, 568, 377, 568], ["L", 245, 568], ["Z"]] }, Q: { adv: 844, cmds: [["M", 651, -161], ["Q", 599, -161, 554.5, -146.5], ["Q", 510, -132, 464.5, -99], ["Q", 419, -66, 365, -8], ["Q", 269, 4, 196, 53], ["Q", 123, 102, 81, 178.5], ["Q", 39, 255, 39, 350], ["Q", 39, 428, 67.5, 494], ["Q", 96, 560, 148, 609], ["Q", 200, 658, 269.5, 685], ["Q", 339, 712, 422, 712], ["Q", 505, 712, 574.5, 685], ["Q", 644, 658, 696, 609.5], ["Q", 748, 561, 776.5, 494.5], ["Q", 805, 428, 805, 350], ["Q", 805, 268, 773.5, 199.5], ["Q", 742, 131, 685.5, 81.5], ["Q", 629, 32, 554, 8], ["Q", 580, -19, 604, -30], ["Q", 628, -41, 654, -41], ["Q", 718, -41, 768, 11], ["L", 840, -75], ["Q", 769, -161, 651, -161], ["Z"], ["M", 422, 126], ["Q", 484, 126, 533.5, 154.5], ["Q", 583, 183, 612, 233.5], ["Q", 641, 284, 641, 350], ["Q", 641, 416, 612, 466.5], ["Q", 583, 517, 533.5, 545.5], ["Q", 484, 574, 422, 574], ["Q", 360, 574, 310.5, 545.5], ["Q", 261, 517, 232, 466.5], ["Q", 203, 416, 203, 350], ["Q", 203, 284, 232, 233.5], ["Q", 261, 183, 310.5, 154.5], ["Q", 360, 126, 422, 126], ["Z"]] }, R: { adv: 735, cmds: [["M", 83, 0], ["L", 83, 700], ["L", 382, 700], ["Q", 528, 700, 609, 632], ["Q", 690, 564, 690, 446], ["Q", 690, 368, 652.5, 311.5], ["Q", 615, 255, 547, 225], ["L", 703, 0], ["L", 529, 0], ["L", 394, 195], ["Q", 390, 195, 386, 195], ["L", 245, 195], ["L", 245, 0], ["Z"], ["M", 245, 324], ["L", 377, 324], ["Q", 451, 324, 488.5, 356.5], ["Q", 526, 389, 526, 446], ["Q", 526, 504, 488.5, 536], ["Q", 451, 568, 377, 568], ["L", 245, 568], ["Z"]] }, S: { adv: 638, cmds: [["M", 313, -12], ["Q", 229, -12, 152, 10.5], ["Q", 75, 33, 28, 69], ["L", 83, 191], ["Q", 127, 159, 189, 138.5], ["Q", 251, 118, 314, 118], ["Q", 386, 118, 417.5, 139], ["Q", 449, 160, 449, 193], ["Q", 449, 221, 427, 237.5], ["Q", 405, 254, 368.5, 264.5], ["Q", 332, 275, 289, 284.5], ["Q", 246, 294, 202.5, 307.5], ["Q", 159, 321, 122.5, 343.5], ["Q", 86, 366, 64, 402.5], ["Q", 42, 439, 42, 494], ["Q", 42, 554, 74.5, 603.5], ["Q", 107, 653, 172.5, 682.5], ["Q", 238, 712, 337, 712], ["Q", 403, 712, 467, 696], ["Q", 531, 680, 580, 650], ["L", 530, 527], ["Q", 481, 555, 431.5, 568.5], ["Q", 382, 582, 336, 582], ["Q", 264, 582, 233.5, 558.5], ["Q", 203, 535, 203, 502], ["Q", 203, 475, 225, 458.5], ["Q", 247, 442, 283, 431.5], ["Q", 319, 421, 362.5, 412], ["Q", 406, 403, 449.5, 389.5], ["Q", 493, 376, 529.5, 354], ["Q", 566, 332, 588, 296], ["Q", 610, 260, 610, 205], ["Q", 610, 146, 577.5, 97], ["Q", 545, 48, 479, 18], ["Q", 413, -12, 313, -12], ["Z"]] }, T: { adv: 618, cmds: [["M", 228, 0], ["L", 228, 568], ["L", 4, 568], ["L", 4, 700], ["L", 614, 700], ["L", 614, 568], ["L", 390, 568], ["L", 390, 0], ["Z"]] }, U: { adv: 788, cmds: [["M", 394, -12], ["Q", 245, -12, 161, 71], ["Q", 77, 154, 77, 308], ["L", 77, 700], ["L", 239, 700], ["L", 239, 314], ["Q", 239, 214, 280, 170], ["Q", 321, 126, 395, 126], ["Q", 469, 126, 510, 170], ["Q", 551, 214, 551, 314], ["L", 551, 700], ["L", 711, 700], ["L", 711, 308], ["Q", 711, 154, 627, 71], ["Q", 543, -12, 394, -12], ["Z"]] }, V: { adv: 746, cmds: [["M", 293, 0], ["L", -9, 700], ["L", 166, 700], ["L", 379, 200], ["L", 595, 700], ["L", 756, 700], ["L", 453, 0], ["Z"]] }, W: { adv: 1163, cmds: [["M", 252, 0], ["L", 22, 700], ["L", 190, 700], ["L", 348, 208], ["L", 513, 700], ["L", 663, 700], ["L", 823, 204], ["L", 986, 700], ["L", 1141, 700], ["L", 912, 0], ["L", 738, 0], ["L", 584, 474], ["L", 425, 0], ["Z"]] }, X: { adv: 714, cmds: [["M", 3, 0], ["L", 261, 356], ["L", 16, 700], ["L", 200, 700], ["L", 360, 474], ["L", 519, 700], ["L", 694, 700], ["L", 450, 362], ["L", 711, 0], ["L", 524, 0], ["L", 355, 243], ["L", 189, 0], ["Z"]] }, Y: { adv: 676, cmds: [["M", 257, 0], ["L", 257, 249], ["L", -14, 700], ["L", 158, 700], ["L", 344, 389], ["L", 532, 700], ["L", 691, 700], ["L", 419, 248], ["L", 419, 0], ["Z"]] }, Z: { adv: 671, cmds: [["M", 38, 0], ["L", 38, 105], ["L", 422, 568], ["L", 46, 568], ["L", 46, 700], ["L", 635, 700], ["L", 635, 595], ["L", 252, 132], ["L", 650, 132], ["L", 650, 0], ["Z"]] }, a: { adv: 617, cmds: [["M", 402, 0], ["L", 402, 66], ["Q", 357, -8, 238, -8], ["Q", 143, -8, 90, 38.5], ["Q", 37, 85, 37, 155], ["Q", 37, 226, 91, 271], ["Q", 145, 316, 268, 316], ["L", 392, 316], ["L", 392, 316], ["Q", 392, 366, 361.5, 394], ["Q", 331, 422, 268, 422], ["Q", 225, 422, 183.5, 408.5], ["Q", 142, 395, 113, 372], ["L", 57, 481], ["Q", 101, 512, 163, 529], ["Q", 225, 546, 289, 546], ["Q", 412, 546, 480, 487.5], ["Q", 548, 429, 548, 307], ["L", 548, 0], ["Z"], ["M", 392, 170], ["L", 392, 225], ["L", 285, 225], ["Q", 230, 225, 209.5, 207], ["Q", 189, 189, 189, 162], ["Q", 189, 132, 212.5, 114.5], ["Q", 236, 97, 277, 97], ["Q", 316, 97, 347, 115.5], ["Q", 378, 134, 392, 170], ["Z"]] }, b: { adv: 690, cmds: [["M", 390, -8], ["Q", 279, -8, 221, 62], ["L", 221, 0], ["L", 72, 0], ["L", 72, 742], ["L", 228, 742], ["L", 228, 481], ["Q", 258, 514, 299, 530], ["Q", 340, 546, 390, 546], ["Q", 465, 546, 526, 512], ["Q", 587, 478, 622.5, 416], ["Q", 658, 354, 658, 269], ["Q", 658, 185, 622.5, 122.5], ["Q", 587, 60, 526, 26], ["Q", 465, -8, 390, -8], ["Z"], ["M", 363, 120], ["Q", 421, 120, 460.5, 160], ["Q", 500, 200, 500, 269], ["Q", 500, 339, 460.5, 378.5], ["Q", 421, 418, 363, 418], ["Q", 304, 418, 265, 378.5], ["Q", 226, 339, 226, 269], ["Q", 226, 200, 265, 160], ["Q", 304, 120, 363, 120], ["Z"]] }, c: { adv: 591, cmds: [["M", 332, -8], ["Q", 245, -8, 177, 27.5], ["Q", 109, 63, 70.5, 125.5], ["Q", 32, 188, 32, 269], ["Q", 32, 350, 70.5, 412.5], ["Q", 109, 475, 177, 510.5], ["Q", 245, 546, 332, 546], ["Q", 417, 546, 480, 510.5], ["Q", 543, 475, 573, 409], ["L", 452, 344], ["Q", 431, 382, 399.5, 400], ["Q", 368, 418, 331, 418], ["Q", 271, 418, 230.5, 378.5], ["Q", 190, 339, 190, 269], ["Q", 190, 198, 230.5, 159], ["Q", 271, 120, 331, 120], ["Q", 368, 120, 399.5, 137.5], ["Q", 431, 155, 452, 194], ["L", 573, 128], ["Q", 543, 64, 480, 28], ["Q", 417, -8, 332, -8], ["Z"]] }, d: { adv: 692, cmds: [["M", 303, -8], ["Q", 227, -8, 166, 26], ["Q", 105, 60, 69.5, 122.5], ["Q", 34, 185, 34, 269], ["Q", 34, 354, 69.5, 416], ["Q", 105, 478, 166, 512], ["Q", 227, 546, 303, 546], ["Q", 352, 546, 393, 530], ["Q", 434, 514, 464, 481], ["L", 464, 742], ["L", 620, 742], ["L", 620, 0], ["L", 471, 0], ["L", 471, 62], ["Q", 414, -8, 303, -8], ["Z"], ["M", 330, 120], ["Q", 388, 120, 427.5, 160], ["Q", 467, 200, 467, 269], ["Q", 467, 339, 427.5, 378.5], ["Q", 388, 418, 330, 418], ["Q", 271, 418, 231.5, 378.5], ["Q", 192, 339, 192, 269], ["Q", 192, 200, 231.5, 160], ["Q", 271, 120, 330, 120], ["Z"]] }, e: { adv: 631, cmds: [["M", 339, -8], ["Q", 246, -8, 177, 28], ["Q", 108, 64, 70, 126.5], ["Q", 32, 189, 32, 269], ["Q", 32, 350, 69.5, 412.5], ["Q", 107, 475, 172, 510.5], ["Q", 237, 546, 319, 546], ["Q", 398, 546, 461.5, 512], ["Q", 525, 478, 562, 415.5], ["Q", 599, 353, 599, 267], ["Q", 599, 258, 598, 246.5], ["Q", 597, 235, 596, 225], ["L", 189, 225], ["Q", 201, 175, 241.5, 146], ["Q", 282, 117, 343, 117], ["Q", 386, 117, 418.5, 130], ["Q", 451, 143, 478, 169], ["L", 561, 79], ["Q", 485, -8, 339, -8], ["Z"], ["M", 188, 316], ["L", 452, 316], ["Q", 444, 367, 408.5, 397.5], ["Q", 373, 428, 320, 428], ["Q", 267, 428, 231.5, 397.5], ["Q", 196, 367, 188, 316], ["Z"]] }, f: { adv: 387, cmds: [["M", 91, 0], ["L", 91, 406], ["L", 8, 406], ["L", 8, 526], ["L", 91, 526], ["L", 91, 550], ["Q", 91, 641, 145, 695.5], ["Q", 199, 750, 299, 750], ["Q", 332, 750, 364, 743], ["Q", 396, 736, 418, 721], ["L", 377, 608], ["Q", 364, 617, 348, 622], ["Q", 332, 627, 314, 627], ["Q", 243, 627, 243, 549], ["L", 243, 526], ["L", 381, 526], ["L", 381, 406], ["L", 247, 406], ["L", 247, 0], ["Z"]] }, g: { adv: 700, cmds: [["M", 325, -202], ["Q", 249, -202, 178.5, -183.5], ["Q", 108, -165, 61, -128], ["L", 123, -16], ["Q", 157, -44, 209.5, -60.5], ["Q", 262, -77, 313, -77], ["Q", 396, -77, 433.5, -40], ["Q", 471, -3, 471, 70], ["L", 471, 93], ["Q", 441, 59, 397.5, 42.5], ["Q", 354, 26, 301, 26], ["Q", 227, 26, 166, 58], ["Q", 105, 90, 68.5, 149], ["Q", 32, 208, 32, 286], ["Q", 32, 365, 68.5, 423], ["Q", 105, 481, 166, 513.5], ["Q", 227, 546, 301, 546], ["Q", 357, 546, 402.5, 527], ["Q", 448, 508, 479, 470], ["L", 479, 538], ["L", 627, 538], ["L", 627, 90], ["Q", 627, -60, 548.5, -131], ["Q", 470, -202, 325, -202], ["Z"], ["M", 332, 154], ["Q", 393, 154, 433, 190.5], ["Q", 473, 227, 473, 286], ["Q", 473, 345, 433, 381.5], ["Q", 393, 418, 332, 418], ["Q", 270, 418, 230, 381.5], ["Q", 190, 345, 190, 286], ["Q", 190, 227, 230, 190.5], ["Q", 270, 154, 332, 154], ["Z"]] }, h: { adv: 691, cmds: [["M", 72, 0], ["L", 72, 742], ["L", 228, 742], ["L", 228, 482], ["Q", 260, 513, 303.5, 529.5], ["Q", 347, 546, 399, 546], ["Q", 463, 546, 513.5, 520.5], ["Q", 564, 495, 593, 442.5], ["Q", 622, 390, 622, 308], ["L", 622, 0], ["L", 466, 0], ["L", 466, 284], ["Q", 466, 349, 437, 380], ["Q", 408, 411, 357, 411], ["Q", 301, 411, 264.5, 375.5], ["Q", 228, 340, 228, 266], ["L", 228, 0], ["Z"]] }, i: { adv: 301, cmds: [["M", 72, 0], ["L", 72, 538], ["L", 228, 538], ["L", 228, 0], ["Z"], ["M", 150, 613], ["Q", 107, 613, 80, 638], ["Q", 53, 663, 53, 700], ["Q", 53, 736, 80, 761.5], ["Q", 107, 787, 150, 787], ["Q", 193, 787, 220, 763], ["Q", 247, 739, 247, 703], ["Q", 247, 664, 220.5, 638.5], ["Q", 194, 613, 150, 613], ["Z"]] }, j: { adv: 307, cmds: [["M", 32, -202], ["Q", -4, -202, -37, -194.5], ["Q", -70, -187, -93, -172], ["L", -51, -59], ["Q", -24, -78, 15, -78], ["Q", 44, -78, 61.5, -58.5], ["Q", 79, -39, 79, 0], ["L", 79, 538], ["L", 235, 538], ["L", 235, 1], ["Q", 235, -92, 182, -147], ["Q", 129, -202, 32, -202], ["Z"], ["M", 157, 613], ["Q", 114, 613, 87, 638], ["Q", 60, 663, 60, 700], ["Q", 60, 736, 87, 761.5], ["Q", 114, 787, 157, 787], ["Q", 200, 787, 227, 763], ["Q", 254, 739, 254, 703], ["Q", 254, 664, 227.5, 638.5], ["Q", 201, 613, 157, 613], ["Z"]] }, k: { adv: 655, cmds: [["M", 72, 0], ["L", 72, 742], ["L", 228, 742], ["L", 228, 323], ["L", 456, 538], ["L", 642, 538], ["L", 418, 310], ["L", 662, 0], ["L", 473, 0], ["L", 304, 210], ["L", 228, 137], ["L", 228, 0], ["Z"]] }, l: { adv: 301, cmds: [["M", 72, 0], ["L", 72, 742], ["L", 228, 742], ["L", 228, 0], ["Z"]] }, m: { adv: 1049, cmds: [["M", 72, 0], ["L", 72, 538], ["L", 221, 538], ["L", 221, 476], ["Q", 251, 510, 294.5, 528], ["Q", 338, 546, 390, 546], ["Q", 446, 546, 492.5, 524], ["Q", 539, 502, 567, 458], ["Q", 599, 499, 649.5, 522.5], ["Q", 700, 546, 761, 546], ["Q", 825, 546, 874.5, 520.5], ["Q", 924, 495, 952.5, 442.5], ["Q", 981, 390, 981, 308], ["L", 981, 0], ["L", 825, 0], ["L", 825, 284], ["Q", 825, 349, 797.5, 380], ["Q", 770, 411, 723, 411], ["Q", 670, 411, 637, 376.5], ["Q", 604, 342, 604, 270], ["L", 604, 0], ["L", 448, 0], ["L", 448, 284], ["Q", 448, 349, 421.5, 380], ["Q", 395, 411, 346, 411], ["Q", 294, 411, 261, 376.5], ["Q", 228, 342, 228, 270], ["L", 228, 0], ["Z"]] }, n: { adv: 691, cmds: [["M", 72, 0], ["L", 72, 538], ["L", 221, 538], ["L", 221, 474], ["Q", 252, 509, 298, 527.5], ["Q", 344, 546, 399, 546], ["Q", 463, 546, 513.5, 520.5], ["Q", 564, 495, 593, 442.5], ["Q", 622, 390, 622, 308], ["L", 622, 0], ["L", 466, 0], ["L", 466, 284], ["Q", 466, 349, 437, 380], ["Q", 408, 411, 357, 411], ["Q", 301, 411, 264.5, 375.5], ["Q", 228, 340, 228, 266], ["L", 228, 0], ["Z"]] }, o: { adv: 655, cmds: [["M", 328, -8], ["Q", 242, -8, 175.5, 27.5], ["Q", 109, 63, 70.5, 125.5], ["Q", 32, 188, 32, 269], ["Q", 32, 350, 70.5, 412.5], ["Q", 109, 475, 175.5, 510.5], ["Q", 242, 546, 328, 546], ["Q", 413, 546, 480, 510.5], ["Q", 547, 475, 585, 412.5], ["Q", 623, 350, 623, 269], ["Q", 623, 188, 585, 125.5], ["Q", 547, 63, 480, 27.5], ["Q", 413, -8, 328, -8], ["Z"], ["M", 328, 120], ["Q", 386, 120, 425.5, 160], ["Q", 465, 200, 465, 269], ["Q", 465, 339, 425.5, 378.5], ["Q", 386, 418, 328, 418], ["Q", 269, 418, 229.5, 378.5], ["Q", 190, 339, 190, 269], ["Q", 190, 200, 229.5, 160], ["Q", 269, 120, 328, 120], ["Z"]] }, p: { adv: 690, cmds: [["M", 390, -8], ["Q", 340, -8, 299, 8], ["Q", 258, 24, 228, 57], ["L", 228, -194], ["L", 72, -194], ["L", 72, 538], ["L", 221, 538], ["L", 221, 476], ["Q", 279, 546, 390, 546], ["Q", 465, 546, 526, 511.5], ["Q", 587, 477, 622.5, 415], ["Q", 658, 353, 658, 269], ["Q", 658, 184, 622.5, 122], ["Q", 587, 60, 526, 26], ["Q", 465, -8, 390, -8], ["Z"], ["M", 363, 120], ["Q", 421, 120, 460.5, 159.5], ["Q", 500, 199, 500, 269], ["Q", 500, 338, 460.5, 378], ["Q", 421, 418, 363, 418], ["Q", 304, 418, 265, 378], ["Q", 226, 338, 226, 269], ["Q", 226, 199, 265, 159.5], ["Q", 304, 120, 363, 120], ["Z"]] }, q: { adv: 690, cmds: [["M", 301, -8], ["Q", 225, -8, 164, 26], ["Q", 103, 60, 67.5, 122], ["Q", 32, 184, 32, 269], ["Q", 32, 353, 67.5, 415], ["Q", 103, 477, 164, 511.5], ["Q", 225, 546, 301, 546], ["Q", 412, 546, 469, 476], ["L", 469, 538], ["L", 618, 538], ["L", 618, -194], ["L", 462, -194], ["L", 462, 57], ["Q", 432, 24, 391, 8], ["Q", 350, -8, 301, -8], ["Z"], ["M", 328, 120], ["Q", 386, 120, 425.5, 159.5], ["Q", 465, 199, 465, 269], ["Q", 465, 338, 425.5, 378], ["Q", 386, 418, 328, 418], ["Q", 269, 418, 229.5, 378], ["Q", 190, 338, 190, 269], ["Q", 190, 199, 229.5, 159.5], ["Q", 269, 120, 328, 120], ["Z"]] }, r: { adv: 431, cmds: [["M", 72, 0], ["L", 72, 538], ["L", 221, 538], ["L", 221, 467], ["Q", 278, 546, 406, 546], ["L", 406, 402], ["Q", 386, 404, 371, 404], ["Q", 306, 404, 267, 367.5], ["Q", 228, 331, 228, 254], ["L", 228, 0], ["Z"]] }, s: { adv: 531, cmds: [["M", 253, -8], ["Q", 184, -8, 120.5, 8.5], ["Q", 57, 25, 20, 50], ["L", 72, 162], ["Q", 108, 138, 159, 124], ["Q", 210, 110, 259, 110], ["Q", 313, 110, 335.5, 123], ["Q", 358, 136, 358, 159], ["Q", 358, 185, 326, 194], ["Q", 294, 203, 249, 210], ["Q", 213, 215, 175.5, 223], ["Q", 138, 231, 105.5, 247], ["Q", 73, 263, 53, 293], ["Q", 33, 323, 33, 372], ["Q", 33, 448, 98.5, 497], ["Q", 164, 546, 282, 546], ["Q", 337, 546, 393.5, 533.5], ["Q", 450, 521, 489, 499], ["L", 437, 388], ["Q", 397, 411, 358, 419.5], ["Q", 319, 428, 282, 428], ["Q", 229, 428, 205.5, 413.5], ["Q", 182, 399, 182, 378], ["Q", 182, 355, 205.5, 344.5], ["Q", 229, 334, 266, 328.5], ["Q", 303, 323, 344.5, 315.5], ["Q", 386, 308, 423, 292.5], ["Q", 460, 277, 483.5, 246.5], ["Q", 507, 216, 507, 163], ["Q", 507, 88, 440.5, 40], ["Q", 374, -8, 253, -8], ["Z"]] }, t: { adv: 435, cmds: [["M", 292, -8], ["Q", 197, -8, 144, 40.5], ["Q", 91, 89, 91, 185], ["L", 91, 418], ["L", 8, 418], ["L", 8, 538], ["L", 91, 538], ["L", 91, 657], ["L", 247, 657], ["L", 247, 538], ["L", 381, 538], ["L", 381, 418], ["L", 247, 418], ["L", 247, 187], ["Q", 247, 153, 264.5, 134.5], ["Q", 282, 116, 314, 116], ["Q", 351, 116, 377, 136], ["L", 419, 26], ["Q", 395, 9, 361.5, 0.5], ["Q", 328, -8, 292, -8], ["Z"]] }, u: { adv: 687, cmds: [["M", 299, -8], ["Q", 232, -8, 179.5, 18], ["Q", 127, 44, 98, 97.5], ["Q", 69, 151, 69, 234], ["L", 69, 538], ["L", 225, 538], ["L", 225, 257], ["Q", 225, 189, 253.5, 158], ["Q", 282, 127, 334, 127], ["Q", 388, 127, 423, 162.5], ["Q", 458, 198, 458, 272], ["L", 458, 538], ["L", 614, 538], ["L", 614, 0], ["L", 466, 0], ["L", 466, 63], ["Q", 435, 28, 391.5, 10], ["Q", 348, -8, 299, -8], ["Z"]] }, v: { adv: 598, cmds: [["M", 218, 0], ["L", -8, 538], ["L", 153, 538], ["L", 302, 172], ["L", 456, 538], ["L", 606, 538], ["L", 379, 0], ["Z"]] }, w: { adv: 937, cmds: [["M", 195, 0], ["L", 1, 538], ["L", 148, 538], ["L", 275, 174], ["L", 407, 538], ["L", 539, 538], ["L", 667, 173], ["L", 798, 538], ["L", 936, 538], ["L", 741, 0], ["L", 591, 0], ["L", 470, 335], ["L", 345, 0], ["Z"]] }, x: { adv: 595, cmds: [["M", 4, 0], ["L", 211, 271], ["L", 11, 538], ["L", 186, 538], ["L", 300, 381], ["L", 417, 538], ["L", 583, 538], ["L", 383, 275], ["L", 591, 0], ["L", 414, 0], ["L", 296, 164], ["L", 174, 0], ["Z"]] }, y: { adv: 598, cmds: [["M", 140, -202], ["Q", 98, -202, 57, -189], ["Q", 16, -176, -10, -153], ["L", 47, -42], ["Q", 86, -76, 135, -76], ["Q", 168, -76, 187.5, -60.5], ["Q", 207, -45, 223, -9], ["L", 225, -4], ["L", -8, 538], ["L", 153, 538], ["L", 304, 172], ["L", 456, 538], ["L", 606, 538], ["L", 363, -33], ["Q", 324, -131, 268.5, -166.5], ["Q", 213, -202, 140, -202], ["Z"]] }, z: { adv: 543, cmds: [["M", 35, 0], ["L", 35, 94], ["L", 309, 418], ["L", 42, 418], ["L", 42, 538], ["L", 506, 538], ["L", 506, 444], ["L", 232, 120], ["L", 515, 120], ["L", 515, 0], ["Z"]] }, "0": { adv: 679, cmds: [["M", 339, -12], ["Q", 253, -12, 185.5, 30.5], ["Q", 118, 73, 78.5, 154], ["Q", 39, 235, 39, 350], ["Q", 39, 465, 78.5, 546], ["Q", 118, 627, 185.5, 669.5], ["Q", 253, 712, 339, 712], ["Q", 426, 712, 493.5, 669.5], ["Q", 561, 627, 600, 546], ["Q", 639, 465, 639, 350], ["Q", 639, 235, 600, 154], ["Q", 561, 73, 493.5, 30.5], ["Q", 426, -12, 339, -12], ["Z"], ["M", 339, 125], ["Q", 400, 125, 438, 178], ["Q", 476, 231, 476, 350], ["Q", 476, 469, 438, 522], ["Q", 400, 575, 339, 575], ["Q", 279, 575, 241, 522], ["Q", 203, 469, 203, 350], ["Q", 203, 231, 241, 178], ["Q", 279, 125, 339, 125], ["Z"]] }, "1": { adv: 392, cmds: [["M", 147, 0], ["L", 147, 570], ["L", 7, 570], ["L", 7, 700], ["L", 309, 700], ["L", 309, 0], ["Z"]] }, "2": { adv: 590, cmds: [["M", 33, 0], ["L", 33, 105], ["L", 303, 360], ["Q", 350, 404, 363, 434], ["Q", 376, 464, 376, 489], ["Q", 376, 530, 347.5, 553], ["Q", 319, 576, 264, 576], ["Q", 219, 576, 181.5, 559], ["Q", 144, 542, 119, 506], ["L", 1, 582], ["Q", 42, 642, 113, 677], ["Q", 184, 712, 279, 712], ["Q", 357, 712, 415.5, 686.5], ["Q", 474, 661, 506.5, 615], ["Q", 539, 569, 539, 505], ["Q", 539, 471, 530, 437.5], ["Q", 521, 404, 496, 366.5], ["Q", 471, 329, 422, 284], ["L", 261, 132], ["L", 562, 132], ["L", 562, 0], ["Z"]] }, "3": { adv: 592, cmds: [["M", 266, -12], ["Q", 192, -12, 121, 7.5], ["Q", 50, 27, -1, 63], ["L", 62, 187], ["Q", 102, 157, 154.5, 140.5], ["Q", 207, 124, 262, 124], ["Q", 323, 124, 358, 147.5], ["Q", 393, 171, 393, 214], ["Q", 393, 253, 362, 276.5], ["Q", 331, 300, 262, 300], ["L", 188, 300], ["L", 188, 407], ["L", 331, 570], ["L", 34, 570], ["L", 34, 700], ["L", 524, 700], ["L", 524, 595], ["L", 366, 416], ["Q", 460, 400, 508, 346], ["Q", 556, 292, 556, 214], ["Q", 556, 155, 525, 103.5], ["Q", 494, 52, 429.5, 20], ["Q", 365, -12, 266, -12], ["Z"]] }, "4": { adv: 689, cmds: [["M", 31, 147], ["L", 31, 256], ["L", 361, 700], ["L", 531, 700], ["L", 226, 279], ["L", 413, 279], ["L", 413, 410], ["L", 566, 410], ["L", 566, 279], ["L", 680, 279], ["L", 680, 147], ["L", 566, 147], ["L", 566, 0], ["L", 408, 0], ["L", 408, 147], ["Z"]] }, "5": { adv: 595, cmds: [["M", 277, -12], ["Q", 204, -12, 132.5, 7.5], ["Q", 61, 27, 10, 63], ["L", 74, 187], ["Q", 114, 157, 166.5, 140.5], ["Q", 219, 124, 273, 124], ["Q", 334, 124, 369, 148], ["Q", 404, 172, 404, 215], ["Q", 404, 242, 390, 262.5], ["Q", 376, 283, 340, 294.5], ["Q", 304, 306, 241, 306], ["L", 62, 306], ["L", 98, 700], ["L", 525, 700], ["L", 525, 570], ["L", 233, 570], ["L", 222, 437], ["L", 279, 437], ["Q", 382, 437, 446, 408.5], ["Q", 510, 380, 539, 331], ["Q", 568, 282, 568, 220], ["Q", 568, 158, 537, 105], ["Q", 506, 52, 441.5, 20], ["Q", 377, -12, 277, -12], ["Z"]] }, "6": { adv: 637, cmds: [["M", 352, -12], ["Q", 207, -12, 123, 76.5], ["Q", 39, 165, 39, 335], ["Q", 39, 456, 84.5, 540], ["Q", 130, 624, 210.5, 668], ["Q", 291, 712, 396, 712], ["Q", 452, 712, 503, 700], ["Q", 554, 688, 591, 664], ["L", 531, 545], ["Q", 502, 565, 468.5, 572.5], ["Q", 435, 580, 400, 580], ["Q", 312, 580, 259, 528.5], ["Q", 206, 477, 203, 376], ["Q", 265, 439, 376, 439], ["Q", 444, 439, 498.5, 412], ["Q", 553, 385, 585, 336], ["Q", 617, 287, 617, 221], ["Q", 617, 149, 581.5, 97], ["Q", 546, 45, 486, 16.5], ["Q", 426, -12, 352, -12], ["Z"], ["M", 343, 109], ["Q", 394, 109, 427, 137], ["Q", 460, 165, 460, 213], ["Q", 460, 261, 427.5, 289.5], ["Q", 395, 318, 341, 318], ["Q", 287, 318, 253.5, 288.5], ["Q", 220, 259, 220, 213], ["Q", 220, 168, 252.5, 138.5], ["Q", 285, 109, 343, 109], ["Z"]] }, "7": { adv: 620, cmds: [["M", 151, 0], ["L", 402, 568], ["L", 170, 568], ["L", 170, 454], ["L", 26, 454], ["L", 26, 700], ["L", 587, 700], ["L", 587, 595], ["L", 327, 0], ["Z"]] }, "8": { adv: 660, cmds: [["M", 329, -12], ["Q", 241, -12, 174.5, 14.5], ["Q", 108, 41, 71.5, 89], ["Q", 35, 137, 35, 203], ["Q", 35, 259, 63, 301], ["Q", 91, 343, 141, 368], ["Q", 102, 393, 81, 429], ["Q", 60, 465, 60, 512], ["Q", 60, 574, 94, 618.5], ["Q", 128, 663, 188.5, 687.5], ["Q", 249, 712, 329, 712], ["Q", 410, 712, 470.5, 687.5], ["Q", 531, 663, 565.5, 618.5], ["Q", 600, 574, 600, 512], ["Q", 600, 465, 578.5, 428.5], ["Q", 557, 392, 518, 368], ["Q", 569, 343, 597, 301], ["Q", 625, 259, 625, 203], ["Q", 625, 137, 588, 89], ["Q", 551, 41, 484.5, 14.5], ["Q", 418, -12, 329, -12], ["Z"], ["M", 329, 107], ["Q", 390, 107, 425.5, 134], ["Q", 461, 161, 461, 208], ["Q", 461, 255, 425.5, 281.5], ["Q", 390, 308, 329, 308], ["Q", 269, 308, 234, 281.5], ["Q", 199, 255, 199, 208], ["Q", 199, 161, 234, 134], ["Q", 269, 107, 329, 107], ["Z"], ["M", 329, 419], ["Q", 380, 419, 409.5, 442], ["Q", 439, 465, 439, 505], ["Q", 439, 547, 408.5, 570], ["Q", 378, 593, 329, 593], ["Q", 280, 593, 250.5, 570], ["Q", 221, 547, 221, 505], ["Q", 221, 465, 250.5, 442], ["Q", 280, 419, 329, 419], ["Z"]] }, "9": { adv: 637, cmds: [["M", 241, -12], ["Q", 186, -12, 134.5, 0], ["Q", 83, 12, 47, 36], ["L", 107, 155], ["Q", 136, 135, 169, 127.5], ["Q", 202, 120, 238, 120], ["Q", 325, 120, 378, 171.5], ["Q", 431, 223, 435, 324], ["Q", 372, 261, 261, 261], ["Q", 194, 261, 139.5, 288], ["Q", 85, 315, 52.5, 364], ["Q", 20, 413, 20, 479], ["Q", 20, 551, 55.5, 603], ["Q", 91, 655, 151, 683.5], ["Q", 211, 712, 285, 712], ["Q", 430, 712, 514, 623.5], ["Q", 598, 535, 598, 365], ["Q", 598, 244, 553, 160], ["Q", 508, 76, 427.5, 32], ["Q", 347, -12, 241, -12], ["Z"], ["M", 297, 382], ["Q", 350, 382, 383.5, 411.5], ["Q", 417, 441, 417, 487], ["Q", 417, 532, 385, 561.5], ["Q", 353, 591, 295, 591], ["Q", 243, 591, 210.5, 563], ["Q", 178, 535, 178, 487], ["Q", 178, 439, 210.5, 410.5], ["Q", 243, 382, 297, 382], ["Z"]] }, " ": { adv: 283, cmds: [] }, ".": { adv: 262, cmds: [["M", 131, -8], ["Q", 91, -8, 62.5, 19.5], ["Q", 34, 47, 34, 90], ["Q", 34, 133, 62.5, 159.5], ["Q", 91, 186, 131, 186], ["Q", 172, 186, 200, 159.5], ["Q", 228, 133, 228, 90], ["Q", 228, 47, 200, 19.5], ["Q", 172, -8, 131, -8], ["Z"]] }, ",": { adv: 262, cmds: [["M", 45, -154], ["L", 88, 4], ["Q", 64, 15, 49.5, 37], ["Q", 35, 59, 35, 90], ["Q", 35, 133, 62.5, 159.5], ["Q", 90, 186, 132, 186], ["Q", 174, 186, 201, 159.5], ["Q", 228, 133, 228, 90], ["Q", 228, 71, 223, 51], ["Q", 218, 31, 201, -10], ["L", 144, -154], ["Z"]] }, ";": { adv: 262, cmds: [["M", 131, 351], ["Q", 91, 351, 62.5, 378.5], ["Q", 34, 406, 34, 449], ["Q", 34, 492, 62.5, 518.5], ["Q", 91, 545, 131, 545], ["Q", 172, 545, 200, 518.5], ["Q", 228, 492, 228, 449], ["Q", 228, 406, 200, 378.5], ["Q", 172, 351, 131, 351], ["Z"], ["M", 45, -154], ["L", 88, 4], ["Q", 64, 15, 49.5, 37], ["Q", 35, 59, 35, 90], ["Q", 35, 133, 62.5, 159.5], ["Q", 90, 186, 132, 186], ["Q", 174, 186, 201, 159.5], ["Q", 228, 133, 228, 90], ["Q", 228, 71, 223, 51], ["Q", 218, 31, 201, -10], ["L", 144, -154], ["Z"]] }, ":": { adv: 262, cmds: [["M", 131, 351], ["Q", 91, 351, 62.5, 378.5], ["Q", 34, 406, 34, 449], ["Q", 34, 492, 62.5, 518.5], ["Q", 91, 545, 131, 545], ["Q", 172, 545, 200, 518.5], ["Q", 228, 492, 228, 449], ["Q", 228, 406, 200, 378.5], ["Q", 172, 351, 131, 351], ["Z"], ["M", 131, -8], ["Q", 91, -8, 62.5, 19.5], ["Q", 34, 47, 34, 90], ["Q", 34, 133, 62.5, 159.5], ["Q", 91, 186, 131, 186], ["Q", 172, 186, 200, 159.5], ["Q", 228, 133, 228, 90], ["Q", 228, 47, 200, 19.5], ["Q", 172, -8, 131, -8], ["Z"]] }, "!": { adv: 289, cmds: [["M", 83, 243], ["L", 52, 700], ["L", 238, 700], ["L", 207, 243], ["Z"], ["M", 145, -8], ["Q", 103, -8, 76, 19], ["Q", 49, 46, 49, 83], ["Q", 49, 121, 76, 146.5], ["Q", 103, 172, 145, 172], ["Q", 187, 172, 214, 146.5], ["Q", 241, 121, 241, 83], ["Q", 241, 46, 214, 19], ["Q", 187, -8, 145, -8], ["Z"]] }, "?": { adv: 589, cmds: [["M", 217, 243], ["Q", 217, 285, 233, 315.5], ["Q", 249, 346, 272, 369.5], ["Q", 295, 393, 318, 413], ["Q", 341, 433, 357, 454], ["Q", 373, 475, 373, 501], ["Q", 373, 537, 343.5, 559], ["Q", 314, 581, 265, 581], ["Q", 217, 581, 180.5, 561.5], ["Q", 144, 542, 120, 507], ["L", -1, 578], ["Q", 40, 639, 110.5, 675.5], ["Q", 181, 712, 282, 712], ["Q", 357, 712, 414.5, 690.5], ["Q", 472, 669, 504, 627.5], ["Q", 536, 586, 536, 527], ["Q", 536, 479, 519, 446], ["Q", 502, 413, 477, 388.5], ["Q", 452, 364, 427, 343], ["Q", 402, 322, 385, 298.5], ["Q", 368, 275, 368, 243], ["Z"], ["M", 293, -8], ["Q", 251, -8, 224, 19], ["Q", 197, 46, 197, 83], ["Q", 197, 121, 224, 146.5], ["Q", 251, 172, 293, 172], ["Q", 335, 172, 362, 146.5], ["Q", 389, 121, 389, 83], ["Q", 389, 46, 362, 19], ["Q", 335, -8, 293, -8], ["Z"]] }, "-": { adv: 386, cmds: [["M", 52, 219], ["L", 52, 344], ["L", 335, 344], ["L", 335, 219], ["Z"]] }, "\u2013": { adv: 500, cmds: [["M", 0, 233], ["L", 0, 330], ["L", 500, 330], ["L", 500, 233], ["Z"]] }, "\u2014": { adv: 1e3, cmds: [["M", 0, 233], ["L", 0, 330], ["L", 1e3, 330], ["L", 1e3, 233], ["Z"]] }, "'": { adv: 230, cmds: [["M", 59, 416], ["L", 49, 700], ["L", 182, 700], ["L", 171, 416], ["Z"]] }, '"': { adv: 437, cmds: [["M", 59, 416], ["L", 49, 700], ["L", 182, 700], ["L", 171, 416], ["Z"], ["M", 265, 416], ["L", 255, 700], ["L", 388, 700], ["L", 377, 416], ["Z"]] }, "\u201C": { adv: 498, cmds: [["M", 131, 402], ["Q", 89, 402, 61.5, 428.5], ["Q", 34, 455, 34, 498], ["Q", 34, 517, 39, 537], ["Q", 44, 557, 61, 598], ["L", 119, 742], ["L", 218, 742], ["L", 174, 584], ["Q", 199, 574, 213, 551.5], ["Q", 227, 529, 227, 498], ["Q", 227, 455, 199.5, 428.5], ["Q", 172, 402, 131, 402], ["Z"], ["M", 367, 402], ["Q", 325, 402, 297.5, 428.5], ["Q", 270, 455, 270, 498], ["Q", 270, 517, 275, 537], ["Q", 280, 557, 297, 598], ["L", 355, 742], ["L", 454, 742], ["L", 410, 584], ["Q", 435, 574, 449, 551.5], ["Q", 463, 529, 463, 498], ["Q", 463, 455, 435.5, 428.5], ["Q", 408, 402, 367, 402], ["Z"]] }, "\u201D": { adv: 498, cmds: [["M", 45, 410], ["L", 88, 568], ["Q", 64, 579, 49.5, 601], ["Q", 35, 623, 35, 654], ["Q", 35, 697, 62.5, 723.5], ["Q", 90, 750, 132, 750], ["Q", 174, 750, 201, 723.5], ["Q", 228, 697, 228, 654], ["Q", 228, 635, 223.5, 615], ["Q", 219, 595, 202, 554], ["L", 144, 410], ["Z"], ["M", 281, 410], ["L", 324, 568], ["Q", 300, 579, 285.5, 601], ["Q", 271, 623, 271, 654], ["Q", 271, 697, 298.5, 723.5], ["Q", 326, 750, 368, 750], ["Q", 410, 750, 437, 723.5], ["Q", 464, 697, 464, 654], ["Q", 464, 635, 459.5, 615], ["Q", 455, 595, 438, 554], ["L", 380, 410], ["Z"]] }, "\u2018": { adv: 262, cmds: [["M", 131, 402], ["Q", 89, 402, 61.5, 428.5], ["Q", 34, 455, 34, 498], ["Q", 34, 517, 39, 537], ["Q", 44, 557, 61, 598], ["L", 119, 742], ["L", 218, 742], ["L", 174, 584], ["Q", 199, 574, 213, 551.5], ["Q", 227, 529, 227, 498], ["Q", 227, 455, 199.5, 428.5], ["Q", 172, 402, 131, 402], ["Z"]] }, "\u2019": { adv: 262, cmds: [["M", 45, 410], ["L", 88, 568], ["Q", 64, 579, 49.5, 601], ["Q", 35, 623, 35, 654], ["Q", 35, 697, 62.5, 723.5], ["Q", 90, 750, 132, 750], ["Q", 174, 750, 201, 723.5], ["Q", 228, 697, 228, 654], ["Q", 228, 635, 223.5, 615], ["Q", 219, 595, 202, 554], ["L", 144, 410], ["Z"]] }, "(": { adv: 357, cmds: [["M", 198, -194], ["Q", 138, -104, 105.5, 16], ["Q", 73, 136, 73, 274], ["Q", 73, 412, 105.5, 532], ["Q", 138, 652, 198, 742], ["L", 347, 742], ["Q", 283, 629, 254.5, 514.5], ["Q", 226, 400, 226, 274], ["Q", 226, 148, 254.5, 33.5], ["Q", 283, -81, 347, -194], ["Z"]] }, ")": { adv: 358, cmds: [["M", 10, -194], ["Q", 74, -81, 103, 33.5], ["Q", 132, 148, 132, 274], ["Q", 132, 400, 103, 514.5], ["Q", 74, 629, 10, 742], ["L", 159, 742], ["Q", 220, 652, 252.5, 532], ["Q", 285, 412, 285, 274], ["Q", 285, 136, 252.5, 16], ["Q", 220, -104, 159, -194], ["Z"]] }, "[": { adv: 368, cmds: [["M", 83, -194], ["L", 83, 742], ["L", 354, 742], ["L", 354, 620], ["L", 239, 620], ["L", 239, -72], ["L", 354, -72], ["L", 354, -194], ["Z"]] }, "]": { adv: 368, cmds: [["M", 15, -194], ["L", 15, -72], ["L", 129, -72], ["L", 129, 620], ["L", 15, 620], ["L", 15, 742], ["L", 285, 742], ["L", 285, -194], ["Z"]] }, "{": { adv: 391, cmds: [["M", 318, -194], ["Q", 224, -194, 176.5, -148], ["Q", 129, -102, 129, -15], ["L", 129, 166], ["Q", 129, 190, 117, 201.5], ["Q", 105, 213, 85, 213], ["L", 52, 213], ["L", 52, 335], ["L", 85, 335], ["Q", 105, 335, 117, 346.5], ["Q", 129, 358, 129, 382], ["L", 129, 563], ["Q", 129, 650, 176.5, 696], ["Q", 224, 742, 318, 742], ["L", 376, 742], ["L", 376, 620], ["L", 358, 620], ["Q", 285, 620, 285, 546], ["L", 285, 386], ["Q", 285, 335, 269, 310], ["Q", 253, 285, 218, 274], ["Q", 253, 263, 269, 238], ["Q", 285, 213, 285, 162], ["L", 285, 2], ["Q", 285, -72, 358, -72], ["L", 376, -72], ["L", 376, -194], ["Z"]] }, "}": { adv: 391, cmds: [["M", 15, -194], ["L", 15, -72], ["L", 33, -72], ["Q", 106, -72, 106, 2], ["L", 106, 162], ["Q", 106, 213, 122, 238], ["Q", 138, 263, 173, 274], ["Q", 138, 285, 122, 310], ["Q", 106, 335, 106, 386], ["L", 106, 546], ["Q", 106, 620, 33, 620], ["L", 15, 620], ["L", 15, 742], ["L", 73, 742], ["Q", 167, 742, 214.5, 696], ["Q", 262, 650, 262, 563], ["L", 262, 382], ["Q", 262, 358, 274, 346.5], ["Q", 286, 335, 306, 335], ["L", 339, 335], ["L", 339, 213], ["L", 306, 213], ["Q", 286, 213, 274, 201.5], ["Q", 262, 190, 262, 166], ["L", 262, -15], ["Q", 262, -102, 214.5, -148], ["Q", 167, -194, 73, -194], ["Z"]] }, "/": { adv: 392, cmds: [["M", -33, -100], ["L", 297, 842], ["L", 436, 842], ["L", 106, -100], ["Z"]] }, "\\": { adv: 392, cmds: [["M", 287, -100], ["L", -43, 842], ["L", 96, 842], ["L", 426, -100], ["Z"]] }, "&": { adv: 728, cmds: [["M", 621, -12], ["L", 538, 66], ["Q", 489, 28, 430, 8], ["Q", 371, -12, 303, -12], ["Q", 226, -12, 165.5, 13], ["Q", 105, 38, 70.5, 81], ["Q", 36, 124, 36, 180], ["Q", 36, 246, 73, 295], ["Q", 110, 344, 191, 388], ["Q", 152, 428, 135, 463.5], ["Q", 118, 499, 118, 537], ["Q", 118, 588, 145, 627], ["Q", 172, 666, 221, 687.5], ["Q", 270, 709, 336, 709], ["Q", 427, 709, 482, 665.5], ["Q", 537, 622, 537, 548], ["Q", 537, 494, 504, 452], ["Q", 471, 410, 399, 370], ["L", 528, 252], ["Q", 552, 300, 563, 361], ["L", 688, 322], ["Q", 670, 232, 625, 162], ["L", 706, 87], ["Z"], ["M", 445, 151], ["L", 276, 309], ["Q", 228, 281, 208.5, 255], ["Q", 189, 229, 189, 197], ["Q", 189, 159, 222.5, 134.5], ["Q", 256, 110, 314, 110], ["Q", 388, 110, 445, 151], ["Z"], ["M", 314, 450], ["Q", 366, 478, 385.5, 499.5], ["Q", 405, 521, 405, 545], ["Q", 405, 571, 387.5, 587], ["Q", 370, 603, 336, 603], ["Q", 300, 603, 280, 585], ["Q", 260, 567, 260, 539], ["Q", 260, 519, 271, 500.5], ["Q", 282, 482, 314, 450], ["Z"]] }, "@": { adv: 1035, cmds: [["M", 519, -206], ["Q", 411, -206, 322.5, -171.5], ["Q", 234, -137, 171, -75], ["Q", 108, -13, 73.5, 71], ["Q", 39, 155, 39, 254], ["Q", 39, 351, 73.5, 434.5], ["Q", 108, 518, 172, 580], ["Q", 236, 642, 325, 676], ["Q", 414, 710, 523, 710], ["Q", 628, 710, 715, 677.5], ["Q", 802, 645, 865, 586], ["Q", 928, 527, 962, 447.5], ["Q", 996, 368, 996, 274], ["Q", 996, 140, 939.5, 66.5], ["Q", 883, -7, 791, -7], ["Q", 740, -7, 705, 15], ["Q", 670, 37, 654, 80], ["Q", 628, 38, 585, 15.5], ["Q", 542, -7, 483, -7], ["Q", 419, -7, 366.5, 25], ["Q", 314, 57, 283, 114], ["Q", 252, 171, 252, 246], ["Q", 252, 321, 282.5, 378], ["Q", 313, 435, 365.5, 466.5], ["Q", 418, 498, 483, 498], ["Q", 581, 498, 637, 433], ["L", 637, 491], ["L", 773, 491], ["L", 773, 167], ["Q", 773, 131, 787, 117], ["Q", 801, 103, 821, 103], ["Q", 855, 103, 875, 144], ["Q", 895, 185, 895, 272], ["Q", 895, 374, 848, 451], ["Q", 801, 528, 717.5, 571.5], ["Q", 634, 615, 523, 615], ["Q", 412, 615, 328, 568], ["Q", 244, 521, 197.5, 439.5], ["Q", 151, 358, 151, 254], ["Q", 151, 147, 197, 65], ["Q", 243, -17, 325.5, -63.5], ["Q", 408, -110, 519, -110], ["Q", 567, -110, 618, -99.5], ["Q", 669, -89, 716, -66], ["L", 748, -158], ["Q", 702, -181, 640, -193.5], ["Q", 578, -206, 519, -206], ["Z"], ["M", 514, 108], ["Q", 568, 108, 603.5, 144], ["Q", 639, 180, 639, 246], ["Q", 639, 311, 603.5, 346.5], ["Q", 568, 382, 514, 382], ["Q", 460, 382, 425, 346], ["Q", 390, 310, 390, 246], ["Q", 390, 182, 425, 145], ["Q", 460, 108, 514, 108], ["Z"]] }, "#": { adv: 720, cmds: [["M", 131, 0], ["L", 151, 160], ["L", 20, 160], ["L", 20, 269], ["L", 164, 269], ["L", 184, 431], ["L", 54, 431], ["L", 54, 540], ["L", 198, 540], ["L", 218, 700], ["L", 330, 700], ["L", 310, 540], ["L", 457, 540], ["L", 477, 700], ["L", 589, 700], ["L", 569, 540], ["L", 699, 540], ["L", 700, 431], ["L", 556, 431], ["L", 536, 269], ["L", 666, 269], ["L", 666, 160], ["L", 523, 160], ["L", 503, 0], ["L", 390, 0], ["L", 410, 160], ["L", 263, 160], ["L", 243, 0], ["Z"], ["M", 277, 269], ["L", 424, 269], ["L", 444, 431], ["L", 297, 431], ["Z"]] }, "%": { adv: 877, cmds: [["M", 201, 322], ["Q", 124, 322, 75.5, 374], ["Q", 27, 426, 27, 515], ["Q", 27, 603, 75.5, 655.5], ["Q", 124, 708, 201, 708], ["Q", 277, 708, 325.5, 656], ["Q", 374, 604, 374, 515], ["Q", 374, 426, 325.5, 374], ["Q", 277, 322, 201, 322], ["Z"], ["M", 676, -8], ["Q", 600, -8, 551.5, 44], ["Q", 503, 96, 503, 185], ["Q", 503, 273, 551.5, 325.5], ["Q", 600, 378, 676, 378], ["Q", 753, 378, 801.5, 325.5], ["Q", 850, 273, 850, 185], ["Q", 850, 96, 801.5, 44], ["Q", 753, -8, 676, -8], ["Z"], ["M", 140, 0], ["L", 618, 700], ["L", 737, 700], ["L", 259, 0], ["Z"], ["M", 201, 404], ["Q", 234, 404, 254, 431.5], ["Q", 274, 459, 274, 515], ["Q", 274, 571, 254, 598.5], ["Q", 234, 626, 201, 626], ["Q", 168, 626, 148, 598.5], ["Q", 128, 571, 128, 515], ["Q", 128, 459, 148, 431.5], ["Q", 168, 404, 201, 404], ["Z"], ["M", 676, 74], ["Q", 709, 74, 729, 101.5], ["Q", 749, 129, 749, 185], ["Q", 749, 241, 729, 268.5], ["Q", 709, 296, 676, 296], ["Q", 644, 296, 623.5, 268.5], ["Q", 603, 241, 603, 185], ["Q", 603, 129, 623.5, 101.5], ["Q", 644, 74, 676, 74], ["Z"]] }, "*": { adv: 434, cmds: [["M", 170, 347], ["L", 171, 469], ["L", 61, 403], ["L", 13, 485], ["L", 122, 544], ["L", 13, 604], ["L", 61, 686], ["L", 171, 620], ["L", 170, 742], ["L", 264, 742], ["L", 262, 620], ["L", 372, 686], ["L", 421, 604], ["L", 312, 544], ["L", 421, 485], ["L", 372, 403], ["L", 262, 469], ["L", 264, 347], ["Z"]] }, "+": { adv: 599, cmds: [["M", 235, 119], ["L", 235, 289], ["L", 62, 289], ["L", 62, 411], ["L", 235, 411], ["L", 235, 581], ["L", 364, 581], ["L", 364, 411], ["L", 538, 411], ["L", 538, 289], ["L", 364, 289], ["L", 364, 119], ["Z"]] }, "~": { adv: 599, cmds: [["M", 400, 251], ["Q", 365, 251, 338, 264], ["Q", 311, 277, 289, 294], ["Q", 267, 311, 248, 324.5], ["Q", 229, 338, 209, 338], ["Q", 182, 338, 165.5, 317], ["Q", 149, 296, 147, 260], ["L", 50, 260], ["Q", 52, 355, 93.5, 403], ["Q", 135, 451, 200, 451], ["Q", 235, 451, 262, 438], ["Q", 289, 425, 310.5, 407.5], ["Q", 332, 390, 351.5, 377], ["Q", 371, 364, 390, 364], ["Q", 418, 364, 434.5, 385], ["Q", 451, 406, 452, 442], ["L", 550, 442], ["Q", 548, 347, 506.5, 299], ["Q", 465, 251, 400, 251], ["Z"]] }, "`": { adv: 600, cmds: [["M", 269, 607], ["L", 88, 751], ["L", 256, 751], ["L", 391, 607], ["Z"]] }, $: { adv: 638, cmds: [["M", 275, -120], ["L", 275, -11], ["Q", 201, -6, 135, 15.5], ["Q", 69, 37, 28, 69], ["L", 83, 191], ["Q", 120, 164, 170.5, 145], ["Q", 221, 126, 275, 120], ["L", 275, 288], ["Q", 233, 298, 192, 311.5], ["Q", 151, 325, 117, 347.5], ["Q", 83, 370, 62.5, 405.5], ["Q", 42, 441, 42, 494], ["Q", 42, 547, 67.5, 592.5], ["Q", 93, 638, 144.5, 668.5], ["Q", 196, 699, 275, 708], ["L", 275, 820], ["L", 375, 820], ["L", 375, 710], ["Q", 431, 707, 484.5, 691.5], ["Q", 538, 676, 580, 650], ["L", 530, 527], ["Q", 491, 549, 452, 562], ["Q", 413, 575, 375, 580], ["L", 375, 409], ["Q", 416, 400, 458, 386.5], ["Q", 500, 373, 534, 351], ["Q", 568, 329, 589, 293.5], ["Q", 610, 258, 610, 205], ["Q", 610, 153, 584, 108], ["Q", 558, 63, 506, 32], ["Q", 454, 1, 375, -8], ["L", 375, -120], ["Z"], ["M", 375, 124], ["Q", 414, 132, 431.5, 150], ["Q", 449, 168, 449, 193], ["Q", 449, 220, 428.5, 236], ["Q", 408, 252, 375, 263], ["Z"], ["M", 275, 434], ["L", 275, 576], ["Q", 237, 567, 220, 547], ["Q", 203, 527, 203, 502], ["Q", 203, 476, 223, 460.5], ["Q", 243, 445, 275, 434], ["Z"]] }, "^": { adv: 600, cmds: [["M", 57, 141], ["L", 238, 559], ["L", 363, 559], ["L", 543, 141], ["L", 423, 141], ["L", 300, 437], ["L", 177, 141], ["Z"]] }, _: { adv: 500, cmds: [["M", 0, -90], ["L", 0, 0], ["L", 500, 0], ["L", 500, -90], ["Z"]] }, "|": { adv: 309, cmds: [["M", 83, -194], ["L", 83, 742], ["L", 226, 742], ["L", 226, -194], ["Z"]] }, "<": { adv: 599, cmds: [["M", 538, 104], ["L", 62, 285], ["L", 62, 415], ["L", 538, 596], ["L", 538, 472], ["L", 205, 350], ["L", 538, 229], ["Z"]] }, ">": { adv: 599, cmds: [["M", 62, 104], ["L", 62, 229], ["L", 395, 350], ["L", 62, 472], ["L", 62, 596], ["L", 538, 415], ["L", 538, 285], ["Z"]] }, "\xAB": { adv: 568, cmds: [["M", 177, 74], ["L", 36, 269], ["L", 177, 465], ["L", 317, 465], ["L", 180, 269], ["L", 317, 74], ["Z"], ["M", 403, 74], ["L", 262, 269], ["L", 403, 465], ["L", 543, 465], ["L", 406, 269], ["L", 543, 74], ["Z"]] }, "\xBB": { adv: 568, cmds: [["M", 25, 74], ["L", 162, 269], ["L", 25, 465], ["L", 165, 465], ["L", 306, 269], ["L", 165, 74], ["Z"], ["M", 251, 74], ["L", 388, 269], ["L", 251, 465], ["L", 391, 465], ["L", 532, 269], ["L", 391, 74], ["Z"]] }, "\u2026": { adv: 798, cmds: [["M", 131, -8], ["Q", 91, -8, 62.5, 19.5], ["Q", 34, 47, 34, 90], ["Q", 34, 133, 62.5, 159.5], ["Q", 91, 186, 131, 186], ["Q", 172, 186, 200, 159.5], ["Q", 228, 133, 228, 90], ["Q", 228, 47, 200, 19.5], ["Q", 172, -8, 131, -8], ["Z"], ["M", 398, -8], ["Q", 358, -8, 329.5, 19.5], ["Q", 301, 47, 301, 90], ["Q", 301, 133, 329.5, 159.5], ["Q", 358, 186, 398, 186], ["Q", 439, 186, 467, 159.5], ["Q", 495, 133, 495, 90], ["Q", 495, 47, 467, 19.5], ["Q", 439, -8, 398, -8], ["Z"], ["M", 666, -8], ["Q", 626, -8, 597.5, 19.5], ["Q", 569, 47, 569, 90], ["Q", 569, 133, 597.5, 159.5], ["Q", 626, 186, 666, 186], ["Q", 707, 186, 735, 159.5], ["Q", 763, 133, 763, 90], ["Q", 763, 47, 735, 19.5], ["Q", 707, -8, 666, -8], ["Z"]] }, "=": { adv: 599, cmds: [["M", 62, 413], ["L", 62, 535], ["L", 538, 535], ["L", 538, 413], ["Z"], ["M", 62, 165], ["L", 62, 287], ["L", 538, 287], ["L", 538, 165], ["Z"]] } }, kern: { "Q/": -20, Q_: -30, fi: 4, "i\\": -17, "j\\": -64, qj: 18, AA: 23, AC: -10, AG: -10, AJ: 15, AO: -10, AQ: -10, AT: -35, AU: -15, AV: -38, AW: -38, AX: -36, AY: -53, Ac: -5, Ad: -5, Ae: -5, Ag: -5, Ao: -5, Aq: -5, As: -5, At: -5, Au: -10, Av: -28, Aw: -28, Ax: -36, Ay: -27, Az: -2, A0: -11, A1: -43, A3: 10, A4: -15, A6: -11, A7: -50, A8: -5, A9: -12, "A.": 32, "A,": 32, "A;": 10, "A:": 10, "A?": -70, "A-": -23, "A\u2013": -23, "A'": -42, 'A"': -42, "A\u201C": -36, "A\u201D": -36, "A\u2018": -36, "A\u2019": -36, "A/": 30, "A\\": -60, "A@": -10, "A*": -96, "A+": -23, "A~": -23, A_: 54, "A\xAB": -23, "A\xBB": 7, "A\u2026": 32, BT: -13, BV: -37, BW: -37, BX: -10, BY: -42, "B.": 4, "B,": 4, "B?": -28, "B\u201C": -10, "B\u201D": -4, "B\u2018": -10, "B\u2019": -4, "B\\": -20, B_: -10, "B\u2026": 4, CA: -14, CC: -31, CG: -31, CO: -31, CQ: -31, CS: -4, CT: -13, CU: -4, CV: -4, CW: -4, CX: -14, CY: -7, Ca: -4, Cc: -19, Cd: -19, Ce: -19, Cg: -19, Co: -19, Cq: -19, Cs: -20, Cu: -14, Cx: -14, Cz: -14, C0: -19, C1: 10, C2: -4, C4: -14, C5: -10, C6: -19, C8: -12, C9: -10, "C.": 12, "C,": 12, "C;": -8, "C:": -8, "C-": -4, "C\u2013": -4, "C\u201C": -2, "C\u201D": 10, "C\u2018": -2, "C\u2019": 10, "C\\": -10, "C&": -20, "C@": -31, "C*": 20, "C+": -4, "C~": -4, C$: -4, C_: 10, "C\xAB": -4, "C\xBB": -4, "C\u2026": 12, DA: -10, DJ: -15, DT: -10, DV: -23, DW: -23, DX: -25, DY: -30, DZ: -7, Dt: 5, Dx: -16, D1: -10, D2: -10, D3: -13, "D.": -20, "D,": -20, "D?": -30, "D-": 4, "D\u2013": 4, "D'": -15, 'D"': -15, "D\u201C": -7, "D\u201D": -15, "D\u2018": -7, "D\u2019": -15, "D)": 7, "D]": 13, "D}": 13, "D/": -20, "D\\": -20, "D+": 4, "D~": 4, D_: -30, "D\xAB": 4, "D\u2026": -20, EV: -10, EW: -10, EX: -6, EY: -7, Ea: -4, Ec: -4, Ed: -4, Ee: -4, Eg: -4, Eo: -4, Eq: -4, Es: -4, Et: -7, Eu: -4, Ev: -5, Ew: -5, Ex: -7, Ez: -5, E0: -10, E2: -4, E3: -7, E4: -17, E5: -4, E6: -10, E7: -4, E8: -4, "E.": 10, "E,": 10, "E;": -4, "E:": -4, "E?": -7, "E-": -20, "E\u2013": -20, "E+": -20, "E~": -20, E_: 7, "E\xAB": -20, "E\u2026": 10, FA: -29, FC: -7, FG: -7, FJ: -15, FO: -7, FQ: -7, FT: 5, FX: -14, Fa: -15, Fc: -14, Fd: -14, Fe: -14, Fg: -14, Fj: -15, Fm: -10, Fn: -10, Fo: -14, Fp: -10, Fq: -14, Fr: -10, Fs: -10, Fu: -14, Fv: 5, Fw: 5, Fx: -15, Fz: -14, F0: -12, F1: 15, F2: 4, F4: -42, F5: -14, F6: -12, F7: 10, F8: -14, F9: 8, "F.": -10, "F,": -10, "F!": 13, "F?": 3, "F'": 40, 'F"': 40, "F\u201C": 14, "F\u201D": 24, "F\u2018": 14, "F\u2019": 24, "F)": -4, "F]": 10, "F}": 10, "F/": -39, "F\\": 10, "F&": -22, "F@": -7, "F*": 20, F_: -20, "F\xBB": -12, "F\u2026": -10, "G.": 10, "G,": 10, "G\u201C": -10, "G\u2018": -10, "G\\": -14, "G\u2026": 10, HV: -15, HW: -15, HX: -20, HY: -11, Hj: 20, IV: -15, IW: -15, IX: -20, IY: -11, Ij: 20, JA: -15, JT: -14, JX: -10, JY: -10, Jj: -5, Ju: 4, Jx: -4, "J.": -7, "J,": -7, "J/": -10, J_: -10, "J\u2026": -7, KA: -31, KC: -39, KG: -39, KO: -39, KQ: -39, KS: -15, KT: -28, KU: -10, KV: -40, KW: -40, KX: -41, KY: -51, Ka: -12, Kc: -22, Kd: -22, Ke: -22, Kg: -22, Km: -10, Kn: -10, Ko: -22, Kp: -10, Kq: -22, Kr: -10, Ks: -14, Kt: -24, Ku: -17, Kv: -38, Kw: -38, Kx: -45, Kz: -26, K0: -23, K1: 20, K2: 2, K3: -4, K4: -44, K6: -23, K8: -23, K9: -10, "K?": -40, "K-": -36, "K\u2013": -36, "K\u201C": -23, "K\u2018": -23, "K[": -14, "K]": 13, "K}": 13, "K/": 4, "K&": -20, "K@": -39, "K+": -36, "K~": -36, K$: -15, K_: 64, "K\xAB": -36, "K\xBB": -4, LA: 4, LC: -12, LG: -12, LJ: 13, LO: -12, LQ: -12, LS: -4, LT: -75, LU: -9, LV: -49, LW: -49, LX: -10, LY: -72, La: 4, Lc: -4, Ld: -4, Le: -4, Lg: -4, Lo: -4, Lq: -4, Lt: -5, Lu: -4, Lv: -37, Lw: -37, Lx: -4, L0: -17, L1: -34, L3: 4, L4: -17, L6: -17, L7: -50, L8: -4, L9: -10, "L.": 30, "L,": 30, "L;": 20, "L:": 20, "L?": -87, "L\u201C": -46, "L\u201D": -48, "L\u2018": -46, "L\u2019": -48, "L/": 17, "L\\": -70, "L&": 4, "L@": -12, "L*": -70, L$: -4, L_: 50, "L\xBB": 4, "L\u2026": 30, MV: -15, MW: -15, MX: -20, MY: -11, Mj: 20, NV: -15, NW: -15, NX: -20, NY: -11, Nj: 20, OA: -10, OJ: -15, OT: -10, OV: -23, OW: -23, OX: -25, OY: -30, OZ: -7, Ot: 5, Ox: -16, O1: -10, O2: -10, O3: -13, "O.": -20, "O,": -20, "O?": -30, "O-": 4, "O\u2013": 4, "O'": -15, 'O"': -15, "O\u201C": -7, "O\u201D": -15, "O\u2018": -7, "O\u2019": -15, "O)": 7, "O]": 13, "O}": 13, "O/": -20, "O\\": -20, "O+": 4, "O~": 4, O_: -30, "O\xAB": 4, "O\u2026": -20, PA: -45, PB: -10, PD: -10, PE: -10, PF: -10, PH: -10, PI: -10, PJ: -32, PK: -10, PL: -10, PM: -10, PN: -10, PP: -10, PR: -10, PT: -39, PU: -13, PV: -18, PW: -18, PX: -31, PY: -10, PZ: -14, Pa: -15, Pc: -11, Pd: -11, Pe: -11, Pf: 4, Pg: -11, Pj: -10, Pm: -10, Pn: -10, Po: -11, Pp: -10, Pq: -11, Pr: -10, Pt: 5, Pv: -4, Pw: -4, Px: -32, P2: -5, P3: -15, P4: -30, P5: -10, P8: -8, "P.": -27, "P,": -27, "P-": -4, "P\u2013": -4, "P\u201D": 10, "P\u2019": 10, "P)": -5, "P]": -5, "P}": -5, "P/": -44, "P\\": -20, "P&": -29, "P+": -4, "P~": -4, P_: -36, "P\xAB": -4, "P\u2026": -27, QA: -10, QJ: -15, QT: -10, QV: -23, QW: -23, QX: -25, QY: -30, QZ: -7, Qt: 5, Qx: -16, Q1: -10, Q2: -10, Q3: -13, "Q.": -20, "Q,": -20, "Q?": -30, "Q-": 4, "Q\u2013": 4, "Q'": -15, 'Q"': -15, "Q\u201C": -7, "Q\u201D": -15, "Q\u2018": -7, "Q\u2019": -15, "Q)": 7, "Q]": 13, "Q}": 13, "Q\\": -20, "Q+": 4, "Q~": 4, "Q\xAB": 4, "Q\u2026": -20, RJ: -10, RT: -10, RX: -20, RY: -10, Ra: -5, Rt: 5, R3: -4, R4: -20, "R?": -5, "R-": -2, "R\u2013": -2, "R\u201C": 5, "R\u2018": 5, "R\\": -20, "R+": -2, "R~": -2, R_: 14, "R\xAB": -2, ST: -10, SX: -12, SY: -15, Sv: -10, Sw: -10, Sx: -10, S1: -10, S3: -4, S4: 10, S7: -10, S9: -10, "S.": 20, "S,": 20, "S;": -5, "S:": -5, "S?": -20, "S-": 14, "S\u2013": 14, "S'": -30, 'S"': -30, "S\u201C": -25, "S\u201D": -10, "S\u2018": -25, "S\u2019": -10, "S\\": -10, "S*": -20, "S+": 14, "S~": 14, S_: -20, "S\xAB": 14, "S\u2026": 20, TA: -35, TC: -10, TG: -10, TJ: -10, TO: -10, TQ: -10, TS: -5, TT: 10, TU: -14, TV: -13, TW: -13, TX: -30, TY: -13, Ta: -27, Tc: -55, Td: -55, Te: -55, Tg: -55, Tj: -13, Tm: -12, Tn: -12, To: -55, Tp: -12, Tq: -55, Tr: -12, Ts: -37, Tt: 4, Tu: -12, Tv: -32, Tw: -32, Tx: -32, Tz: -10, T0: -20, T1: 40, T2: 23, T3: 10, T4: -84, T5: -8, T6: -20, T7: 20, T8: -10, "T.": -33, "T,": -33, "T;": -10, "T:": -10, "T!": 20, "T?": 20, "T-": -36, "T\u2013": -36, "T'": 13, 'T"': 13, "T\u201C": 24, "T\u201D": 24, "T\u2018": 24, "T\u2019": 24, "T(": -8, "T]": 20, "T}": 20, "T/": -20, "T\\": 30, "T&": -27, "T@": -10, "T*": 30, "T+": -36, "T~": -36, T$: -5, "T\xAB": -36, "T\xBB": -16, "T\u2026": -33, UA: -15, UT: -14, UX: -10, UY: -10, Uj: -5, Uu: 4, Ux: -4, "U.": -7, "U,": -7, "U/": -10, U_: -10, "U\u2026": -7, VA: -38, VB: -15, VC: -23, VD: -15, VE: -15, VF: -15, VG: -23, VH: -15, VI: -15, VJ: -15, VK: -15, VL: -15, VM: -15, VN: -15, VO: -23, VP: -15, VQ: -23, VR: -15, VS: -15, VT: -13, VX: -26, VY: -13, VZ: -10, Va: -55, Vb: -5, Vc: -55, Vd: -55, Ve: -55, Vg: -55, Vh: -5, Vi: -5, Vj: -20, Vk: -5, Vl: -5, Vm: -35, Vn: -35, Vo: -55, Vp: -35, Vq: -55, Vr: -35, Vs: -61, Vt: -4, Vu: -33, Vv: -18, Vw: -18, Vx: -32, Vz: -31, V0: -25, V1: 30, V3: 4, V4: -76, V5: -11, V6: -25, V7: 10, V8: -18, V9: -8, "V.": -38, "V,": -38, "V;": -26, "V:": -26, "V!": 10, "V-": -26, "V\u2013": -26, "V\u201C": 10, "V\u201D": 27, "V\u2018": 10, "V\u2019": 27, "V)": 13, "V]": 26, "V}": 26, "V/": -40, "V\\": 30, "V&": -24, "V@": -23, "V*": 32, "V+": -26, "V~": -26, V$: -15, V_: -10, "V\xAB": -26, "V\xBB": -16, "V\u2026": -38, WA: -38, WB: -15, WC: -23, WD: -15, WE: -15, WF: -15, WG: -23, WH: -15, WI: -15, WJ: -15, WK: -15, WL: -15, WM: -15, WN: -15, WO: -23, WP: -15, WQ: -23, WR: -15, WS: -15, WT: -13, WX: -26, WY: -13, WZ: -10, Wa: -55, Wb: -5, Wc: -55, Wd: -55, We: -55, Wg: -55, Wh: -5, Wi: -5, Wj: -20, Wk: -5, Wl: -5, Wm: -35, Wn: -35, Wo: -55, Wp: -35, Wq: -55, Wr: -35, Ws: -61, Wt: -4, Wu: -33, Wv: -18, Ww: -18, Wx: -32, Wz: -31, W0: -25, W1: 30, W3: 4, W4: -76, W5: -11, W6: -25, W7: 10, W8: -18, W9: -8, "W.": -38, "W,": -38, "W;": -26, "W:": -26, "W!": 10, "W-": -26, "W\u2013": -26, "W\u201C": 10, "W\u201D": 27, "W\u2018": 10, "W\u2019": 27, "W)": 13, "W]": 26, "W}": 26, "W/": -40, "W\\": 30, "W&": -24, "W@": -23, "W*": 32, "W+": -26, "W~": -26, W$: -15, W_: -10, "W\xAB": -26, "W\xBB": -16, "W\u2026": -38, XA: -36, XB: -20, XC: -25, XD: -20, XE: -20, XF: -20, XG: -25, XH: -20, XI: -20, XK: -20, XL: -20, XM: -20, XN: -20, XO: -25, XP: -20, XQ: -25, XR: -20, XS: -12, XT: -30, XU: -10, XV: -26, XW: -26, XX: -10, XY: -30, XZ: -10, Xa: -18, Xc: -30, Xd: -30, Xe: -30, Xg: -30, Xm: -10, Xn: -10, Xo: -30, Xp: -10, Xq: -30, Xr: -10, Xs: -20, Xt: -26, Xu: -28, Xv: -33, Xw: -33, Xx: -43, Xz: -16, X0: -36, X1: 10, X4: -56, X6: -36, X7: -10, X8: -23, X9: -18, "X;": -8, "X:": -8, "X?": -30, "X-": -21, "X\u2013": -21, "X\u201C": -8, "X\u2018": -8, "X(": -5, "X]": 4, "X}": 4, "X/": 14, "X&": -20, "X@": -25, "X*": -10, "X+": -21, "X~": -21, X$: -12, X_: 44, "X\xAB": -21, "X\xBB": -13, YA: -53, YB: -11, YC: -30, YD: -11, YE: -11, YF: -11, YG: -30, YH: -11, YI: -11, YJ: -10, YK: -11, YL: -11, YM: -11, YN: -11, YO: -30, YP: -11, YQ: -30, YR: -11, YS: -15, YT: -13, YU: -10, YV: -13, YW: -13, YX: -30, YY: 26, Ya: -65, Yb: -10, Yc: -60, Yd: -60, Ye: -60, Yg: -60, Yh: -10, Yi: -10, Yj: -22, Yk: -10, Yl: -10, Ym: -37, Yn: -37, Yo: -60, Yp: -37, Yq: -60, Yr: -37, Ys: -71, Yt: -20, Yu: -35, Yv: -43, Yw: -43, Yx: -50, Yz: -36, Y0: -36, Y1: 36, Y2: -10, Y3: 5, Y4: -96, Y5: -21, Y6: -36, Y7: 20, Y8: -23, Y9: -18, "Y.": -44, "Y,": -44, "Y;": -38, "Y:": -38, "Y!": 20, "Y-": -33, "Y\u2013": -33, "Y\u201C": 7, "Y\u201D": 24, "Y\u2018": 7, "Y\u2019": 24, "Y(": -7, "Y)": 10, "Y]": 33, "Y}": 33, "Y/": -20, "Y\\": 30, "Y&": -50, "Y@": -30, "Y*": 20, "Y+": -33, "Y~": -33, Y$: -15, Y_: -4, "Y\xAB": -33, "Y\xBB": -23, "Y\u2026": -44, ZC: -7, ZG: -7, ZO: -7, ZQ: -7, ZX: -10, Za: 2, Zc: -7, Zd: -7, Ze: -7, Zg: -7, Zo: -7, Zq: -7, Zt: -4, Zu: -4, Zv: -7, Zw: -7, Z0: -15, Z1: 20, Z4: -17, Z6: -15, "Z.": 20, "Z,": 20, "Z;": 4, "Z:": 4, "Z?": 4, "Z-": -7, "Z\u2013": -7, "Z]": 13, "Z}": 13, "Z/": 4, "Z&": -7, "Z@": -7, "Z*": 10, "Z+": -7, "Z~": -7, Z_: 30, "Z\xAB": -7, "Z\u2026": 20, ac: 4, ad: 4, ae: 4, ag: 4, ao: 4, aq: 4, av: -10, aw: -10, ay: -9, a1: -19, a2: -5, a7: -19, a9: -7, "a?": -46, "a\u201C": -9, "a\u201D": -4, "a\u2018": -9, "a\u2019": -4, "a\\": -64, "a%": -27, "a*": -24, bA: -20, bJ: 4, bT: -66, bV: -40, bW: -40, bX: -20, bY: -40, ba: -9, bj: -7, bv: -15, bw: -15, bx: -15, by: -15, bz: -7, b1: -24, b2: -10, b3: -22, b7: -24, b9: -10, "b.": -7, "b,": -7, "b?": -46, "b-": 10, "b\u2013": 10, "b'": -15, 'b"': -15, "b\u201C": -9, "b\u201D": 2, "b\u2018": -9, "b\u2019": 2, "b\\": -64, "b%": -24, "b*": -13, "b+": 10, "b~": 10, b_: -24, "b\xAB": 10, "b\u2026": -7, cC: -4, cG: -4, cO: -4, cQ: -4, cT: -71, cU: -13, cV: -26, cW: -26, cY: -39, cb: -4, cc: -7, cd: -7, ce: -7, cg: -7, ch: -4, ci: -4, ck: -4, cl: -4, co: -7, cq: -7, ct: 8, cv: -8, cw: -8, cx: -14, cz: -4, c0: -4, c1: -22, c2: -4, c3: -14, c4: -10, c6: -4, c7: -7, c8: -5, c9: -4, "c.": 20, "c,": 20, "c;": 8, "c:": 8, "c?": -20, "c-": -20, "c\u2013": -20, "c\u201C": 21, "c\u201D": 26, "c\u2018": 21, "c\u2019": 26, "c)": -23, "c[": -4, "c]": -5, "c}": -5, "c\\": -44, "c&": -17, "c@": -4, "c*": 16, "c+": -20, "c~": -20, "c\xAB": -20, "c\u2026": 20, "d*": 20, eT: -94, eV: -20, eW: -20, eX: -38, eY: -50, ea: -15, ej: -7, ev: -10, ew: -10, ex: -15, ez: -5, e1: -24, e2: -10, e3: -20, e7: -27, e9: -10, "e?": -30, "e-": 10, "e\u2013": 10, "e'": -17, 'e"': -17, "e\u201C": -9, "e\u201D": 2, "e\u2018": -9, "e\u2019": 2, "e\\": -64, "e%": -4, "e*": -20, "e+": 10, "e~": 10, e_: -8, "e\xAB": 10, fA: -16, fa: -10, fc: -7, fd: -7, fe: -7, ff: 8, fg: -7, fj: 4, fo: -7, fq: -7, fv: 10, fw: 10, f0: 7, f1: 40, f2: 14, f3: 17, f4: -24, f5: 7, f6: 7, f7: 37, f8: 7, f9: 25, "f.": -10, "f,": -10, "f;": 17, "f:": 17, "f!": 4, "f?": 24, "f-": -10, "f\u2013": -10, "f\u201C": 31, "f\u201D": 57, "f\u2018": 31, "f\u2019": 57, "f)": 40, "f]": 44, "f}": 44, "f/": -30, "f\\": 62, "f&": -16, "f%": 14, "f*": 40, "f+": -10, "f~": -10, f_: -23, "f\xAB": -10, "f\xBB": -4, "f\u2026": -10, gS: -8, gT: -23, gU: -7, gV: -13, gW: -13, gX: -33, gY: -40, g1: -4, "g?": 26, "g\\": -64, g$: -8, hc: 4, hd: 4, he: 4, hg: 4, ho: 4, hq: 4, hv: -10, hw: -10, hy: -9, h1: -19, h2: -5, h7: -19, h9: -7, "h?": -46, "h\u201C": -9, "h\u201D": -4, "h\u2018": -9, "h\u2019": -4, "h\\": -64, "h%": -27, "h*": -24, "i*": 20, jS: -8, jT: -23, jU: -7, jV: -13, jW: -13, jX: -33, jY: -40, j1: -4, "j?": 26, j$: -8, kA: -20, kT: -9, kV: -5, kW: -5, kX: -4, kY: -20, ka: -10, kc: -23, kd: -23, ke: -23, kg: -23, kj: -16, km: -4, kn: -4, ko: -23, kp: -4, kq: -23, kr: -4, ks: -18, ku: -14, kv: -31, kw: -31, kx: -20, ky: -23, kz: -13, k0: -10, k1: 13, k2: 23, k3: 10, k4: -30, k6: -10, k7: 4, k8: -11, k9: 10, "k.": 10, "k,": 10, "k?": 13, "k-": -26, "k\u2013": -26, "k\u201C": 3, "k\u2018": 3, "k[": -5, "k\\": -40, "k&": -13, "k+": -26, "k~": -26, k_: 57, "k\xAB": -26, "k\u2026": 10, "l*": 20, mc: 4, md: 4, me: 4, mg: 4, mo: 4, mq: 4, mv: -10, mw: -10, my: -9, m1: -19, m2: -5, m7: -19, m9: -7, "m?": -46, "m\u201C": -9, "m\u201D": -4, "m\u2018": -9, "m\u2019": -4, "m\\": -64, "m%": -27, "m*": -24, nc: 4, nd: 4, ne: 4, ng: 4, no: 4, nq: 4, nv: -10, nw: -10, ny: -9, n1: -19, n2: -5, n7: -19, n9: -7, "n?": -46, "n\u201C": -9, "n\u201D": -4, "n\u2018": -9, "n\u2019": -4, "n\\": -64, "n%": -27, "n*": -24, oA: -20, oJ: 4, oT: -66, oV: -40, oW: -40, oX: -20, oY: -40, oa: -9, oj: -7, ov: -15, ow: -15, ox: -15, oy: -15, oz: -7, o1: -24, o2: -10, o3: -22, o7: -24, o9: -10, "o.": -7, "o,": -7, "o?": -46, "o-": 10, "o\u2013": 10, "o'": -15, 'o"': -15, "o\u201C": -9, "o\u201D": 2, "o\u2018": -9, "o\u2019": 2, "o\\": -64, "o%": -24, "o*": -13, "o+": 10, "o~": 10, o_: -24, "o\xAB": 10, "o\u2026": -7, pA: -20, pJ: 4, pT: -66, pV: -40, pW: -40, pX: -20, pY: -40, pa: -9, pj: -7, pv: -15, pw: -15, px: -15, py: -15, pz: -7, p1: -24, p2: -10, p3: -22, p7: -24, p9: -10, "p.": -7, "p,": -7, "p?": -46, "p-": 10, "p\u2013": 10, "p'": -15, 'p"': -15, "p\u201C": -9, "p\u201D": 2, "p\u2018": -9, "p\u2019": 2, "p\\": -64, "p%": -24, "p*": -13, "p+": 10, "p~": 10, p_: -24, "p\xAB": 10, "p\u2026": -7, qS: -8, qT: -23, qU: -7, qV: -13, qW: -13, qX: -33, qY: -40, q1: -4, "q?": 26, "q\\": -64, q$: -8, rA: -45, rB: -7, rC: -20, rD: -7, rE: -7, rF: -7, rG: -20, rH: -7, rI: -7, rK: -7, rL: -7, rM: -7, rN: -7, rO: -20, rP: -7, rQ: -20, rR: -7, rS: -8, rT: -21, rU: -10, rV: -24, rW: -24, rX: -39, rY: -35, ra: -39, rb: -4, rc: -9, rd: -9, re: -9, rg: -9, rh: -4, ri: -4, rk: -4, rl: -4, rm: -4, rn: -4, ro: -9, rp: -4, rq: -9, rr: -4, rt: 15, rv: 15, rw: 15, rx: -4, r0: 4, r1: 8, r2: 4, r3: -4, r4: -22, r5: 2, r6: 4, r7: 23, r8: 2, r9: 13, "r.": -10, "r,": -10, "r;": 4, "r:": 4, "r?": 13, "r-": -9, "r\u2013": -9, "r\u201C": 36, "r\u201D": 36, "r\u2018": 36, "r\u2019": 36, "r(": -7, "r)": -5, "r[": -8, "r]": -7, "r}": -7, "r/": -40, "r\\": -20, "r&": -27, "r@": -20, "r*": 30, "r+": -9, "r~": -9, r$: -8, r_: -16, "r\xAB": -9, "r\xBB": 4, "r\u2026": -10, sv: -10, sw: -10, sx: -10, s1: -4, s2: -10, s3: -10, s7: -24, s9: -5, "s?": -14, "s\\": -60, tA: -14, ta: -18, tc: -17, td: -17, te: -17, tg: -17, to: -17, tq: -17, tt: -12, tv: -10, tw: -10, ty: -24, t0: -14, t1: -15, t2: -4, t4: -20, t5: -4, t6: -14, t7: -17, t8: -8, t9: -7, "t.": 10, "t,": 10, "t?": -14, "t-": -10, "t\u2013": -10, "t\u201C": -4, "t\u2018": -4, "t\\": -64, "t&": -7, "t*": -14, "t+": -10, "t~": -10, t_: 27, "t\xAB": -10, "t\u2026": 10, uS: -8, uT: -23, uU: -7, uV: -13, uW: -13, uX: -33, uY: -40, u1: -4, "u?": 26, "u\\": -64, u$: -8, vA: -28, vC: -4, vG: -4, vO: -4, vQ: -4, vS: -4, vT: -17, vX: -30, vY: -24, va: -22, vc: -15, vd: -15, ve: -15, vg: -15, vj: -18, vo: -15, vq: -15, vs: -8, vt: 6, vv: -13, vw: -13, vx: -20, vy: -14, vz: -10, v0: 4, v1: 20, v2: 20, v3: 4, v4: -33, v5: 4, v6: 4, v7: 15, v8: 4, v9: 30, "v.": -32, "v,": -32, "v;": 4, "v:": 4, "v?": 36, "v-": -16, "v\u2013": -16, "v\u201C": 32, "v\u201D": 14, "v\u2018": 32, "v\u2019": 14, "v/": -35, "v\\": -20, "v&": -26, "v@": -4, "v*": 36, "v+": -16, "v~": -16, v$: -4, v_: -16, "v\xAB": -16, "v\u2026": -32, wA: -28, wC: -4, wG: -4, wO: -4, wQ: -4, wS: -4, wT: -17, wX: -30, wY: -24, wa: -22, wc: -15, wd: -15, we: -15, wg: -15, wj: -18, wo: -15, wq: -15, ws: -8, wt: 6, wv: -13, ww: -13, wx: -20, wy: -14, wz: -10, w0: 4, w1: 20, w2: 20, w3: 4, w4: -33, w5: 4, w6: 4, w7: 15, w8: 4, w9: 30, "w.": -32, "w,": -32, "w;": 4, "w:": 4, "w?": 36, "w-": -16, "w\u2013": -16, "w\u201C": 32, "w\u201D": 14, "w\u2018": 32, "w\u2019": 14, "w/": -35, "w\\": -20, "w&": -26, "w@": -4, "w*": 36, "w+": -16, "w~": -16, w$: -4, w_: -16, "w\xAB": -16, "w\u2026": -32, xC: -13, xG: -13, xO: -13, xQ: -13, xS: -5, xT: -22, xU: -7, xV: -23, xW: -23, xY: -30, xa: -10, xc: -15, xd: -15, xe: -15, xg: -15, xj: 26, xo: -15, xq: -15, xs: -10, xu: -10, xv: -20, xw: -20, xy: -26, xz: -10, x0: -10, x1: 13, x2: 8, x4: -36, x6: -10, x7: -4, x8: -4, "x;": -10, "x:": -10, "x?": 20, "x-": -26, "x\u2013": -26, "x/": 10, "x\\": -44, "x&": -20, "x@": -13, "x*": 14, "x+": -26, "x~": -26, x$: -5, x_: 34, "x\xAB": -26, yA: -28, yC: -4, yG: -4, yO: -4, yQ: -4, yS: -4, yT: -17, yX: -30, yY: -24, ya: -22, yc: -15, yd: -15, ye: -15, yg: -15, yj: -18, yo: -15, yq: -15, ys: -8, yt: 6, yv: -13, yw: -13, yx: -20, yy: -14, yz: -10, y0: 4, y1: 20, y2: 20, y3: 4, y4: -33, y5: 4, y6: 4, y7: 15, y8: 4, y9: 30, "y.": -32, "y,": -32, "y;": 4, "y:": 4, "y?": 36, "y-": -16, "y\u2013": -16, "y\u201C": 32, "y\u201D": 14, "y\u2018": 32, "y\u2019": 14, "y/": -35, "y\\": -20, "y&": -26, "y@": -4, "y*": 36, "y+": -16, "y~": -16, y$: -4, y_: -16, "y\xAB": -16, "y\u2026": -32, zJ: 4, zc: -7, zd: -7, ze: -7, zg: -7, zo: -7, zq: -7, zt: 2, zv: -10, zw: -10, zx: -10, zy: -9, z1: -7, z2: -4, z4: -7, "z.": 4, "z,": 4, "z-": -12, "z\u2013": -12, "z\\": -57, "z&": -4, "z*": 10, "z+": -12, "z~": -12, z_: 17, "z\xAB": -12, "z\u2026": 4, "0A": -11, "0J": -26, "0T": -20, "0V": -25, "0W": -25, "0X": -36, "0Y": -36, "0Z": -15, "0j": -8, "0t": 10, "0v": 4, "0w": 4, "0x": -10, "8A": -5, "8T": -10, "8V": -18, "8W": -18, "8X": -23, "8Y": -23, "8j": -8, "8v": -2, "8w": -2, "8x": -10, "9A": -11, "9J": -26, "9T": -20, "9V": -25, "9W": -25, "9X": -36, "9Y": -36, "9Z": -15, "9j": -8, "9t": 10, "9v": 4, "9w": 4, "9x": -10, ".A": 32, ".C": -20, ".G": -20, ".J": 54, ".O": -20, ".Q": -20, ".S": 10, ".T": -33, ".U": -7, ".V": -38, ".W": -38, ".Y": -38, ".Z": 14, ".a": 10, ".c": -7, ".d": -7, ".e": -7, ".g": -7, ".j": 10, ".o": -7, ".q": -7, ".t": -4, ".u": -7, ".v": -32, ".w": -32, ",A": 32, ",C": -20, ",G": -20, ",J": 54, ",O": -20, ",Q": -20, ",S": 10, ",T": -33, ",U": -7, ",V": -38, ",W": -38, ",Y": -38, ",Z": 14, ",a": 10, ",c": -7, ",d": -7, ",e": -7, ",g": -7, ",j": 10, ",o": -7, ",q": -7, ",t": -4, ",u": -7, ",v": -32, ",w": -32, ";A": 10, ";J": 34, ";T": -10, ";V": -26, ";W": -26, ";X": -8, ";Y": -38, ";t": 13, ";v": 4, ";w": 4, ";x": -10, ":A": 10, ":J": 34, ":T": -10, ":V": -26, ":W": -26, ":X": -8, ":Y": -38, ":t": 13, ":v": 4, ":w": 4, ":x": -10, "-A": -23, "-C": 4, "-G": 4, "-J": -20, "-O": 4, "-Q": 4, "-S": -14, "-T": -36, "-V": -26, "-W": -26, "-X": -21, "-Y": -33, "-c": 10, "-d": 10, "-e": 10, "-g": 10, "-o": 10, "-q": 10, "-t": 10, "-v": -16, "-w": -16, "-x": -26, "-z": -12, "\u2013A": -23, "\u2013C": 4, "\u2013G": 4, "\u2013J": -20, "\u2013O": 4, "\u2013Q": 4, "\u2013S": -14, "\u2013T": -36, "\u2013V": -26, "\u2013W": -26, "\u2013X": -21, "\u2013Y": -33, "\u2013c": 10, "\u2013d": 10, "\u2013e": 10, "\u2013g": 10, "\u2013o": 10, "\u2013q": 10, "\u2013t": 10, "\u2013v": -16, "\u2013w": -16, "\u2013x": -26, "\u2013z": -12, "'A": -42, "'C": -15, "'G": -15, "'O": -15, "'Q": -15, "'T": 13, "'c": -15, "'d": -15, "'e": -15, "'g": -15, "'o": -15, "'q": -15, '"A': -42, '"C': -15, '"G': -15, '"O': -15, '"Q': -15, '"T': 13, '"c': -15, '"d': -15, '"e': -15, '"g': -15, '"o': -15, '"q': -15, "\u201CA": -36, "\u201CJ": -4, "\u201CS": 10, "\u201CT": 24, "\u201CV": 10, "\u201CW": 10, "\u201CX": -8, "\u201CY": 7, "\u201Ca": -10, "\u201Cc": -9, "\u201Cd": -9, "\u201Ce": -9, "\u201Cg": -9, "\u201Cm": 30, "\u201Cn": 30, "\u201Co": -9, "\u201Cp": 30, "\u201Cq": -9, "\u201Cr": 30, "\u201Ct": 23, "\u201Cv": 32, "\u201Cw": 32, "\u2018A": -36, "\u2018J": -4, "\u2018S": 10, "\u2018T": 24, "\u2018V": 10, "\u2018W": 10, "\u2018X": -8, "\u2018Y": 7, "\u2018a": -10, "\u2018c": -9, "\u2018d": -9, "\u2018e": -9, "\u2018g": -9, "\u2018m": 30, "\u2018n": 30, "\u2018o": -9, "\u2018p": 30, "\u2018q": -9, "\u2018r": 30, "\u2018t": 23, "\u2018v": 32, "\u2018w": 32, ")T": -34, "[T": 20, "[V": 26, "[W": 26, "[X": 4, "[Y": 33, "[a": -5, "[j": 100, "{T": 20, "{V": 26, "{W": 26, "{X": 4, "{Y": 33, "{a": -5, "{j": 100, "/A": -40, "/C": -20, "/G": -20, "/J": -10, "/O": -20, "/Q": -20, "/S": -20, "/T": 30, "/V": 30, "/W": 30, "/Y": 30, "/a": -64, "/b": 13, "/c": -64, "/d": -64, "/e": -64, "/g": -64, "/h": 13, "/i": 13, "/j": 4, "/k": 13, "/l": 13, "/m": -64, "/n": -64, "/o": -64, "/p": -64, "/q": -64, "/r": -64, "/s": -64, "/t": -24, "/u": -64, "/v": -30, "/w": -30, "/x": -50, "/z": -64, "\\A": 30, "\\C": -20, "\\G": -20, "\\J": 30, "\\O": -20, "\\Q": -20, "\\T": -20, "\\U": -10, "\\V": -40, "\\W": -40, "\\X": 20, "\\Y": -20, "\\j": 120, "\\v": 20, "\\w": 20, "@A": -10, "@J": -15, "@T": -10, "@V": -23, "@W": -23, "@X": -25, "@Y": -30, "@Z": -7, "@t": 5, "@x": -16, "%a": 7, "%c": 26, "%d": 26, "%e": 26, "%g": 26, "%o": 26, "%q": 26, "*A": -96, "*J": -13, "*S": 10, "*T": 30, "*V": 32, "*W": 32, "*X": -10, "*Y": 20, "*Z": 10, "*b": 20, "*c": -13, "*d": -13, "*e": -13, "*g": -13, "*h": 20, "*i": 20, "*k": 20, "*l": 20, "*o": -13, "*q": -13, "*t": 30, "*v": 36, "*w": 36, "*x": 14, "*z": 14, "+A": -23, "+C": 4, "+G": 4, "+J": -20, "+O": 4, "+Q": 4, "+S": -14, "+T": -36, "+V": -26, "+W": -26, "+X": -21, "+Y": -33, "+c": 10, "+d": 10, "+e": 10, "+g": 10, "+o": 10, "+q": 10, "+t": 10, "+v": -16, "+w": -16, "+x": -26, "+z": -12, "~A": -23, "~C": 4, "~G": 4, "~J": -20, "~O": 4, "~Q": 4, "~S": -14, "~T": -36, "~V": -26, "~W": -26, "~X": -21, "~Y": -33, "~c": 10, "~d": 10, "~e": 10, "~g": 10, "~o": 10, "~q": 10, "~t": 10, "~v": -16, "~w": -16, "~x": -26, "~z": -12, $T: -10, $X: -12, $Y: -15, $v: -10, $w: -10, $x: -10, "\xABA": 7, "\xABJ": 30, "\xABT": -16, "\xABV": -16, "\xABW": -16, "\xABX": -13, "\xABY": -23, "\xABt": 4, "\xBBA": -23, "\xBBC": 4, "\xBBG": 4, "\xBBJ": -20, "\xBBO": 4, "\xBBQ": 4, "\xBBS": -14, "\xBBT": -36, "\xBBV": -26, "\xBBW": -26, "\xBBX": -21, "\xBBY": -33, "\xBBc": 10, "\xBBd": 10, "\xBBe": 10, "\xBBg": 10, "\xBBo": 10, "\xBBq": 10, "\xBBt": 10, "\xBBv": -16, "\xBBw": -16, "\xBBx": -26, "\xBBz": -12, "\u2026A": 32, "\u2026C": -20, "\u2026G": -20, "\u2026J": 54, "\u2026O": -20, "\u2026Q": -20, "\u2026S": 10, "\u2026T": -33, "\u2026U": -7, "\u2026V": -38, "\u2026W": -38, "\u2026Y": -38, "\u2026Z": 14, "\u2026a": 10, "\u2026c": -7, "\u2026d": -7, "\u2026e": -7, "\u2026g": -7, "\u2026j": 10, "\u2026o": -7, "\u2026q": -7, "\u2026t": -4, "\u2026u": -7, "\u2026v": -32, "\u2026w": -32, "2A": 4, "2J": 16, "2T": -4, "2V": -13, "2W": -13, "2Y": -18, "2c": -10, "2d": -10, "2e": -10, "2g": -10, "2o": -10, "2q": -10, "2x": -4, "2z": -4, "3T": -8, "3V": -10, "3W": -10, "3X": -10, "3Y": -10, "3j": -7, "3v": -8, "3w": -8, "3x": -16, "4C": 10, "4G": 10, "4J": 4, "4O": 10, "4Q": 10, "4S": -4, "4T": -53, "4V": -56, "4W": -56, "4X": -11, "4Y": -88, "4Z": -4, "4a": 27, "4c": 16, "4d": 16, "4e": 16, "4g": 16, "4o": 16, "4q": 16, "4t": 2, "4v": -23, "4w": -23, "4x": -16, "5J": -10, "5T": -10, "5V": -8, "5W": -8, "5X": -13, "5Y": -7, "5v": -11, "5w": -11, "5x": -11, "6A": 4, "6T": -10, "6V": -10, "6W": -10, "6X": -4, "6Y": -7, "6c": 7, "6d": 7, "6e": 7, "6g": 7, "6j": -8, "6o": 7, "6q": 7, "6v": -15, "6w": -15, "6x": -15, "7A": -60, "7C": -17, "7G": -17, "7J": -24, "7O": -17, "7Q": -17, "7S": -4, "7V": 5, "7W": 5, "7Y": 11, "7Z": -4, "7a": -37, "7c": -50, "7d": -50, "7e": -50, "7g": -50, "7j": -22, "7m": -20, "7n": -20, "7o": -50, "7p": -20, "7q": -50, "7r": -20, "7s": -30, "7t": -7, "7u": -24, "7v": 4, "7w": 4, "7x": -10, "7z": -22, "!J": 22, "!T": 20, "!V": 10, "!W": 10, "!Y": 20, "?A": -46, "?C": -4, "?G": -4, "?J": -31, "?O": -4, "?Q": -4, "?V": -16, "?W": -16, "?X": -21, "?Y": -16, "?Z": -10, "?c": -10, "?d": -10, "?e": -10, "?g": -10, "?o": -10, "?q": -10, "?v": 10, "?w": 10, "\u201DA": -36, "\u201DJ": -2, "\u201DS": 10, "\u201DT": 24, "\u201DV": 27, "\u201DW": 27, "\u201DX": 4, "\u201DY": 24, "\u201Da": -10, "\u201Dc": -24, "\u201Dd": -24, "\u201De": -24, "\u201Dg": -24, "\u201Do": -24, "\u201Dq": -24, "\u201Ds": -18, "\u201Dt": 4, "\u201Dv": 14, "\u201Dw": 14, "\u2019A": -36, "\u2019J": -2, "\u2019S": 10, "\u2019T": 24, "\u2019V": 27, "\u2019W": 27, "\u2019X": 4, "\u2019Y": 24, "\u2019a": -10, "\u2019c": -24, "\u2019d": -24, "\u2019e": -24, "\u2019g": -24, "\u2019o": -24, "\u2019q": -24, "\u2019s": -18, "\u2019t": 4, "\u2019v": 14, "\u2019w": 14, "(T": -7, "(j": 103, "]T": -8, "]X": -10, "]Y": -5, "&A": 7, "&J": 27, "&T": -24, "&V": -20, "&W": -20, "&Y": -40, "&Z": 7, "&a": 10, "&t": 10, "&v": -16, "&w": -16, "&x": -4, _A: 54, _B: 30, _C: -30, _D: 30, _E: 30, _F: 30, _G: -30, _H: 30, _I: 30, _J: 77, _K: 30, _L: 30, _M: 30, _N: 30, _O: -30, _P: 30, _Q: -30, _R: 30, _S: 20, _U: -10, _V: -10, _W: -10, _X: 44, _Y: -4, _Z: 20, _a: -10, _c: -24, _d: -24, _e: -24, _g: -24, _j: 113, _o: -24, _q: -24, _s: 10, _t: -20, _u: -24, _v: -16, _w: -16, _x: 34, _y: 20, _z: 14, "01": -4, "02": -4, "03": -10, "07": -4, "0.": -13, "0,": -13, "0?": -20, "0-": 4, "0\u2013": 4, "0'": 4, '0"': 4, "0/": -20, "0\\": -20, "0*": 4, "0+": 4, "0~": 4, "0_": -20, "0\xAB": 4, "0\u2026": -13, "24": -10, "2.": 10, "2,": 10, "2-": -4, "2\u2013": -4, "2/": 10, "2\\": -4, "2&": -4, "2%": 10, "2+": -4, "2~": -4, "2_": 30, "2\xAB": -4, "2\u2026": 10, "32": -5, "33": -5, "35": -10, "37": -9, "3'": -10, '3"': -10, "3%": -10, "41": -25, "43": -7, "47": -42, "48": 10, "49": -4, "4.": 20, "4,": 20, "4;": 8, "4:": 8, "4?": -56, "4-": 10, "4\u2013": 10, "4'": -30, '4"': -30, "4\u201C": -26, "4\u201D": -10, "4\u2018": -26, "4\u2019": -10, "4/": 24, "4\\": -50, "4&": 20, "4@": 10, "4%": -30, "4*": -20, "4+": 10, "4~": 10, "4$": -4, "4_": 20, "4\xAB": 10, "4\u2026": 20, "52": -5, "53": -5, "55": -5, "57": -12, "5\\": -10, "5%": -10, "5*": -10, "67": -4, "6.": 10, "6,": 10, "6-": 5, "6\u2013": 5, "6'": -4, '6"': -4, "6\u201C": -10, "6\u2018": -10, "6/": 10, "6&": 10, "6%": -20, "6*": -7, "6+": 5, "6~": 5, "6\xAB": 5, "6\u2026": 10, "70": -20, "71": 10, "73": -7, "74": -65, "75": -17, "76": -20, "78": -17, "7.": -49, "7,": -49, "7;": -20, "7:": -20, "7?": 15, "7-": -50, "7\u2013": -50, "7'": 30, '7"': 30, "7\u201C": 10, "7\u201D": 20, "7\u2018": 10, "7\u2019": 20, "7]": 8, "7}": 8, "7/": -39, "7\\": 10, "7&": -27, "7@": -17, "7%": 4, "7*": 24, "7+": -50, "7~": -50, "7$": -4, "7_": -30, "7\xAB": -50, "7\xBB": -14, "7\u2026": -49, "8.": 10, "8,": 10, "8?": -10, "8\u201C": -5, "8\u2018": -5, "8\\": -30, "8%": -10, "8*": 4, "8\u2026": 10, "91": -4, "92": -4, "93": -10, "97": -4, "9.": -13, "9,": -13, "9?": -20, "9-": 4, "9\u2013": 4, "9'": 4, '9"': 4, "9/": -20, "9\\": -20, "9*": 4, "9+": 4, "9~": 4, "9_": -20, "9\xAB": 4, "9\u2026": -13, ".0": -13, ".1": -16, ".2": 10, ".3": 10, ".6": -13, ".7": -16, ".8": 10, ".!": 4, ".?": -56, ".-": -8, ".\u2013": -8, ".'": -55, '."': -55, ".\u201C": -21, ".\u201D": -21, ".\u2018": -21, ".\u2019": -21, "./": 90, ".\\": -94, ".@": -20, ".%": -66, ".*": -36, ".+": -8, ".~": -8, ".$": 10, "._": 10, ".\xAB": -8, ".\xBB": 4, ",0": -13, ",1": -16, ",2": 10, ",3": 10, ",6": -13, ",7": -16, ",8": 10, ",!": 4, ",?": -56, ",-": -8, ",\u2013": -8, ",'": -55, ',"': -55, ",\u201C": -21, ",\u201D": -21, ",\u2018": -21, ",\u2019": -21, ",/": 90, ",\\": -94, ",@": -20, ",%": -66, ",*": -36, ",+": -8, ",~": -8, ",$": 10, ",_": 10, ",\xAB": -8, ",\xBB": 4, ";7": 4, ";?": -10, ";'": 10, ';"': 10, ";/": 53, ";\\": -21, ";_": 10, ":7": 4, ":?": -10, ":'": 10, ':"': 10, ":/": 53, ":\\": -21, ":_": 10, "!1": 10, "!7": 4, "!.": 4, "!,": 4, "!'": 4, '!"': 4, "!\u201C": 4, "!\u201D": 4, "!\u2018": 4, "!\u2019": 4, "!]": 4, "!}": 4, "!*": 8, "!\u2026": 4, "?3": -15, "?4": -50, "?8": -10, "?9": 10, "?.": -50, "?,": -50, "?!": -4, "??": -29, "?\u201C": 26, "?\u201D": 26, "?\u2018": 26, "?\u2019": 26, "?[": -8, "?/": -30, "?&": -10, "?@": -4, "?*": 7, "?_": -15, "?\xBB": 10, "?\u2026": -50, "-0": 4, "-1": -21, "-2": -16, "-3": -20, "-4": 4, "-6": 4, "-7": -10, "-.": -8, "-,": -8, "-?": -40, "--": 4, "-\u2013": 4, "-\\": -65, "-@": 4, "-%": -34, "-*": -10, "-+": 4, "-~": 4, "-$": -14, "-\xAB": 4, "-\xBB": -10, "-\u2026": -8, "\u20130": 4, "\u20131": -21, "\u20132": -16, "\u20133": -20, "\u20134": 4, "\u20136": 4, "\u20137": -10, "\u2013.": -8, "\u2013,": -8, "\u2013?": -40, "\u2013-": 4, "\u2013\u2013": 4, "\u2013\\": -65, "\u2013@": 4, "\u2013%": -34, "\u2013*": -10, "\u2013+": 4, "\u2013~": 4, "\u2013$": -14, "\u2013\xAB": 4, "\u2013\xBB": -10, "\u2013\u2026": -8, "'0": 4, "'1": 44, "'2": 17, "'3": 14, "'4": -40, "'5": 4, "'6": 4, "'7": 40, "'9": 37, "'.": -55, "',": -55, "';": 10, "':": 10, "'!": 4, "'?": 27, "''": 45, "'\"": 45, "']": 13, "'}": 13, "'/": -60, "'\\": 60, "'&": -17, "'@": -15, "'%": 24, "'*": 20, "'_": -4, "'\u2026": -55, '"0': 4, '"1': 44, '"2': 17, '"3': 14, '"4': -40, '"5': 4, '"6': 4, '"7': 40, '"9': 37, '".': -55, '",': -55, '";': 10, '":': 10, '"!': 4, '"?': 27, "\"'": 45, '""': 45, '"]': 13, '"}': 13, '"/': -60, '"\\': 60, '"&': -17, '"@': -15, '"%': 24, '"*': 20, '"_': -4, '"\u2026': -55, "\u201C1": 34, "\u201C2": 7, "\u201C3": 10, "\u201C4": -34, "\u201C7": 37, "\u201C8": -5, "\u201C9": 27, "\u201C.": -21, "\u201C,": -21, "\u201C!": 4, "\u201C?": 34, "\u201C\u201C": 33, "\u201C\u201D": 33, "\u201C\u2018": 33, "\u201C\u2019": 33, "\u201C/": -47, "\u201C\\": 47, "\u201C&": -7, "\u201C%": 40, "\u201C*": 30, "\u201C$": 10, "\u201C\u2026": -21, "\u201D1": 44, "\u201D2": 20, "\u201D3": 14, "\u201D4": -58, "\u201D7": 24, "\u201D9": 10, "\u201D.": -21, "\u201D,": -21, "\u201D!": 4, "\u201D?": 34, "\u201D\u201C": 33, "\u201D\u201D": 33, "\u201D\u2018": 33, "\u201D\u2019": 33, "\u201D/": -47, "\u201D\\": 47, "\u201D&": -7, "\u201D%": 40, "\u201D*": 30, "\u201D$": 10, "\u201D\u2026": -21, "\u20181": 34, "\u20182": 7, "\u20183": 10, "\u20184": -34, "\u20187": 37, "\u20188": -5, "\u20189": 27, "\u2018.": -21, "\u2018,": -21, "\u2018!": 4, "\u2018?": 34, "\u2018\u201C": 33, "\u2018\u201D": 33, "\u2018\u2018": 33, "\u2018\u2019": 33, "\u2018/": -47, "\u2018\\": 47, "\u2018&": -7, "\u2018%": 40, "\u2018*": 30, "\u2018$": 10, "\u2018\u2026": -21, "\u20191": 44, "\u20192": 20, "\u20193": 14, "\u20194": -58, "\u20197": 24, "\u20199": 10, "\u2019.": -21, "\u2019,": -21, "\u2019!": 4, "\u2019?": 34, "\u2019\u201C": 33, "\u2019\u201D": 33, "\u2019\u2018": 33, "\u2019\u2019": 33, "\u2019/": -47, "\u2019\\": 47, "\u2019&": -7, "\u2019%": 40, "\u2019*": 30, "\u2019$": 10, "\u2019\u2026": -21, "(1": 10, "(4": -20, "(]": 13, "(}": 13, "(/": 36, "(\\": 43, "(_": 4, "[1": 23, "[2": 4, "[3": 4, "[4": -16, "[7": 20, "[!": 4, "[?": 13, "[-": -4, "[\u2013": -4, "['": 13, '["': 13, "[)": 13, "[/": 43, "[\\": 30, "[*": 4, "[+": -4, "[~": -4, "[_": 33, "[\xAB": -4, "{1": 23, "{2": 4, "{3": 4, "{4": -16, "{7": 20, "{!": 4, "{?": 13, "{-": -4, "{\u2013": -4, "{'": 13, '{"': 13, "{)": 13, "{/": 43, "{\\": 30, "{*": 4, "{+": -4, "{~": -4, "{_": 33, "{\xAB": -4, "/0": -20, "/1": 30, "/4": -64, "/6": -20, "/7": 7, "/8": -26, "/.": -94, "/,": -94, "/;": -15, "/:": -15, "/-": -71, "/\u2013": -71, "/'": 60, '/"': 60, "/\u201C": 40, "/\u201D": 47, "/\u2018": 40, "/\u2019": 47, "/)": 36, "/]": 30, "/}": 30, "//": -73, "/\\": 14, "/&": -34, "/@": -20, "/+": -71, "/~": -71, "/$": -20, "/_": -117, "/\xAB": -71, "/\xBB": -40, "/\u2026": -94, "\\0": -20, "\\1": -20, "\\2": 10, "\\3": 10, "\\4": -4, "\\5": 4, "\\6": -20, "\\7": -50, "\\.": 90, "\\,": 90, "\\;": 53, "\\:": 53, "\\?": -60, "\\'": -60, '\\"': -60, "\\\u201C": -47, "\\\u201D": -47, "\\\u2018": -47, "\\\u2019": -47, "\\)": 30, "\\]": 43, "\\}": 43, "\\/": 7, "\\\\": -73, "\\&": 14, "\\@": -20, "\\%": -10, "\\*": -132, "\\_": 140, "\\\xBB": 5, "\\\u2026": 90, "&1": -30, "&2": -13, "&3": -4, "&4": 4, "&7": -14, "&.": -4, "&,": -4, "&;": -8, "&:": -8, "&!": -13, "&?": -65, "&'": -40, '&"': -40, "&\u201C": -27, "&\u201D": -14, "&\u2018": -27, "&\u2019": -14, "&]": -13, "&}": -13, "&/": 30, "&\\": -80, "&&": -4, "&%": -40, "&*": -30, "&_": 21, "&\u2026": -4, "@1": -10, "@2": -10, "@3": -13, "@.": -20, "@,": -20, "@?": -30, "@-": 4, "@\u2013": 4, "@'": -15, '@"': -15, "@\u201C": -7, "@\u201D": -15, "@\u2018": -7, "@\u2019": -15, "@)": 7, "@]": 13, "@}": 13, "@/": -20, "@\\": -20, "@+": 4, "@~": 4, "@_": -30, "@\xAB": 4, "@\u2026": -20, "%1": -20, "%2": 10, "%3": 10, "%4": 32, "%5": 20, "%7": -14, "%8": 20, "%.": 30, "%,": 30, "%?": -54, "%-": 20, "%\u2013": 20, "%'": -24, '%"': -24, "%\u201C": -20, "%\u201D": -20, "%\u2018": -20, "%\u2019": -20, "%)": -20, "%\\": -34, "%%": -125, "%*": -50, "%+": 20, "%~": 20, "%\xAB": 20, "%\u2026": 30, "*0": 4, "*1": 24, "*2": 20, "*3": -2, "*4": -12, "*6": 4, "*7": 24, "*9": 27, "*.": -36, "*,": -36, "*!": 8, "*?": 27, "*-": -10, "*\u2013": -10, "*'": 20, '*"': 20, "*\u201C": 30, "*\u201D": 30, "*\u2018": 30, "*\u2019": 30, "*]": 4, "*}": 4, "*/": -132, "*&": -10, "*%": 30, "**": 20, "*+": -10, "*~": -10, "*$": 10, "*_": -10, "*\xAB": -10, "*\xBB": 16, "*\u2026": -36, "+0": 4, "+1": -21, "+2": -16, "+3": -20, "+4": 4, "+6": 4, "+7": -10, "+.": -8, "+,": -8, "+?": -40, "+-": 4, "+\u2013": 4, "+\\": -65, "+@": 4, "+%": -34, "+*": -10, "++": 4, "+~": 4, "+$": -14, "+\xAB": 4, "+\xBB": -10, "+\u2026": -8, "~0": 4, "~1": -21, "~2": -16, "~3": -20, "~4": 4, "~6": 4, "~7": -10, "~.": -8, "~,": -8, "~?": -40, "~-": 4, "~\u2013": 4, "~\\": -65, "~@": 4, "~%": -34, "~*": -10, "~+": 4, "~~": 4, "~$": -14, "~\xAB": 4, "~\xBB": -10, "~\u2026": -8, $1: -10, $3: -4, $4: 10, $7: -10, $9: -10, "$.": 20, "$,": 20, "$;": -5, "$:": -5, "$?": -20, "$-": 14, "$\u2013": 14, "$'": -30, '$"': -30, "$\u201C": -25, "$\u201D": -10, "$\u2018": -25, "$\u2019": -10, "$\\": -10, "$*": -20, "$+": 14, "$~": 14, $_: -20, "$\xAB": 14, "$\u2026": 20, _0: -20, _1: -7, _2: 27, _3: 24, _4: -24, _5: 10, _6: -20, _9: 10, "_.": 10, "_,": 10, "_;": 10, "_:": 10, "_?": -18, "_'": -4, '_"': -4, "_)": 4, "_]": 33, "_}": 33, "_/": 120, "_\\": -130, "_@": -30, "_%": -24, "_*": -10, _$: 20, "_\xBB": 10, "_\u2026": 10, "\xAB1": -4, "\xAB4": 4, "\xAB5": 4, "\xAB.": 4, "\xAB,": 4, "\xAB?": -10, "\xAB-": -10, "\xAB\u2013": -10, "\xAB/": 5, "\xAB\\": -54, "\xAB*": 16, "\xAB+": -10, "\xAB~": -10, "\xAB_": 10, "\xAB\xAB": -10, "\xAB\u2026": 4, "\xBB0": 4, "\xBB1": -21, "\xBB2": -16, "\xBB3": -20, "\xBB4": 4, "\xBB6": 4, "\xBB7": -10, "\xBB.": -8, "\xBB,": -8, "\xBB?": -40, "\xBB-": 4, "\xBB\u2013": 4, "\xBB\\": -65, "\xBB@": 4, "\xBB%": -34, "\xBB*": -10, "\xBB+": 4, "\xBB~": 4, "\xBB$": -14, "\xBB\xAB": 4, "\xBB\xBB": -10, "\xBB\u2026": -8, "\u20260": -13, "\u20261": -16, "\u20262": 10, "\u20263": 10, "\u20266": -13, "\u20267": -16, "\u20268": 10, "\u2026!": 4, "\u2026?": -56, "\u2026-": -8, "\u2026\u2013": -8, "\u2026'": -55, '\u2026"': -55, "\u2026\u201C": -21, "\u2026\u201D": -21, "\u2026\u2018": -21, "\u2026\u2019": -21, "\u2026/": 90, "\u2026\\": -94, "\u2026@": -20, "\u2026%": -66, "\u2026*": -36, "\u2026+": -8, "\u2026~": -8, "\u2026$": 10, "\u2026_": 10, "\u2026\xAB": -8, "\u2026\xBB": 4 } };
+
+// node_modules/fflate/esm/browser.js
+var u8 = Uint8Array;
+var u16 = Uint16Array;
+var i32 = Int32Array;
+var fleb = new u8([
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  0,
+  /* unused */
+  0,
+  0,
+  /* impossible */
+  0
+]);
+var fdeb = new u8([
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  2,
+  2,
+  3,
+  3,
+  4,
+  4,
+  5,
+  5,
+  6,
+  6,
+  7,
+  7,
+  8,
+  8,
+  9,
+  9,
+  10,
+  10,
+  11,
+  11,
+  12,
+  12,
+  13,
+  13,
+  /* unused */
+  0,
+  0
+]);
+var clim = new u8([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
+var freb = function(eb, start) {
+  var b = new u16(31);
+  for (var i2 = 0; i2 < 31; ++i2) {
+    b[i2] = start += 1 << eb[i2 - 1];
+  }
+  var r = new i32(b[30]);
+  for (var i2 = 1; i2 < 30; ++i2) {
+    for (var j = b[i2]; j < b[i2 + 1]; ++j) {
+      r[j] = j - b[i2] << 5 | i2;
+    }
+  }
+  return { b, r };
+};
+var _a = freb(fleb, 2);
+var fl = _a.b;
+var revfl = _a.r;
+fl[28] = 258, revfl[258] = 28;
+var _b = freb(fdeb, 0);
+var fd = _b.b;
+var revfd = _b.r;
+var rev = new u16(32768);
+for (i = 0; i < 32768; ++i) {
+  x = (i & 43690) >> 1 | (i & 21845) << 1;
+  x = (x & 52428) >> 2 | (x & 13107) << 2;
+  x = (x & 61680) >> 4 | (x & 3855) << 4;
+  rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
+}
+var x;
+var i;
+var hMap = (function(cd, mb, r) {
+  var s = cd.length;
+  var i2 = 0;
+  var l = new u16(mb);
+  for (; i2 < s; ++i2) {
+    if (cd[i2])
+      ++l[cd[i2] - 1];
+  }
+  var le = new u16(mb);
+  for (i2 = 1; i2 < mb; ++i2) {
+    le[i2] = le[i2 - 1] + l[i2 - 1] << 1;
+  }
+  var co;
+  if (r) {
+    co = new u16(1 << mb);
+    var rvb = 15 - mb;
+    for (i2 = 0; i2 < s; ++i2) {
+      if (cd[i2]) {
+        var sv = i2 << 4 | cd[i2];
+        var r_1 = mb - cd[i2];
+        var v = le[cd[i2] - 1]++ << r_1;
+        for (var m = v | (1 << r_1) - 1; v <= m; ++v) {
+          co[rev[v] >> rvb] = sv;
+        }
+      }
+    }
+  } else {
+    co = new u16(s);
+    for (i2 = 0; i2 < s; ++i2) {
+      if (cd[i2]) {
+        co[i2] = rev[le[cd[i2] - 1]++] >> 15 - cd[i2];
+      }
+    }
+  }
+  return co;
+});
+var flt = new u8(288);
+for (i = 0; i < 144; ++i)
+  flt[i] = 8;
+var i;
+for (i = 144; i < 256; ++i)
+  flt[i] = 9;
+var i;
+for (i = 256; i < 280; ++i)
+  flt[i] = 7;
+var i;
+for (i = 280; i < 288; ++i)
+  flt[i] = 8;
+var i;
+var fdt = new u8(32);
+for (i = 0; i < 32; ++i)
+  fdt[i] = 5;
+var i;
+var flm = /* @__PURE__ */ hMap(flt, 9, 0);
+var flrm = /* @__PURE__ */ hMap(flt, 9, 1);
+var fdm = /* @__PURE__ */ hMap(fdt, 5, 0);
+var fdrm = /* @__PURE__ */ hMap(fdt, 5, 1);
+var max = function(a) {
+  var m = a[0];
+  for (var i2 = 1; i2 < a.length; ++i2) {
+    if (a[i2] > m)
+      m = a[i2];
+  }
+  return m;
+};
+var bits = function(d, p, m) {
+  var o = p / 8 | 0;
+  return (d[o] | d[o + 1] << 8) >> (p & 7) & m;
+};
+var bits16 = function(d, p) {
+  var o = p / 8 | 0;
+  return (d[o] | d[o + 1] << 8 | d[o + 2] << 16) >> (p & 7);
+};
+var shft = function(p) {
+  return (p + 7) / 8 | 0;
+};
+var slc = function(v, s, e) {
+  if (s == null || s < 0)
+    s = 0;
+  if (e == null || e > v.length)
+    e = v.length;
+  return new u8(v.subarray(s, e));
+};
+var ec = [
+  "unexpected EOF",
+  "invalid block type",
+  "invalid length/literal",
+  "invalid distance",
+  "stream finished",
+  "no stream handler",
+  ,
+  // determined by compression function
+  "no callback",
+  "invalid UTF-8 data",
+  "extra field too long",
+  "date not in range 1980-2099",
+  "filename too long",
+  "stream finishing",
+  "invalid zip data"
+  // determined by unknown compression method
+];
+var err = function(ind, msg, nt) {
+  var e = new Error(msg || ec[ind]);
+  e.code = ind;
+  if (Error.captureStackTrace)
+    Error.captureStackTrace(e, err);
+  if (!nt)
+    throw e;
+  return e;
+};
+var inflt = function(dat, st, buf, dict) {
+  var sl = dat.length, dl = dict ? dict.length : 0;
+  if (!sl || st.f && !st.l)
+    return buf || new u8(0);
+  var noBuf = !buf;
+  var resize = noBuf || st.i != 2;
+  var noSt = st.i;
+  if (noBuf)
+    buf = new u8(sl * 3);
+  var cbuf = function(l2) {
+    var bl = buf.length;
+    if (l2 > bl) {
+      var nbuf = new u8(Math.max(bl * 2, l2));
+      nbuf.set(buf);
+      buf = nbuf;
+    }
+  };
+  var final = st.f || 0, pos = st.p || 0, bt = st.b || 0, lm = st.l, dm = st.d, lbt = st.m, dbt = st.n;
+  var tbts = sl * 8;
+  do {
+    if (!lm) {
+      final = bits(dat, pos, 1);
+      var type = bits(dat, pos + 1, 3);
+      pos += 3;
+      if (!type) {
+        var s = shft(pos) + 4, l = dat[s - 4] | dat[s - 3] << 8, t = s + l;
+        if (t > sl) {
+          if (noSt)
+            err(0);
+          break;
+        }
+        if (resize)
+          cbuf(bt + l);
+        buf.set(dat.subarray(s, t), bt);
+        st.b = bt += l, st.p = pos = t * 8, st.f = final;
+        continue;
+      } else if (type == 1)
+        lm = flrm, dm = fdrm, lbt = 9, dbt = 5;
+      else if (type == 2) {
+        var hLit = bits(dat, pos, 31) + 257, hcLen = bits(dat, pos + 10, 15) + 4;
+        var tl = hLit + bits(dat, pos + 5, 31) + 1;
+        pos += 14;
+        var ldt = new u8(tl);
+        var clt = new u8(19);
+        for (var i2 = 0; i2 < hcLen; ++i2) {
+          clt[clim[i2]] = bits(dat, pos + i2 * 3, 7);
+        }
+        pos += hcLen * 3;
+        var clb = max(clt), clbmsk = (1 << clb) - 1;
+        var clm = hMap(clt, clb, 1);
+        for (var i2 = 0; i2 < tl; ) {
+          var r = clm[bits(dat, pos, clbmsk)];
+          pos += r & 15;
+          var s = r >> 4;
+          if (s < 16) {
+            ldt[i2++] = s;
+          } else {
+            var c = 0, n = 0;
+            if (s == 16)
+              n = 3 + bits(dat, pos, 3), pos += 2, c = ldt[i2 - 1];
+            else if (s == 17)
+              n = 3 + bits(dat, pos, 7), pos += 3;
+            else if (s == 18)
+              n = 11 + bits(dat, pos, 127), pos += 7;
+            while (n--)
+              ldt[i2++] = c;
+          }
+        }
+        var lt = ldt.subarray(0, hLit), dt = ldt.subarray(hLit);
+        lbt = max(lt);
+        dbt = max(dt);
+        lm = hMap(lt, lbt, 1);
+        dm = hMap(dt, dbt, 1);
+      } else
+        err(1);
+      if (pos > tbts) {
+        if (noSt)
+          err(0);
+        break;
+      }
+    }
+    if (resize)
+      cbuf(bt + 131072);
+    var lms = (1 << lbt) - 1, dms = (1 << dbt) - 1;
+    var lpos = pos;
+    for (; ; lpos = pos) {
+      var c = lm[bits16(dat, pos) & lms], sym = c >> 4;
+      pos += c & 15;
+      if (pos > tbts) {
+        if (noSt)
+          err(0);
+        break;
+      }
+      if (!c)
+        err(2);
+      if (sym < 256)
+        buf[bt++] = sym;
+      else if (sym == 256) {
+        lpos = pos, lm = null;
+        break;
+      } else {
+        var add = sym - 254;
+        if (sym > 264) {
+          var i2 = sym - 257, b = fleb[i2];
+          add = bits(dat, pos, (1 << b) - 1) + fl[i2];
+          pos += b;
+        }
+        var d = dm[bits16(dat, pos) & dms], dsym = d >> 4;
+        if (!d)
+          err(3);
+        pos += d & 15;
+        var dt = fd[dsym];
+        if (dsym > 3) {
+          var b = fdeb[dsym];
+          dt += bits16(dat, pos) & (1 << b) - 1, pos += b;
+        }
+        if (pos > tbts) {
+          if (noSt)
+            err(0);
+          break;
+        }
+        if (resize)
+          cbuf(bt + 131072);
+        var end = bt + add;
+        if (bt < dt) {
+          var shift = dl - dt, dend = Math.min(dt, end);
+          if (shift + bt < 0)
+            err(3);
+          for (; bt < dend; ++bt)
+            buf[bt] = dict[shift + bt];
+        }
+        for (; bt < end; ++bt)
+          buf[bt] = buf[bt - dt];
+      }
+    }
+    st.l = lm, st.p = lpos, st.b = bt, st.f = final;
+    if (lm)
+      final = 1, st.m = lbt, st.d = dm, st.n = dbt;
+  } while (!final);
+  return bt != buf.length && noBuf ? slc(buf, 0, bt) : buf.subarray(0, bt);
+};
+var wbits = function(d, p, v) {
+  v <<= p & 7;
+  var o = p / 8 | 0;
+  d[o] |= v;
+  d[o + 1] |= v >> 8;
+};
+var wbits16 = function(d, p, v) {
+  v <<= p & 7;
+  var o = p / 8 | 0;
+  d[o] |= v;
+  d[o + 1] |= v >> 8;
+  d[o + 2] |= v >> 16;
+};
+var hTree = function(d, mb) {
+  var t = [];
+  for (var i2 = 0; i2 < d.length; ++i2) {
+    if (d[i2])
+      t.push({ s: i2, f: d[i2] });
+  }
+  var s = t.length;
+  var t2 = t.slice();
+  if (!s)
+    return { t: et, l: 0 };
+  if (s == 1) {
+    var v = new u8(t[0].s + 1);
+    v[t[0].s] = 1;
+    return { t: v, l: 1 };
+  }
+  t.sort(function(a, b) {
+    return a.f - b.f;
+  });
+  t.push({ s: -1, f: 25001 });
+  var l = t[0], r = t[1], i0 = 0, i1 = 1, i22 = 2;
+  t[0] = { s: -1, f: l.f + r.f, l, r };
+  while (i1 != s - 1) {
+    l = t[t[i0].f < t[i22].f ? i0++ : i22++];
+    r = t[i0 != i1 && t[i0].f < t[i22].f ? i0++ : i22++];
+    t[i1++] = { s: -1, f: l.f + r.f, l, r };
+  }
+  var maxSym = t2[0].s;
+  for (var i2 = 1; i2 < s; ++i2) {
+    if (t2[i2].s > maxSym)
+      maxSym = t2[i2].s;
+  }
+  var tr = new u16(maxSym + 1);
+  var mbt = ln(t[i1 - 1], tr, 0);
+  if (mbt > mb) {
+    var i2 = 0, dt = 0;
+    var lft = mbt - mb, cst = 1 << lft;
+    t2.sort(function(a, b) {
+      return tr[b.s] - tr[a.s] || a.f - b.f;
+    });
+    for (; i2 < s; ++i2) {
+      var i2_1 = t2[i2].s;
+      if (tr[i2_1] > mb) {
+        dt += cst - (1 << mbt - tr[i2_1]);
+        tr[i2_1] = mb;
+      } else
+        break;
+    }
+    dt >>= lft;
+    while (dt > 0) {
+      var i2_2 = t2[i2].s;
+      if (tr[i2_2] < mb)
+        dt -= 1 << mb - tr[i2_2]++ - 1;
+      else
+        ++i2;
+    }
+    for (; i2 >= 0 && dt; --i2) {
+      var i2_3 = t2[i2].s;
+      if (tr[i2_3] == mb) {
+        --tr[i2_3];
+        ++dt;
+      }
+    }
+    mbt = mb;
+  }
+  return { t: new u8(tr), l: mbt };
+};
+var ln = function(n, l, d) {
+  return n.s == -1 ? Math.max(ln(n.l, l, d + 1), ln(n.r, l, d + 1)) : l[n.s] = d;
+};
+var lc = function(c) {
+  var s = c.length;
+  while (s && !c[--s])
+    ;
+  var cl = new u16(++s);
+  var cli = 0, cln = c[0], cls = 1;
+  var w = function(v) {
+    cl[cli++] = v;
+  };
+  for (var i2 = 1; i2 <= s; ++i2) {
+    if (c[i2] == cln && i2 != s)
+      ++cls;
+    else {
+      if (!cln && cls > 2) {
+        for (; cls > 138; cls -= 138)
+          w(32754);
+        if (cls > 2) {
+          w(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
+          cls = 0;
+        }
+      } else if (cls > 3) {
+        w(cln), --cls;
+        for (; cls > 6; cls -= 6)
+          w(8304);
+        if (cls > 2)
+          w(cls - 3 << 5 | 8208), cls = 0;
+      }
+      while (cls--)
+        w(cln);
+      cls = 1;
+      cln = c[i2];
+    }
+  }
+  return { c: cl.subarray(0, cli), n: s };
+};
+var clen = function(cf, cl) {
+  var l = 0;
+  for (var i2 = 0; i2 < cl.length; ++i2)
+    l += cf[i2] * cl[i2];
+  return l;
+};
+var wfblk = function(out, pos, dat) {
+  var s = dat.length;
+  var o = shft(pos + 2);
+  out[o] = s & 255;
+  out[o + 1] = s >> 8;
+  out[o + 2] = out[o] ^ 255;
+  out[o + 3] = out[o + 1] ^ 255;
+  for (var i2 = 0; i2 < s; ++i2)
+    out[o + i2 + 4] = dat[i2];
+  return (o + 4 + s) * 8;
+};
+var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
+  wbits(out, p++, final);
+  ++lf[256];
+  var _a2 = hTree(lf, 15), dlt = _a2.t, mlb = _a2.l;
+  var _b2 = hTree(df, 15), ddt = _b2.t, mdb = _b2.l;
+  var _c = lc(dlt), lclt = _c.c, nlc = _c.n;
+  var _d = lc(ddt), lcdt = _d.c, ndc = _d.n;
+  var lcfreq = new u16(19);
+  for (var i2 = 0; i2 < lclt.length; ++i2)
+    ++lcfreq[lclt[i2] & 31];
+  for (var i2 = 0; i2 < lcdt.length; ++i2)
+    ++lcfreq[lcdt[i2] & 31];
+  var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
+  var nlcc = 19;
+  for (; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc)
+    ;
+  var flen = bl + 5 << 3;
+  var ftlen = clen(lf, flt) + clen(df, fdt) + eb;
+  var dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
+  if (bs >= 0 && flen <= ftlen && flen <= dtlen)
+    return wfblk(out, p, dat.subarray(bs, bs + bl));
+  var lm, ll, dm, dl;
+  wbits(out, p, 1 + (dtlen < ftlen)), p += 2;
+  if (dtlen < ftlen) {
+    lm = hMap(dlt, mlb, 0), ll = dlt, dm = hMap(ddt, mdb, 0), dl = ddt;
+    var llm = hMap(lct, mlcb, 0);
+    wbits(out, p, nlc - 257);
+    wbits(out, p + 5, ndc - 1);
+    wbits(out, p + 10, nlcc - 4);
+    p += 14;
+    for (var i2 = 0; i2 < nlcc; ++i2)
+      wbits(out, p + 3 * i2, lct[clim[i2]]);
+    p += 3 * nlcc;
+    var lcts = [lclt, lcdt];
+    for (var it = 0; it < 2; ++it) {
+      var clct = lcts[it];
+      for (var i2 = 0; i2 < clct.length; ++i2) {
+        var len = clct[i2] & 31;
+        wbits(out, p, llm[len]), p += lct[len];
+        if (len > 15)
+          wbits(out, p, clct[i2] >> 5 & 127), p += clct[i2] >> 12;
+      }
+    }
+  } else {
+    lm = flm, ll = flt, dm = fdm, dl = fdt;
+  }
+  for (var i2 = 0; i2 < li; ++i2) {
+    var sym = syms[i2];
+    if (sym > 255) {
+      var len = sym >> 18 & 31;
+      wbits16(out, p, lm[len + 257]), p += ll[len + 257];
+      if (len > 7)
+        wbits(out, p, sym >> 23 & 31), p += fleb[len];
+      var dst = sym & 31;
+      wbits16(out, p, dm[dst]), p += dl[dst];
+      if (dst > 3)
+        wbits16(out, p, sym >> 5 & 8191), p += fdeb[dst];
+    } else {
+      wbits16(out, p, lm[sym]), p += ll[sym];
+    }
+  }
+  wbits16(out, p, lm[256]);
+  return p + ll[256];
+};
+var deo = /* @__PURE__ */ new i32([65540, 131080, 131088, 131104, 262176, 1048704, 1048832, 2114560, 2117632]);
+var et = /* @__PURE__ */ new u8(0);
+var dflt = function(dat, lvl, plvl, pre, post, st) {
+  var s = st.z || dat.length;
+  var o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post);
+  var w = o.subarray(pre, o.length - post);
+  var lst = st.l;
+  var pos = (st.r || 0) & 7;
+  if (lvl) {
+    if (pos)
+      w[0] = st.r >> 3;
+    var opt = deo[lvl - 1];
+    var n = opt >> 13, c = opt & 8191;
+    var msk_1 = (1 << plvl) - 1;
+    var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
+    var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
+    var hsh = function(i3) {
+      return (dat[i3] ^ dat[i3 + 1] << bs1_1 ^ dat[i3 + 2] << bs2_1) & msk_1;
+    };
+    var syms = new i32(25e3);
+    var lf = new u16(288), df = new u16(32);
+    var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, wi = st.w || 0, bs = 0;
+    for (; i2 + 2 < s; ++i2) {
+      var hv = hsh(i2);
+      var imod = i2 & 32767, pimod = head[hv];
+      prev[imod] = pimod;
+      head[hv] = imod;
+      if (wi <= i2) {
+        var rem = s - i2;
+        if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
+          pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i2 - bs, pos);
+          li = lc_1 = eb = 0, bs = i2;
+          for (var j = 0; j < 286; ++j)
+            lf[j] = 0;
+          for (var j = 0; j < 30; ++j)
+            df[j] = 0;
+        }
+        var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
+        if (rem > 2 && hv == hsh(i2 - dif)) {
+          var maxn = Math.min(n, rem) - 1;
+          var maxd = Math.min(32767, i2);
+          var ml = Math.min(258, rem);
+          while (dif <= maxd && --ch_1 && imod != pimod) {
+            if (dat[i2 + l] == dat[i2 + l - dif]) {
+              var nl = 0;
+              for (; nl < ml && dat[i2 + nl] == dat[i2 + nl - dif]; ++nl)
+                ;
+              if (nl > l) {
+                l = nl, d = dif;
+                if (nl > maxn)
+                  break;
+                var mmd = Math.min(dif, nl - 2);
+                var md = 0;
+                for (var j = 0; j < mmd; ++j) {
+                  var ti = i2 - dif + j & 32767;
+                  var pti = prev[ti];
+                  var cd = ti - pti & 32767;
+                  if (cd > md)
+                    md = cd, pimod = ti;
+                }
+              }
+            }
+            imod = pimod, pimod = prev[imod];
+            dif += imod - pimod & 32767;
+          }
+        }
+        if (d) {
+          syms[li++] = 268435456 | revfl[l] << 18 | revfd[d];
+          var lin = revfl[l] & 31, din = revfd[d] & 31;
+          eb += fleb[lin] + fdeb[din];
+          ++lf[257 + lin];
+          ++df[din];
+          wi = i2 + l;
+          ++lc_1;
+        } else {
+          syms[li++] = dat[i2];
+          ++lf[dat[i2]];
+        }
+      }
+    }
+    for (i2 = Math.max(i2, wi); i2 < s; ++i2) {
+      syms[li++] = dat[i2];
+      ++lf[dat[i2]];
+    }
+    pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i2 - bs, pos);
+    if (!lst) {
+      st.r = pos & 7 | w[pos / 8 | 0] << 3;
+      pos -= 7;
+      st.h = head, st.p = prev, st.i = i2, st.w = wi;
+    }
+  } else {
+    for (var i2 = st.w || 0; i2 < s + lst; i2 += 65535) {
+      var e = i2 + 65535;
+      if (e >= s) {
+        w[pos / 8 | 0] = lst;
+        e = s;
+      }
+      pos = wfblk(w, pos + 1, dat.subarray(i2, e));
+    }
+    st.i = s;
+  }
+  return slc(o, 0, pre + shft(pos) + post);
+};
+var adler = function() {
+  var a = 1, b = 0;
+  return {
+    p: function(d) {
+      var n = a, m = b;
+      var l = d.length | 0;
+      for (var i2 = 0; i2 != l; ) {
+        var e = Math.min(i2 + 2655, l);
+        for (; i2 < e; ++i2)
+          m += n += d[i2];
+        n = (n & 65535) + 15 * (n >> 16), m = (m & 65535) + 15 * (m >> 16);
+      }
+      a = n, b = m;
+    },
+    d: function() {
+      a %= 65521, b %= 65521;
+      return (a & 255) << 24 | (a & 65280) << 8 | (b & 255) << 8 | b >> 8;
+    }
+  };
+};
+var dopt = function(dat, opt, pre, post, st) {
+  if (!st) {
+    st = { l: 1 };
+    if (opt.dictionary) {
+      var dict = opt.dictionary.subarray(-32768);
+      var newDat = new u8(dict.length + dat.length);
+      newDat.set(dict);
+      newDat.set(dat, dict.length);
+      dat = newDat;
+      st.w = dict.length;
+    }
+  }
+  return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st);
+};
+var wbytes = function(d, b, v) {
+  for (; v; ++b)
+    d[b] = v, v >>>= 8;
+};
+var zlh = function(c, o) {
+  var lv = o.level, fl2 = lv == 0 ? 0 : lv < 6 ? 1 : lv == 9 ? 3 : 2;
+  c[0] = 120, c[1] = fl2 << 6 | (o.dictionary && 32);
+  c[1] |= 31 - (c[0] << 8 | c[1]) % 31;
+  if (o.dictionary) {
+    var h = adler();
+    h.p(o.dictionary);
+    wbytes(c, 2, h.d());
+  }
+};
+var zls = function(d, dict) {
+  if ((d[0] & 15) != 8 || d[0] >> 4 > 7 || (d[0] << 8 | d[1]) % 31)
+    err(6, "invalid zlib data");
+  if ((d[1] >> 5 & 1) == +!dict)
+    err(6, "invalid zlib data: " + (d[1] & 32 ? "need" : "unexpected") + " dictionary");
+  return (d[1] >> 3 & 4) + 2;
+};
+function zlibSync(data, opts) {
+  if (!opts)
+    opts = {};
+  var a = adler();
+  a.p(data);
+  var d = dopt(data, opts, opts.dictionary ? 6 : 2, 4);
+  return zlh(d, opts), wbytes(d, d.length - 4, a.d()), d;
+}
+function unzlibSync(data, opts) {
+  return inflt(data.subarray(zls(data, opts && opts.dictionary), -4), { i: 2 }, opts && opts.out, opts && opts.dictionary);
+}
+var td = typeof TextDecoder != "undefined" && /* @__PURE__ */ new TextDecoder();
+var tds = 0;
+try {
+  td.decode(et, { stream: true });
+  tds = 1;
+} catch (e) {
+}
+
+// src/pngCodec.ts
+var SIG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+var CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+    t[n] = c;
+  }
+  return t;
+})();
+function crc32(buf, start = 0, end = buf.length) {
+  let c = 4294967295;
+  for (let i2 = start; i2 < end; i2++) c = CRC_TABLE[(c ^ buf[i2]) & 255] ^ c >>> 8;
+  return (c ^ 4294967295) >>> 0;
+}
+function u322(n) {
+  return new Uint8Array([n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255]);
+}
+function readU32(b, i2) {
+  return (b[i2] << 24 | b[i2 + 1] << 16 | b[i2 + 2] << 8 | b[i2 + 3]) >>> 0;
+}
+function concat3(parts) {
+  let n = 0;
+  for (const p of parts) n += p.length;
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) {
+    out.set(p, o);
+    o += p.length;
+  }
+  return out;
+}
+function chunk(type, data) {
+  const t = new TextEncoder().encode(type);
+  const body = concat3([t, data]);
+  const crc = u322(crc32(body));
+  return concat3([u322(data.length), body, crc]);
+}
+function encodePng(width, height, pixels, channels = 4) {
+  if (pixels.length !== width * height * channels) {
+    throw new Error("PNG pixel buffer size does not match width and height.");
+  }
+  const row = 1 + width * 3;
+  const raw = new Uint8Array(row * height);
+  for (let y = 0; y < height; y++) {
+    const o = y * row;
+    raw[o] = 0;
+    if (channels === 3) {
+      raw.set(pixels.subarray(y * width * 3, (y + 1) * width * 3), o + 1);
+    } else {
+      let d = o + 1;
+      let s = y * width * 4;
+      for (let x2 = 0; x2 < width; x2++) {
+        raw[d] = pixels[s];
+        raw[d + 1] = pixels[s + 1];
+        raw[d + 2] = pixels[s + 2];
+        d += 3;
+        s += 4;
+      }
+    }
+  }
+  const compressed = zlibSync(raw, { level: 6 });
+  const ihdr = new Uint8Array(13);
+  ihdr.set(u322(width), 0);
+  ihdr.set(u322(height), 4);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  return concat3([SIG, chunk("IHDR", ihdr), chunk("IDAT", compressed), chunk("IEND", new Uint8Array(0))]);
+}
+function decodePng(bytes) {
+  if (bytes.length < 8 || SIG.some((v, i3) => bytes[i3] !== v)) throw new Error("Not a PNG file.");
+  let i2 = 8;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  const idats = [];
+  while (i2 + 12 <= bytes.length) {
+    const len = readU32(bytes, i2);
+    const type = String.fromCharCode(bytes[i2 + 4], bytes[i2 + 5], bytes[i2 + 6], bytes[i2 + 7]);
+    const data = bytes.subarray(i2 + 8, i2 + 8 + len);
+    const crc = readU32(bytes, i2 + 8 + len);
+    if (crc32(bytes, i2 + 4, i2 + 8 + len) !== crc) throw new Error("PNG chunk checksum failed.");
+    if (type === "IHDR") {
+      width = readU32(data, 0);
+      height = readU32(data, 4);
+      bitDepth = data[8];
+      colorType = data[9];
+      if (bitDepth !== 8 || colorType !== 2 && colorType !== 6 || data[10] || data[11] || data[12]) {
+        throw new Error("Unsupported PNG format. Need 8-bit RGB or RGBA, no interlace.");
+      }
+    } else if (type === "IDAT") idats.push(data);
+    else if (type === "IEND") break;
+    i2 += 12 + len;
+  }
+  if (!width || !height || !idats.length) throw new Error("PNG is missing image data.");
+  const raw = unzlibSync(concat3(idats));
+  const ch = colorType === 6 ? 4 : 3;
+  const stride = width * ch;
+  const rgba = new Uint8Array(width * height * 4);
+  const prev = new Uint8Array(stride);
+  let o = 0;
+  for (let y = 0; y < height; y++) {
+    const filter = raw[o];
+    const row = raw.subarray(o + 1, o + 1 + stride);
+    o += 1 + stride;
+    const cur = unfilter(filter, row, prev, ch);
+    prev.set(cur);
+    if (ch === 4) rgba.set(cur, y * width * 4);
+    else {
+      let d = y * width * 4;
+      for (let x2 = 0; x2 < width; x2++) {
+        rgba[d] = cur[x2 * 3];
+        rgba[d + 1] = cur[x2 * 3 + 1];
+        rgba[d + 2] = cur[x2 * 3 + 2];
+        rgba[d + 3] = 255;
+        d += 4;
+      }
+    }
+  }
+  return { width, height, rgba };
+}
+function unfilter(filter, row, prev, bpp) {
+  const out = new Uint8Array(row.length);
+  if (filter === 0) {
+    out.set(row);
+    return out;
+  }
+  for (let i2 = 0; i2 < row.length; i2++) {
+    const left = i2 >= bpp ? out[i2 - bpp] : 0;
+    const up = prev[i2];
+    const upLeft = i2 >= bpp ? prev[i2 - bpp] : 0;
+    let v = row[i2];
+    if (filter === 1) v += left;
+    else if (filter === 2) v += up;
+    else if (filter === 3) v += left + up >> 1;
+    else if (filter === 4) v += paeth(left, up, upLeft);
+    else throw new Error("Unsupported PNG filter.");
+    out[i2] = v & 255;
+  }
+  return out;
+}
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+}
+
+// src/glyphRaster.ts
+var SSAA = 4;
+function flattenCmds(cmds, flatness) {
+  const contours = [];
+  let cur = null;
+  let cx = 0;
+  let cy = 0;
+  let sx = 0;
+  let sy = 0;
+  const move = (x2, y) => {
+    cur = [x2, y];
+    contours.push(cur);
+    cx = sx = x2;
+    cy = sy = y;
+  };
+  const line = (x2, y) => {
+    if (!cur) move(cx, cy);
+    cur.push(x2, y);
+    cx = x2;
+    cy = y;
+  };
+  for (const cmd of cmds) {
+    const op = cmd[0];
+    if (op === "M") move(cmd[1], cmd[2]);
+    else if (op === "L") line(cmd[1], cmd[2]);
+    else if (op === "Q") {
+      flattenQuad(cx, cy, cmd[1], cmd[2], cmd[3], cmd[4], flatness, line);
+    } else if (op === "C") {
+      flattenCubic(cx, cy, cmd[1], cmd[2], cmd[3], cmd[4], cmd[5], cmd[6], flatness, line);
+    } else if (op === "Z") {
+      if (cur && (cx !== sx || cy !== sy)) line(sx, sy);
+      cx = sx;
+      cy = sy;
+      cur = null;
+    }
+  }
+  return contours;
+}
+function flattenQuad(x0, y0, x1, y1, x2, y2, flatness, line) {
+  const dx = x0 + x2 - 2 * x1;
+  const dy = y0 + y2 - 2 * y1;
+  if (dx * dx + dy * dy <= flatness * flatness * 4) {
+    line(x2, y2);
+    return;
+  }
+  const ax = (x0 + x1) / 2, ay = (y0 + y1) / 2;
+  const bx = (x1 + x2) / 2, by = (y1 + y2) / 2;
+  const mx = (ax + bx) / 2, my = (ay + by) / 2;
+  flattenQuad(x0, y0, ax, ay, mx, my, flatness, line);
+  flattenQuad(mx, my, bx, by, x2, y2, flatness, line);
+}
+function flattenCubic(x0, y0, x1, y1, x2, y2, x3, y3, flatness, line) {
+  const dx = Math.abs(x0 + x2 - x1 - x1) + Math.abs(x1 + x3 - x2 - x2);
+  const dy = Math.abs(y0 + y2 - y1 - y1) + Math.abs(y1 + y3 - y2 - y2);
+  if (dx + dy <= flatness) {
+    line(x3, y3);
+    return;
+  }
+  const ax = (x0 + x1) / 2, ay = (y0 + y1) / 2;
+  const bx = (x1 + x2) / 2, by = (y1 + y2) / 2;
+  const cx = (x2 + x3) / 2, cy = (y2 + y3) / 2;
+  const dx1 = (ax + bx) / 2, dy1 = (ay + by) / 2;
+  const dx2 = (bx + cx) / 2, dy2 = (by + cy) / 2;
+  const mx = (dx1 + dx2) / 2, my = (dy1 + dy2) / 2;
+  flattenCubic(x0, y0, ax, ay, dx1, dy1, mx, my, flatness, line);
+  flattenCubic(mx, my, dx2, dy2, cx, cy, x3, y3, flatness, line);
+}
+function pathBBox(contours) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const c of contours) {
+    for (let i2 = 0; i2 < c.length; i2 += 2) {
+      if (c[i2] < minX) minX = c[i2];
+      if (c[i2] > maxX) maxX = c[i2];
+      if (c[i2 + 1] < minY) minY = c[i2 + 1];
+      if (c[i2 + 1] > maxY) maxY = c[i2 + 1];
+    }
+  }
+  if (!Number.isFinite(minX)) return { minX: 0, minY: 0, maxX: 0, maxY: 0 };
+  return { minX, minY, maxX, maxY };
+}
+function rasterizeGlyph(font, ch, fontSize) {
+  const g = font.glyphs[ch];
+  if (!g || !g.cmds.length) return null;
+  const scale = fontSize / font.unitsPerEm;
+  const flatness = 0.2 / SSAA;
+  const contours = flattenCmds(g.cmds, flatness / Math.max(scale, 1e-6));
+  const bbox = pathBBox(contours);
+  const pad4 = 1;
+  const minX = Math.floor(bbox.minX * scale) - pad4;
+  const maxX = Math.ceil(bbox.maxX * scale) + pad4;
+  const minY = Math.floor(-bbox.maxY * scale) - pad4;
+  const maxY = Math.ceil(-bbox.minY * scale) + pad4;
+  const w = Math.max(1, maxX - minX);
+  const h = Math.max(1, maxY - minY);
+  const sw = w * SSAA;
+  const sh = h * SSAA;
+  const cover = new Uint16Array(sw * sh);
+  const s = scale * SSAA;
+  const ox = -minX * SSAA;
+  const oy = -minY * SSAA;
+  fillNonZero(cover, sw, sh, contours, s, ox, oy);
+  const data = new Uint8Array(w * h);
+  const n = SSAA * SSAA;
+  for (let y = 0; y < h; y++) {
+    for (let x2 = 0; x2 < w; x2++) {
+      let sum = 0;
+      const by = y * SSAA;
+      const bx = x2 * SSAA;
+      for (let iy = 0; iy < SSAA; iy++) {
+        const row = (by + iy) * sw + bx;
+        for (let ix = 0; ix < SSAA; ix++) sum += cover[row + ix];
+      }
+      data[y * w + x2] = Math.round(sum * 255 / n);
+    }
+  }
+  return { w, h, originX: minX, originY: minY, data };
+}
+function fillNonZero(cover, w, h, contours, scale, ox, oy) {
+  const hits = [];
+  for (let y = 0; y < h; y++) {
+    const ly = y + 0.5;
+    hits.length = 0;
+    for (const c of contours) {
+      const n = c.length / 2;
+      if (n < 2) continue;
+      for (let i2 = 0; i2 < n; i2++) {
+        const j = i2 + 1 < n ? i2 + 1 : 0;
+        const y1 = oy - c[i2 * 2 + 1] * scale;
+        const y2 = oy - c[j * 2 + 1] * scale;
+        if (y1 === y2) continue;
+        const dy = y2 - y1;
+        const ymin = y1 < y2 ? y1 : y2;
+        const ymax = y1 < y2 ? y2 : y1;
+        if (ly < ymin || ly >= ymax) continue;
+        const x1 = ox + c[i2 * 2] * scale;
+        const x2 = ox + c[j * 2] * scale;
+        const t = (ly - y1) / dy;
+        hits.push({ x: x1 + t * (x2 - x1), wind: dy > 0 ? 1 : -1 });
+      }
+    }
+    if (!hits.length) continue;
+    hits.sort((a, b) => a.x - b.x || a.wind - b.wind);
+    let wind = 0;
+    const row = y * w;
+    for (let i2 = 0; i2 < hits.length; i2++) {
+      wind += hits[i2].wind;
+      if (wind !== 0) {
+        const x0 = Math.max(0, Math.min(w, Math.round(hits[i2].x)));
+        const x1 = Math.max(0, Math.min(w, Math.round(i2 + 1 < hits.length ? hits[i2 + 1].x : w)));
+        for (let x2 = x0; x2 < x1; x2++) cover[row + x2] = 1;
+      }
+    }
+  }
+}
+function measureText(font, text, fontSize) {
+  const scale = fontSize / font.unitsPerEm;
+  let x2 = 0;
+  let prev = "";
+  for (const ch of text) {
+    if (prev) {
+      const k = font.kern[prev + ch];
+      if (k) x2 += k * scale;
+    }
+    const g = font.glyphs[ch] || font.glyphs["?"];
+    x2 += (g ? g.adv : font.unitsPerEm) * scale;
+    prev = ch;
+  }
+  return x2;
+}
+function walkGlyphs(font, text, fontSize, fn) {
+  const scale = fontSize / font.unitsPerEm;
+  let x2 = 0;
+  let prev = "";
+  for (const ch of text) {
+    if (prev) {
+      const k = font.kern[prev + ch];
+      if (k) x2 += k * scale;
+    }
+    fn(ch, x2);
+    const g = font.glyphs[ch] || font.glyphs["?"];
+    x2 += (g ? g.adv : font.unitsPerEm) * scale;
+    prev = ch;
+  }
+}
+
+// src/tabletTemplate.ts
+var TABLET_TEMPLATE = {
+  version: "tablet-v1",
+  width: 2160,
+  height: 1e3,
+  /** Even black margin around the slab, in pixels. */
+  margin: 40,
+  minFontSize: 32,
+  maxFontSize: 110,
+  /** Line box height as a multiple of font size. Matches tablet #1 (63px at 40px type). */
+  lineHeight: 1.575,
+  /** Inset from the inner stone panel so type never touches the white border. */
+  textPad: 36,
+  fill: [242, 242, 245],
+  shadow: { dx: 0, dy: 2, color: [14, 26, 44], alpha: 0.5 }
+};
+var SLAB = {
+  width: 1022,
+  height: 453,
+  /** Inner stone panel, inside the white inlay, in texture pixels. */
+  inner: { x: 45, y: 43, w: 931, h: 366 }
+};
+var FONT = montserrat_bold_default;
+var slab = null;
+var background = null;
+var glyphCache = /* @__PURE__ */ new Map();
+function setTabletSlabPng(bytes) {
+  slab = decodePng(bytes);
+  if (slab.width !== SLAB.width || slab.height !== SLAB.height) {
+    throw new Error(`Tablet slab texture must be ${SLAB.width}\xD7${SLAB.height}.`);
+  }
+  const t = TABLET_TEMPLATE;
+  background = new Uint8Array(t.width * t.height * 3);
+  blitSlab(background, t.width, t.height, {
+    x: t.margin,
+    y: t.margin,
+    w: t.width - t.margin * 2,
+    h: t.height - t.margin * 2
+  });
+}
+function glyphAt(ch, fontSize) {
+  const key = fontSize + ":" + ch;
+  let g = glyphCache.get(key);
+  if (g === void 0) {
+    g = rasterizeGlyph(FONT, ch, fontSize);
+    glyphCache.set(key, g);
+  }
+  return g;
+}
+function normalizeProphecy(text) {
+  return text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim().toUpperCase();
+}
+function wrapProphecy(text, fontSize, maxWidth) {
+  const normalized = normalizeProphecy(text);
+  if (!normalized) return [];
+  const out = [];
+  for (const para of normalized.split("\n")) {
+    const words = para === "" ? [""] : para.split(/\s+/);
+    let line = "";
+    for (const word of words) {
+      const trial = line ? line + " " + word : word;
+      if (line && measureText(FONT, trial, fontSize) > maxWidth) {
+        out.push(line);
+        line = word;
+      } else {
+        line = trial;
+      }
+    }
+    out.push(line);
+  }
+  return out;
+}
+function lineStep(fontSize) {
+  return fontSize * TABLET_TEMPLATE.lineHeight;
+}
+function fits(lines, fontSize, boxW, boxH) {
+  if (lines.length * lineStep(fontSize) > boxH + 0.01) return false;
+  for (const line of lines) {
+    if (measureText(FONT, line, fontSize) > boxW + 0.01) return false;
+  }
+  return true;
+}
+function layoutProphecy(text) {
+  const t = TABLET_TEMPLATE;
+  const slabRect = { x: t.margin, y: t.margin, w: t.width - t.margin * 2, h: t.height - t.margin * 2 };
+  const sx = slabRect.w / SLAB.width;
+  const sy = slabRect.h / SLAB.height;
+  const textBox = {
+    x: Math.round(slabRect.x + (SLAB.inner.x + t.textPad / sx) * sx),
+    y: Math.round(slabRect.y + (SLAB.inner.y + t.textPad / sy) * sy),
+    w: Math.round((SLAB.inner.w - 2 * t.textPad / sx) * sx),
+    h: Math.round((SLAB.inner.h - 2 * t.textPad / sy) * sy)
+  };
+  const normalized = normalizeProphecy(text);
+  if (!normalized) return { fontSize: t.minFontSize, lines: [], textBox, slabRect };
+  const manual = normalized.split("\n");
+  let lo = t.minFontSize;
+  let hi = t.maxFontSize;
+  let best = 0;
+  let bestLines = manual;
+  while (lo <= hi) {
+    const mid = lo + hi >> 1;
+    if (fits(manual, mid, textBox.w, textBox.h)) {
+      best = mid;
+      bestLines = manual;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  if (!best) {
+    lo = t.minFontSize;
+    hi = t.maxFontSize;
+    best = t.minFontSize;
+    bestLines = wrapProphecy(normalized, best, textBox.w);
+    while (lo <= hi) {
+      const mid = lo + hi >> 1;
+      const lines = wrapProphecy(normalized, mid, textBox.w);
+      if (fits(lines, mid, textBox.w, textBox.h)) {
+        best = mid;
+        bestLines = lines;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+  }
+  return { fontSize: best, lines: bestLines, textBox, slabRect };
+}
+function blitSlab(dest, width, height, rect) {
+  if (!slab) throw new Error("Tablet slab texture is not loaded.");
+  const sw = slab.width;
+  const sh = slab.height;
+  const src = slab.rgba;
+  for (let y = 0; y < rect.h; y++) {
+    const dy = rect.y + y;
+    if (dy < 0 || dy >= height) continue;
+    const v = (y + 0.5) * sh / rect.h - 0.5;
+    const y0 = v < 0 ? 0 : v >= sh - 1 ? sh - 1 : Math.floor(v);
+    const y1 = y0 + 1 < sh ? y0 + 1 : y0;
+    const fy = v < 0 ? 0 : v >= sh - 1 ? 0 : v - y0;
+    for (let x2 = 0; x2 < rect.w; x2++) {
+      const dx = rect.x + x2;
+      if (dx < 0 || dx >= width) continue;
+      const u = (x2 + 0.5) * sw / rect.w - 0.5;
+      const x0 = u < 0 ? 0 : u >= sw - 1 ? sw - 1 : Math.floor(u);
+      const x1 = x0 + 1 < sw ? x0 + 1 : x0;
+      const fx = u < 0 ? 0 : u >= sw - 1 ? 0 : u - x0;
+      const i00 = (y0 * sw + x0) * 4;
+      const i10 = (y0 * sw + x1) * 4;
+      const i01 = (y1 * sw + x0) * 4;
+      const i11 = (y1 * sw + x1) * 4;
+      const r = lerp2(src[i00], src[i10], src[i01], src[i11], fx, fy);
+      const g = lerp2(src[i00 + 1], src[i10 + 1], src[i01 + 1], src[i11 + 1], fx, fy);
+      const b = lerp2(src[i00 + 2], src[i10 + 2], src[i01 + 2], src[i11 + 2], fx, fy);
+      const a = lerp2(src[i00 + 3], src[i10 + 3], src[i01 + 3], src[i11 + 3], fx, fy) / 255;
+      const di = (dy * width + dx) * 3;
+      dest[di] = Math.round(r * a);
+      dest[di + 1] = Math.round(g * a);
+      dest[di + 2] = Math.round(b * a);
+    }
+  }
+}
+function lerp2(c00, c10, c01, c11, fx, fy) {
+  const a = c00 + (c10 - c00) * fx;
+  const b = c01 + (c11 - c01) * fx;
+  return a + (b - a) * fy;
+}
+function blitCoverage(dest, width, height, cov, px, py, color, alpha, clip) {
+  const x0 = Math.round(px + cov.originX);
+  const y0 = Math.round(py + cov.originY);
+  const clipX1 = clip.x + clip.w;
+  const clipY1 = clip.y + clip.h;
+  for (let y = 0; y < cov.h; y++) {
+    const dy = y0 + y;
+    if (dy < clip.y || dy >= clipY1 || dy < 0 || dy >= height) continue;
+    for (let x2 = 0; x2 < cov.w; x2++) {
+      const c = cov.data[y * cov.w + x2];
+      if (!c) continue;
+      const dx = x0 + x2;
+      if (dx < clip.x || dx >= clipX1 || dx < 0 || dx >= width) continue;
+      const a = c / 255 * alpha;
+      if (a <= 0) continue;
+      const di = (dy * width + dx) * 3;
+      dest[di] = Math.round(dest[di] * (1 - a) + color[0] * a);
+      dest[di + 1] = Math.round(dest[di + 1] * (1 - a) + color[1] * a);
+      dest[di + 2] = Math.round(dest[di + 2] * (1 - a) + color[2] * a);
+    }
+  }
+}
+function drawText(dest, width, height, layout) {
+  const { fontSize, lines, textBox } = layout;
+  if (!lines.length) return;
+  const t = TABLET_TEMPLATE;
+  const step = lineStep(fontSize);
+  const blockH = lines.length * step;
+  const cap = FONT.capHeight / FONT.unitsPerEm * fontSize;
+  const blockTop = textBox.y + (textBox.h - blockH) / 2;
+  const clip = {
+    x: textBox.x - 4,
+    y: textBox.y - 4,
+    w: textBox.w + 8,
+    h: textBox.h + 8
+  };
+  for (let i2 = 0; i2 < lines.length; i2++) {
+    const line = lines[i2];
+    if (!line) continue;
+    const lw = measureText(FONT, line, fontSize);
+    const penX = textBox.x + (textBox.w - lw) / 2;
+    const capTop = blockTop + i2 * step + (step - cap) / 2;
+    const baseline = capTop + cap;
+    walkGlyphs(FONT, line, fontSize, (ch, x2) => {
+      const cov = glyphAt(ch, fontSize);
+      if (!cov) return;
+      blitCoverage(dest, width, height, cov, penX + x2 + t.shadow.dx, baseline + t.shadow.dy, t.shadow.color, t.shadow.alpha, clip);
+      blitCoverage(dest, width, height, cov, penX + x2, baseline, t.fill, 1, clip);
+    });
+  }
+}
+function renderTabletRgb(text) {
+  if (!slab || !background) throw new Error("Tablet slab texture is not loaded.");
+  const t = TABLET_TEMPLATE;
+  const dest = new Uint8Array(background);
+  const layout = layoutProphecy(text);
+  drawText(dest, t.width, t.height, layout);
+  return dest;
+}
+function renderTabletPng(text) {
+  const rgb = renderTabletRgb(text);
+  return encodePng(TABLET_TEMPLATE.width, TABLET_TEMPLATE.height, rgb, 3);
 }
 
 // src/walletCore.ts
@@ -20602,8 +21904,8 @@ var WalletController = class {
     const hex = "0x" + this.chainId.toString(16);
     try {
       await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] });
-    } catch (err) {
-      if (err?.code === 4902) {
+    } catch (err2) {
+      if (err2?.code === 4902) {
         try {
           await eth.request({
             method: "wallet_addEthereumChain",
@@ -20672,11 +21974,11 @@ function storage() {
     return null;
   }
 }
-function explainWalletError(err) {
-  const e = err;
+function explainWalletError(err2) {
+  const e = err2;
   if (e?.code === 4001) return "You rejected the request in your wallet. Nothing was sent.";
   if (e?.code === -32002) return "Your wallet already has a request open. Open the wallet to finish it.";
-  return e?.shortMessage || e?.message || String(err);
+  return e?.shortMessage || e?.message || String(err2);
 }
 function initWalletUi() {
   const wallet2 = new WalletController(browserProviders(), storage());
@@ -20746,18 +22048,18 @@ function showMsg(el, kind, html) {
 function gear(raw) {
   return Number(formatUnits(raw, TABLETS.gearDecimals)).toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
-function explain(err) {
-  if (err instanceof BaseError2) {
-    if (err.walk((e2) => e2 instanceof UserRejectedRequestError)) return "You rejected the request in your wallet. Nothing was sent.";
-    const reverted = err.walk((e2) => e2 instanceof ContractFunctionRevertedError);
+function explain(err2) {
+  if (err2 instanceof BaseError2) {
+    if (err2.walk((e2) => e2 instanceof UserRejectedRequestError)) return "You rejected the request in your wallet. Nothing was sent.";
+    const reverted = err2.walk((e2) => e2 instanceof ContractFunctionRevertedError);
     const name = reverted?.data?.errorName;
     if (name && TABLET_ERROR_TEXT[name]) return TABLET_ERROR_TEXT[name];
     if (name) return `The contract rejected this (${name}).`;
-    return err.shortMessage || err.message;
+    return err2.shortMessage || err2.message;
   }
-  const e = err;
+  const e = err2;
   if (e?.code === 4001) return "You rejected the request in your wallet. Nothing was sent.";
-  return e?.message || String(err);
+  return e?.message || String(err2);
 }
 async function connect() {
   return wallet.connect();
@@ -20956,24 +22258,24 @@ async function loadPublishState() {
     pub.readContract({ address: TABLETS_ADDR, abi: tabletsAbi, functionName: "tabletCount" })
   ]);
   const n = Math.min(Number(count), 500);
-  const tablets = await Promise.all(Array.from({ length: n }, (_, i) => readTablet(i + 1)));
+  const tablets = await Promise.all(Array.from({ length: n }, (_, i2) => readTablet(i2 + 1)));
   const keys = [];
   let keyScanError = null;
   if (account) {
     try {
       const owner = account;
       const minted = Number(await pub.readContract({ address: KEY_ADDR, abi: capsMindKeyViewAbi, functionName: "totalMinted" }));
-      const ids = Array.from({ length: Math.min(minted, MAX_KEY_SCAN) }, (_, i) => i + 1);
+      const ids = Array.from({ length: Math.min(minted, MAX_KEY_SCAN) }, (_, i2) => i2 + 1);
       const owners = await Promise.all(
         ids.map(
           (id) => pub.readContract({ address: KEY_ADDR, abi: capsMindKeyViewAbi, functionName: "ownerOf", args: [BigInt(id)] }).catch(() => null)
         )
       );
-      const mine = ids.filter((_, i) => owners[i] && owners[i].toLowerCase() === owner.toLowerCase());
+      const mine = ids.filter((_, i2) => owners[i2] && owners[i2].toLowerCase() === owner.toLowerCase());
       const eligible = await Promise.all(
         mine.map((id) => pub.readContract({ address: TABLETS_ADDR, abi: tabletsAbi, functionName: "isPublishEligible", args: [BigInt(id)] }))
       );
-      mine.forEach((id, i) => keys.push({ id, eligible: eligible[i] }));
+      mine.forEach((id, i2) => keys.push({ id, eligible: eligible[i2] }));
     } catch (e) {
       keyScanError = explain(e);
     }
@@ -21076,7 +22378,7 @@ async function refreshPublish() {
 }
 function fillEditFromTablet() {
   const id = Number($("editTablet")?.value || "0");
-  const t = pubState?.tablets.find((x) => x.id === id);
+  const t = pubState?.tablets.find((x2) => x2.id === id);
   if (!t) return;
   const img = $("editImageUrl");
   const desc = $("editDescription");
@@ -21262,19 +22564,19 @@ async function onUpload(file, kind = "publish") {
   try {
     showMsg(msg, "info", "Getting the image ready\u2026");
     const body = await prepareImage(file);
-    const fd = new FormData();
-    fd.set("file", body, file.name || "image");
-    fd.set("folder", "prophecies");
-    fd.set("address", uploadAuth.address);
-    fd.set("keyId", String(uploadAuth.keyId));
-    fd.set("issuedAt", String(uploadAuth.issuedAt));
-    fd.set("signature", uploadAuth.signature);
+    const fd2 = new FormData();
+    fd2.set("file", body, file.name || "image");
+    fd2.set("folder", "prophecies");
+    fd2.set("address", uploadAuth.address);
+    fd2.set("keyId", String(uploadAuth.keyId));
+    fd2.set("issuedAt", String(uploadAuth.issuedAt));
+    fd2.set("signature", uploadAuth.signature);
     const slot = uploadSlot(kind);
     if (!slot) throw new Error("Pick a tablet first.");
-    fd.set("slot", String(slot));
-    fd.set("mode", kind);
+    fd2.set("slot", String(slot));
+    fd2.set("mode", kind);
     showMsg(msg, "info", "Uploading image\u2026");
-    const res = await fetch("/api/upload", { method: "POST", body: fd });
+    const res = await fetch("/api/upload", { method: "POST", body: fd2 });
     const data = await res.json().catch(() => ({}));
     if (res.status === 403) uploadAuth = null;
     if (!res.ok || !data.url) throw new Error(data.error || `Upload failed (${res.status}).`);
@@ -21289,6 +22591,71 @@ async function onUpload(file, kind = "publish") {
     if (btn) btn.disabled = false;
     const picker = $(ids.file);
     if (picker) picker.value = "";
+  }
+}
+var templateReady = false;
+var templateTimer = 0;
+async function loadTabletTemplate() {
+  try {
+    const res = await fetch("/tablet-template/slab.png");
+    if (!res.ok) throw new Error("Could not load the tablet template.");
+    setTabletSlabPng(new Uint8Array(await res.arrayBuffer()));
+    templateReady = true;
+    refreshTemplatePreview("publish");
+    refreshTemplatePreview("edit");
+  } catch {
+    const n = $("templateNote");
+    if (n) n.textContent = "The tablet template could not be loaded. You can still upload or paste an image.";
+  }
+}
+function prophecyText(kind) {
+  return $(kind === "publish" ? "prophecyText" : "editProphecyText")?.value || "";
+}
+function refreshTemplatePreview(kind) {
+  const canvas = $(kind === "publish" ? "templatePreviewCanvas" : "editTemplatePreviewCanvas");
+  const wrap3 = $(kind === "publish" ? "templatePreview" : "editTemplatePreview");
+  const btn = $(kind === "publish" ? "useTemplateBtn" : "editUseTemplateBtn");
+  if (!canvas || !wrap3) return;
+  if (!templateReady) {
+    if (btn) btn.disabled = true;
+    return;
+  }
+  try {
+    const w = TABLET_TEMPLATE.width;
+    const h = TABLET_TEMPLATE.height;
+    const rgb = renderTabletRgb(prophecyText(kind));
+    const rgba = new Uint8ClampedArray(w * h * 4);
+    for (let i2 = 0, j = 0; i2 < rgb.length; i2 += 3, j += 4) {
+      rgba[j] = rgb[i2];
+      rgba[j + 1] = rgb[i2 + 1];
+      rgba[j + 2] = rgb[i2 + 2];
+      rgba[j + 3] = 255;
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("No canvas.");
+    ctx.putImageData(new ImageData(rgba, w, h), 0, 0);
+    wrap3.style.display = "block";
+    if (btn) btn.disabled = !prophecyText(kind).trim();
+  } catch {
+    if (btn) btn.disabled = true;
+  }
+}
+function scheduleTemplatePreview(kind) {
+  if (templateTimer) clearTimeout(templateTimer);
+  templateTimer = setTimeout(() => refreshTemplatePreview(kind), 160);
+}
+async function useTemplateImage(kind) {
+  const msg = $(kind === "publish" ? "publishMsg" : "updateMsg");
+  const text = prophecyText(kind).trim();
+  if (!text) return showMsg(msg, "bad", "Type the prophecy that goes on the tablet first.");
+  if (!templateReady) return showMsg(msg, "bad", "The tablet template is still loading. Try again in a moment.");
+  try {
+    const png = renderTabletPng(text);
+    const slot = uploadSlot(kind);
+    const file = new File([png.slice()], slot ? `prophecy-${slot}.png` : "prophecy-tablet.png", { type: "image/png" });
+    await onUpload(file, kind);
+  } catch (e) {
+    showMsg(msg, "bad", "Could not build the tablet image: " + esc(explain(e)));
   }
 }
 function bootPublish() {
@@ -21314,6 +22681,11 @@ function bootPublish() {
     const f = e.target.files?.[0];
     if (f) void onUpload(f);
   });
+  $("prophecyText")?.addEventListener("input", () => scheduleTemplatePreview("publish"));
+  $("editProphecyText")?.addEventListener("input", () => scheduleTemplatePreview("edit"));
+  $("useTemplateBtn")?.addEventListener("click", () => void useTemplateImage("publish"));
+  $("editUseTemplateBtn")?.addEventListener("click", () => void useTemplateImage("edit"));
+  void loadTabletTemplate();
 }
 function installIpfsImgFallback() {
   document.addEventListener(
