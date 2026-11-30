@@ -16,6 +16,7 @@ Folders:
   - api/
   - contracts/
   - public/
+  - rockgen/
   - scripts/
   - src/
   - test/
@@ -36,8 +37,11 @@ Folders:
 
 Root files:
   - .gitignore
+  - FACE_MAKER_CONTRACT_NEEDS.md
+  - FROZEN.md
   - GITHUB-UPLOAD.txt
   - README.md
+  - ROCKS_3D.md
 
 Notes:
 - attachments/ is listed under Must when present — Capstiller apps often keep
