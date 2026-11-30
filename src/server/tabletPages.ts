@@ -48,6 +48,9 @@ export const TABLET_STYLES = `<style>
 .msg.ok { border-color:var(--ok); color:var(--ok); }
 .msg a { color:inherit; text-decoration:underline; }
 textarea.plain, input.plain { text-transform:none; letter-spacing:0; }
+#prophecyText, #editProphecyText { min-height:140px; }
+#templatePreview, #editTemplatePreview { margin-top:12px; max-width:520px; background:#000; }
+#templatePreview canvas, #editTemplatePreview canvas { width:100%; display:block; background:#000; height:auto; }
 .split { display:grid; grid-template-columns:1.1fr .9fr; gap:16px; }
 @media (max-width:860px){ .split { grid-template-columns:1fr; } }
 h2.sec { margin:26px 0 10px; font-size:18px; }
@@ -206,7 +209,7 @@ export function publishBody(opts: { blobUpload: boolean }): string {
   <p class="note" id="uploadNote">Pick a photo from your gallery or take one. It uploads and the image link above fills in by itself. PNG, JPEG, GIF or WebP, up to 8 MB. The first upload asks your wallet for a free signature (no transaction) to prove you hold a CAPs Mind key.</p>`
     : `<p class="note">Image uploads are not switched on for this site yet, so paste an image link.</p>`;
   return `${TABLET_STYLES}
-<div class="banner"><b>Publish a prophecy tablet.</b> Connect a wallet that holds a CAPs Mind key, pick the key, add an image link (https:// or ipfs://) and the description, then sign. The tablet becomes the next tablet number and anyone can mint copies right away. Every button opens your wallet to sign. Nothing is sent until you approve it there.</div>
+<div class="banner"><b>Publish a prophecy tablet.</b> Connect a wallet that holds a CAPs Mind key, pick the key, type the prophecy to carve it on the tablet, add the description, then sign. The tablet becomes the next tablet number and anyone can mint copies right away. Every button that publishes or uploads opens your wallet to sign. Nothing is sent until you approve it there.</div>
 
 <section class="panel">
   <h2 style="margin:0 0 6px;font-size:16px">1. Wallet and key</h2>
@@ -225,12 +228,19 @@ export function publishBody(opts: { blobUpload: boolean }): string {
 
 <section class="panel" style="margin-top:16px" id="publishPanel">
   <h2 style="margin:0 0 6px;font-size:16px">2. New tablet <span class="badge" id="nextTabletNo"></span></h2>
-  <label for="imageUrl">Image (upload below, or paste a https:// or ipfs:// link)</label>
+  <label for="prophecyText">Prophecy (carved on the tablet)</label>
+  <textarea id="prophecyText" class="plain" placeholder="Type the prophecy here"></textarea>
+  <p class="note" id="templateNote">Words are uppercased automatically and sized to fit the slab. Press Enter to start a new line yourself; otherwise words wrap to fit. Every tablet uses the same stone, border and type.</p>
+  <div id="templatePreview" class="tablet-frame" style="display:none"><canvas id="templatePreviewCanvas" width="2160" height="1000" aria-label="Tablet preview"></canvas></div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" id="useTemplateBtn" class="primary" disabled>Use this tablet image</button>
+  </div>
+  <label for="imageUrl">Image link (filled in by the button above, or paste a https:// or ipfs:// link)</label>
   <input id="imageUrl" class="plain" placeholder="https://… or ipfs://…" autocomplete="off"/>
   ${upload}
   <div id="preview" style="margin-top:12px;display:none;max-width:420px" class="tablet-frame"><img id="previewImg" alt="Image preview"/></div>
-  <label for="description">Description</label>
-  <textarea id="description" class="plain" placeholder="The prophecy text" maxlength="${T.maxDescriptionBytes}"></textarea>
+  <label for="description">Description (shown on the mint page, not carved on the slab)</label>
+  <textarea id="description" class="plain" placeholder="The saying that goes with this tablet" maxlength="${T.maxDescriptionBytes}"></textarea>
   <div class="meta"><span id="descBytes">0 / ${T.maxDescriptionBytes} bytes</span><span></span></div>
   <div class="row">
     <button type="button" id="publishBtn" class="primary" disabled>Publish tablet</button>
@@ -243,11 +253,18 @@ export function publishBody(opts: { blobUpload: boolean }): string {
   <p class="note" style="margin-top:0">Changes the image and description of every copy of a tablet at once. Any wallet with an eligible CAPs Mind key can edit any tablet. Uses the key picked in step 1.</p>
   <label for="editTablet">Tablet</label>
   <select id="editTablet" disabled><option value="">No tablets onchain yet</option></select>
+  <label for="editProphecyText">New prophecy (carved on the tablet)</label>
+  <textarea id="editProphecyText" class="plain" placeholder="Type the prophecy here"></textarea>
+  <p class="note">Same template as a new tablet. Type the words, check the preview, then use the tablet image.</p>
+  <div id="editTemplatePreview" class="tablet-frame" style="display:none"><canvas id="editTemplatePreviewCanvas" width="2160" height="1000" aria-label="Tablet preview"></canvas></div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" id="editUseTemplateBtn" class="primary" disabled>Use this tablet image</button>
+  </div>
   <label for="editImageUrl">New image link (https:// or ipfs://)</label>
   <input id="editImageUrl" class="plain" placeholder="https://… or ipfs://…" autocomplete="off"/>
   ${opts.blobUpload ? `<div class="row" style="margin-top:10px"><button type="button" id="editUploadBtn" class="primary">📷 Upload new image</button><input id="editImageFile" type="file" accept="image/*" style="display:none"/></div>` : ''}
   <div id="editPreview" style="margin-top:12px;display:none;max-width:420px" class="tablet-frame"><img id="editPreviewImg" alt="Image preview"/></div>
-  <label for="editDescription">New description</label>
+  <label for="editDescription">New description (shown on the mint page)</label>
   <textarea id="editDescription" class="plain" maxlength="${T.maxDescriptionBytes}"></textarea>
   <div class="meta"><span id="editDescBytes">0 / ${T.maxDescriptionBytes} bytes</span><span></span></div>
   <div class="row">
