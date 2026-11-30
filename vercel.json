@@ -4,7 +4,7 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 30,
-      "includeFiles": "{web/*.js,public/prophecies/**,rockgen/**/*.mjs}"
+      "includeFiles": "{web/*.js,src/assets/prophecy-fallbacks/**,rockgen/**/*.mjs}"
     }
   },
   "rewrites": [

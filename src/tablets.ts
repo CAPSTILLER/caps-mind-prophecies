@@ -39,7 +39,7 @@ export type Tablet = {
 };
 
 export type PreviewProphecy = {
-  /** Preview number, also the file name under public/prophecies. */
+  /** Preview number, also the file name under /prophecies on this site. */
   n: number;
   /** Path served by this site. */
   path: string;
