@@ -17,7 +17,11 @@ export function page(
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <meta property="og:title" content="CAPs Mind Prophecies"/>
-<meta property="og:image" content="https://capsmind.gearup.wtf/og.jpg"/>
+<meta property="og:image" content="https://capsmind.gearup.wtf/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://capsmind.gearup.wtf/og-image.png"/>
 <style>
 :root {
   --bg:#07090f; --panel:#101522; --line:#243049; --text:#e8eefc; --dim:#8b9bb8;

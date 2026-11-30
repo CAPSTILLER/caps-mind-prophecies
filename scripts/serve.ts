@@ -6,7 +6,7 @@ const { app } = appFromEnv();
 // /prophecies/* is served by the app (newest pin, then bundled fallbacks).
 app.use('/uploads/*', serveStatic({ root: './public' }));
 app.use('/key/*', serveStatic({ root: './public' }));
-for (const f of ['/favicon.ico', '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest', '/og.jpg', '/gear-logo-cutout.png']) {
+for (const f of ['/favicon.ico', '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest', '/og.jpg', '/og-image.png', '/gear-logo-cutout.png']) {
   app.use(f, serveStatic({ root: './public' }));
 }
 
