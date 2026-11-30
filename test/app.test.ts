@@ -316,4 +316,29 @@ describe('clean tablet image links', () => {
     expect((await app.request('http://x/prophecies/..%2Fx.jpg')).status).toBe(404);
     expect((await app.request('http://x/prophecies/1.png')).headers.get('content-type')).toBe('image/png');
   });
+  it('serves a newer Pinata pin for /prophecies/1.png instead of the bundled original', async () => {
+    clearSlotCache();
+    const prev = process.env.PINATA_JWT;
+    process.env.PINATA_JWT = 'test-jwt';
+    const pinCid = 'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi';
+    try {
+      const fake = (async (u: string) => {
+        if (u.includes('api.pinata.cloud')) {
+          return new Response(JSON.stringify({ data: { files: [
+            { name: 'prophecy-1.png', cid: pinCid, created_at: '2026-11-30' },
+          ] } }), { status: 200 });
+        }
+        expect(u).toContain(pinCid);
+        return new Response(new Uint8Array([9, 9, 9]), { status: 200, headers: { 'content-type': 'image/png' } });
+      }) as unknown as typeof fetch;
+      const { app } = createApp(cfg, stubReader([]), async () => null, fake);
+      const res = await app.request('http://x/prophecies/1.png');
+      expect(res.status).toBe(200);
+      expect(new Uint8Array(await res.arrayBuffer())).toEqual(new Uint8Array([9, 9, 9]));
+    } finally {
+      if (prev === undefined) delete process.env.PINATA_JWT;
+      else process.env.PINATA_JWT = prev;
+      clearSlotCache();
+    }
+  });
 });

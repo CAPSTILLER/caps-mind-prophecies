@@ -95,29 +95,32 @@ export function createApp(
   });
 
   /**
-   * Clean tablet image links: /prophecies/<n>.<ext>. Static files (1.png, 2.png) are served by Vercel
-   * before this runs; anything else is the newest Pinata pin named prophecy-<n>.<ext>.
+   * Clean tablet image links: /prophecies/<n>.<ext>. The newest Pinata pin named
+   * prophecy-<n>.<ext> wins. Bundled fallbacks of the original #1 and #2 art are used
+   * only when no pin exists. Those files used to live in public/prophecies, which made
+   * Vercel serve the old images and ignore later uploads of the same slot.
    * Short cache because an edit can re-upload the same slot.
    */
   app.get('/prophecies/:file', async (c) => {
     const file = c.req.param('file');
     if (!/^[1-9][0-9]{0,6}\.(png|jpg|gif|webp)$/.test(file)) return c.text('not found', 404);
-    try {
-      const buf = await readFile(path.join(process.cwd(), 'public', 'prophecies', file));
-      const type = file.endsWith('.png') ? 'image/png' : file.endsWith('.gif') ? 'image/gif' : file.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
-      return c.body(buf, 200, { 'Content-Type': type, 'Cache-Control': 'public, max-age=3600' });
-    } catch {
-      /* not a static file */
-    }
-    const cid = await resolveSlot('prophecy-' + file).catch(() => null);
-    if (!cid) {
+    const pinCache = 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400';
+    const cid = await resolveSlot('prophecy-' + file, process.env, fetchImpl).catch(() => null);
+    if (cid) {
+      const res = await proxyIpfs(cid, pinCache);
+      if (res) return res;
       c.header('Cache-Control', 'no-store');
-      return c.text('no image for this tablet yet', 404);
+      return c.text('image not reachable on IPFS gateways right now', 504);
     }
-    const res = await proxyIpfs(cid, 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400');
-    if (res) return res;
+    try {
+      const buf = await readFile(path.join(process.cwd(), 'src', 'assets', 'prophecy-fallbacks', file));
+      const type = file.endsWith('.png') ? 'image/png' : file.endsWith('.gif') ? 'image/gif' : file.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+      return c.body(buf, 200, { 'Content-Type': type, 'Cache-Control': pinCache });
+    } catch {
+      /* no bundled original for this slot */
+    }
     c.header('Cache-Control', 'no-store');
-    return c.text('image not reachable on IPFS gateways right now', 504);
+    return c.text('no image for this tablet yet', 404);
   });
 
   /** Which storage the server sees (no secrets), to debug Vercel env setup. */
