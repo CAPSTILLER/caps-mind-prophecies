@@ -1,35 +1,34 @@
 /**
- * Deterministic Prophecy Tablet renderer (tablet-v1).
+ * Deterministic Prophecy Tablet renderer (tablet-v2).
  * Same prophecy text always produces the same PNG bytes.
- * Load the slab texture with setTabletSlabPng() before rendering.
+ * The background is Cap's blank template, used at its native size with no restyle.
+ * Load it with setTabletSlabPng() before rendering.
  */
 import fontData from './assets/tablet/montserrat-bold.json' with { type: 'json' };
 import { decodePng, encodePng, type DecodedPng } from './pngCodec.js';
 import { measureText, rasterizeGlyph, walkGlyphs, type Coverage, type FontFile } from './glyphRaster.js';
 
 export const TABLET_TEMPLATE = {
-  version: 'tablet-v1',
-  width: 2160,
-  height: 1000,
-  /** Even black margin around the slab, in pixels. */
-  margin: 40,
+  version: 'tablet-v2',
+  /** Native size of Cap's blank template (src/assets/tablet/slab.png). */
+  width: 1742,
+  height: 1299,
   minFontSize: 32,
   maxFontSize: 110,
   /** Line box height as a multiple of font size. Matches tablet #1 (63px at 40px type). */
   lineHeight: 1.575,
   /** Inset from the inner stone panel so type never touches the white border. */
-  textPad: 36,
+  textPad: 40,
   fill: [242, 242, 245] as const,
   shadow: { dx: 0, dy: 2, color: [14, 26, 44] as const, alpha: 0.5 },
 } as const;
 
-/** Slab texture measurements, in pixels of src/assets/tablet/slab.png (derived from tablet #1). */
-const SLAB = {
-  width: 1022,
-  height: 453,
-  /** Inner stone panel, inside the white inlay, in texture pixels. */
-  inner: { x: 45, y: 43, w: 931, h: 366 },
-} as const;
+/**
+ * Inner stone panel, inside the white inlay, in canvas pixels of Cap's blank.
+ * Measured from the first fully-blue pixels after the border's AA fringe:
+ * x 190–1553, y 362–912 (inclusive).
+ */
+const INNER = { x: 190, y: 362, w: 1364, h: 551 } as const;
 
 const FONT = fontData as unknown as FontFile;
 
@@ -40,17 +39,18 @@ const glyphCache = new Map<string, Coverage | null>();
 /** Decode and cache the slab PNG. Call once before rendering (Node or browser). */
 export function setTabletSlabPng(bytes: Uint8Array): void {
   slab = decodePng(bytes);
-  if (slab.width !== SLAB.width || slab.height !== SLAB.height) {
-    throw new Error(`Tablet slab texture must be ${SLAB.width}×${SLAB.height}.`);
-  }
   const t = TABLET_TEMPLATE;
+  if (slab.width !== t.width || slab.height !== t.height) {
+    throw new Error(`Tablet template must be ${t.width}×${t.height}.`);
+  }
+  // Copy the blank 1:1 onto the canvas. No scale, crop or restyle.
   background = new Uint8Array(t.width * t.height * 3);
-  blitSlab(background, t.width, t.height, {
-    x: t.margin,
-    y: t.margin,
-    w: t.width - t.margin * 2,
-    h: t.height - t.margin * 2,
-  });
+  const src = slab.rgba;
+  for (let i = 0, j = 0; i < src.length; i += 4, j += 3) {
+    background[j] = src[i];
+    background[j + 1] = src[i + 1];
+    background[j + 2] = src[i + 2];
+  }
 }
 
 export function tabletSlabReady(): boolean {
@@ -118,14 +118,12 @@ export type TabletLayout = {
 
 export function layoutProphecy(text: string): TabletLayout {
   const t = TABLET_TEMPLATE;
-  const slabRect = { x: t.margin, y: t.margin, w: t.width - t.margin * 2, h: t.height - t.margin * 2 };
-  const sx = slabRect.w / SLAB.width;
-  const sy = slabRect.h / SLAB.height;
+  const slabRect = { x: 0, y: 0, w: t.width, h: t.height };
   const textBox = {
-    x: Math.round(slabRect.x + (SLAB.inner.x + t.textPad / sx) * sx),
-    y: Math.round(slabRect.y + (SLAB.inner.y + t.textPad / sy) * sy),
-    w: Math.round((SLAB.inner.w - (2 * t.textPad) / sx) * sx),
-    h: Math.round((SLAB.inner.h - (2 * t.textPad) / sy) * sy),
+    x: INNER.x + t.textPad,
+    y: INNER.y + t.textPad,
+    w: INNER.w - 2 * t.textPad,
+    h: INNER.h - 2 * t.textPad,
   };
   const normalized = normalizeProphecy(text);
   if (!normalized) return { fontSize: t.minFontSize, lines: [], textBox, slabRect };
@@ -164,47 +162,6 @@ export function layoutProphecy(text: string): TabletLayout {
     }
   }
   return { fontSize: best, lines: bestLines, textBox, slabRect };
-}
-
-function blitSlab(dest: Uint8Array, width: number, height: number, rect: { x: number; y: number; w: number; h: number }) {
-  if (!slab) throw new Error('Tablet slab texture is not loaded.');
-  const sw = slab.width;
-  const sh = slab.height;
-  const src = slab.rgba;
-  for (let y = 0; y < rect.h; y++) {
-    const dy = rect.y + y;
-    if (dy < 0 || dy >= height) continue;
-    const v = (y + 0.5) * sh / rect.h - 0.5;
-    const y0 = v < 0 ? 0 : v >= sh - 1 ? sh - 1 : Math.floor(v);
-    const y1 = y0 + 1 < sh ? y0 + 1 : y0;
-    const fy = v < 0 ? 0 : v >= sh - 1 ? 0 : v - y0;
-    for (let x = 0; x < rect.w; x++) {
-      const dx = rect.x + x;
-      if (dx < 0 || dx >= width) continue;
-      const u = (x + 0.5) * sw / rect.w - 0.5;
-      const x0 = u < 0 ? 0 : u >= sw - 1 ? sw - 1 : Math.floor(u);
-      const x1 = x0 + 1 < sw ? x0 + 1 : x0;
-      const fx = u < 0 ? 0 : u >= sw - 1 ? 0 : u - x0;
-      const i00 = (y0 * sw + x0) * 4;
-      const i10 = (y0 * sw + x1) * 4;
-      const i01 = (y1 * sw + x0) * 4;
-      const i11 = (y1 * sw + x1) * 4;
-      const r = lerp2(src[i00], src[i10], src[i01], src[i11], fx, fy);
-      const g = lerp2(src[i00 + 1], src[i10 + 1], src[i01 + 1], src[i11 + 1], fx, fy);
-      const b = lerp2(src[i00 + 2], src[i10 + 2], src[i01 + 2], src[i11 + 2], fx, fy);
-      const a = lerp2(src[i00 + 3], src[i10 + 3], src[i01 + 3], src[i11 + 3], fx, fy) / 255;
-      const di = (dy * width + dx) * 3;
-      dest[di] = Math.round(r * a);
-      dest[di + 1] = Math.round(g * a);
-      dest[di + 2] = Math.round(b * a);
-    }
-  }
-}
-
-function lerp2(c00: number, c10: number, c01: number, c11: number, fx: number, fy: number): number {
-  const a = c00 + (c10 - c00) * fx;
-  const b = c01 + (c11 - c01) * fx;
-  return a + (b - a) * fy;
 }
 
 function blitCoverage(
@@ -269,13 +226,13 @@ function drawText(dest: Uint8Array, width: number, height: number, layout: Table
 export function renderTabletRgb(text: string): Uint8Array {
   if (!slab || !background) throw new Error('Tablet slab texture is not loaded.');
   const t = TABLET_TEMPLATE;
-  const dest = new Uint8Array(background); // copy the pre-scaled slab on black
+  const dest = new Uint8Array(background); // copy Cap's blank 1:1
   const layout = layoutProphecy(text);
   drawText(dest, t.width, t.height, layout);
   return dest;
 }
 
-/** Render a deterministic tablet-v1 PNG. */
+/** Render a deterministic tablet-v2 PNG. */
 export function renderTabletPng(text: string): Uint8Array {
   const rgb = renderTabletRgb(text);
   return encodePng(TABLET_TEMPLATE.width, TABLET_TEMPLATE.height, rgb, 3);

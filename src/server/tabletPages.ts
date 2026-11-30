@@ -231,7 +231,7 @@ export function publishBody(opts: { blobUpload: boolean }): string {
   <label for="prophecyText">Prophecy (carved on the tablet)</label>
   <textarea id="prophecyText" class="plain" placeholder="Type the prophecy here"></textarea>
   <p class="note" id="templateNote">Words are uppercased automatically and sized to fit the slab. Press Enter to start a new line yourself; otherwise words wrap to fit. Every tablet uses the same stone, border and type.</p>
-  <div id="templatePreview" class="tablet-frame" style="display:none"><canvas id="templatePreviewCanvas" width="2160" height="1000" aria-label="Tablet preview"></canvas></div>
+  <div id="templatePreview" class="tablet-frame" style="display:none"><canvas id="templatePreviewCanvas" width="1742" height="1299" aria-label="Tablet preview"></canvas></div>
   <div class="row" style="margin-top:10px">
     <button type="button" id="useTemplateBtn" class="primary" disabled>Use this tablet image</button>
   </div>
@@ -256,7 +256,7 @@ export function publishBody(opts: { blobUpload: boolean }): string {
   <label for="editProphecyText">New prophecy (carved on the tablet)</label>
   <textarea id="editProphecyText" class="plain" placeholder="Type the prophecy here"></textarea>
   <p class="note">Same template as a new tablet. Type the words, check the preview, then use the tablet image.</p>
-  <div id="editTemplatePreview" class="tablet-frame" style="display:none"><canvas id="editTemplatePreviewCanvas" width="2160" height="1000" aria-label="Tablet preview"></canvas></div>
+  <div id="editTemplatePreview" class="tablet-frame" style="display:none"><canvas id="editTemplatePreviewCanvas" width="1742" height="1299" aria-label="Tablet preview"></canvas></div>
   <div class="row" style="margin-top:10px">
     <button type="button" id="editUseTemplateBtn" class="primary" disabled>Use this tablet image</button>
   </div>

@@ -62,8 +62,10 @@ describe('tablet template', () => {
     const img = decodePng(a);
     expect(img.width).toBe(TABLET_TEMPLATE.width);
     expect(img.height).toBe(TABLET_TEMPLATE.height);
-    // Corners are the black margin.
+    // Corners are the black margin of Cap's blank.
     expect([...img.rgba.slice(0, 4)]).toEqual([0, 0, 0, 255]);
+    expect(TABLET_TEMPLATE.version).toBe('tablet-v2');
+    expect(a.length).toBeLessThan(4 * 1024 * 1024);
   }, 30_000);
 
   it('different prophecy text produces a different image', () => {
