@@ -21504,43 +21504,37 @@ function walkGlyphs(font, text, fontSize, fn) {
 
 // src/tabletTemplate.ts
 var TABLET_TEMPLATE = {
-  version: "tablet-v1",
-  width: 2160,
-  height: 1e3,
-  /** Even black margin around the slab, in pixels. */
-  margin: 40,
+  version: "tablet-v2",
+  /** Native size of Cap's blank template (src/assets/tablet/slab.png). */
+  width: 1742,
+  height: 1299,
   minFontSize: 32,
   maxFontSize: 110,
   /** Line box height as a multiple of font size. Matches tablet #1 (63px at 40px type). */
   lineHeight: 1.575,
   /** Inset from the inner stone panel so type never touches the white border. */
-  textPad: 36,
+  textPad: 40,
   fill: [242, 242, 245],
   shadow: { dx: 0, dy: 2, color: [14, 26, 44], alpha: 0.5 }
 };
-var SLAB = {
-  width: 1022,
-  height: 453,
-  /** Inner stone panel, inside the white inlay, in texture pixels. */
-  inner: { x: 45, y: 43, w: 931, h: 366 }
-};
+var INNER = { x: 190, y: 362, w: 1364, h: 551 };
 var FONT = montserrat_bold_default;
 var slab = null;
 var background = null;
 var glyphCache = /* @__PURE__ */ new Map();
 function setTabletSlabPng(bytes) {
   slab = decodePng(bytes);
-  if (slab.width !== SLAB.width || slab.height !== SLAB.height) {
-    throw new Error(`Tablet slab texture must be ${SLAB.width}\xD7${SLAB.height}.`);
-  }
   const t = TABLET_TEMPLATE;
+  if (slab.width !== t.width || slab.height !== t.height) {
+    throw new Error(`Tablet template must be ${t.width}\xD7${t.height}.`);
+  }
   background = new Uint8Array(t.width * t.height * 3);
-  blitSlab(background, t.width, t.height, {
-    x: t.margin,
-    y: t.margin,
-    w: t.width - t.margin * 2,
-    h: t.height - t.margin * 2
-  });
+  const src = slab.rgba;
+  for (let i2 = 0, j = 0; i2 < src.length; i2 += 4, j += 3) {
+    background[j] = src[i2];
+    background[j + 1] = src[i2 + 1];
+    background[j + 2] = src[i2 + 2];
+  }
 }
 function glyphAt(ch, fontSize) {
   const key = fontSize + ":" + ch;
@@ -21586,14 +21580,12 @@ function fits(lines, fontSize, boxW, boxH) {
 }
 function layoutProphecy(text) {
   const t = TABLET_TEMPLATE;
-  const slabRect = { x: t.margin, y: t.margin, w: t.width - t.margin * 2, h: t.height - t.margin * 2 };
-  const sx = slabRect.w / SLAB.width;
-  const sy = slabRect.h / SLAB.height;
+  const slabRect = { x: 0, y: 0, w: t.width, h: t.height };
   const textBox = {
-    x: Math.round(slabRect.x + (SLAB.inner.x + t.textPad / sx) * sx),
-    y: Math.round(slabRect.y + (SLAB.inner.y + t.textPad / sy) * sy),
-    w: Math.round((SLAB.inner.w - 2 * t.textPad / sx) * sx),
-    h: Math.round((SLAB.inner.h - 2 * t.textPad / sy) * sy)
+    x: INNER.x + t.textPad,
+    y: INNER.y + t.textPad,
+    w: INNER.w - 2 * t.textPad,
+    h: INNER.h - 2 * t.textPad
   };
   const normalized = normalizeProphecy(text);
   if (!normalized) return { fontSize: t.minFontSize, lines: [], textBox, slabRect };
@@ -21630,45 +21622,6 @@ function layoutProphecy(text) {
     }
   }
   return { fontSize: best, lines: bestLines, textBox, slabRect };
-}
-function blitSlab(dest, width, height, rect) {
-  if (!slab) throw new Error("Tablet slab texture is not loaded.");
-  const sw = slab.width;
-  const sh = slab.height;
-  const src = slab.rgba;
-  for (let y = 0; y < rect.h; y++) {
-    const dy = rect.y + y;
-    if (dy < 0 || dy >= height) continue;
-    const v = (y + 0.5) * sh / rect.h - 0.5;
-    const y0 = v < 0 ? 0 : v >= sh - 1 ? sh - 1 : Math.floor(v);
-    const y1 = y0 + 1 < sh ? y0 + 1 : y0;
-    const fy = v < 0 ? 0 : v >= sh - 1 ? 0 : v - y0;
-    for (let x2 = 0; x2 < rect.w; x2++) {
-      const dx = rect.x + x2;
-      if (dx < 0 || dx >= width) continue;
-      const u = (x2 + 0.5) * sw / rect.w - 0.5;
-      const x0 = u < 0 ? 0 : u >= sw - 1 ? sw - 1 : Math.floor(u);
-      const x1 = x0 + 1 < sw ? x0 + 1 : x0;
-      const fx = u < 0 ? 0 : u >= sw - 1 ? 0 : u - x0;
-      const i00 = (y0 * sw + x0) * 4;
-      const i10 = (y0 * sw + x1) * 4;
-      const i01 = (y1 * sw + x0) * 4;
-      const i11 = (y1 * sw + x1) * 4;
-      const r = lerp2(src[i00], src[i10], src[i01], src[i11], fx, fy);
-      const g = lerp2(src[i00 + 1], src[i10 + 1], src[i01 + 1], src[i11 + 1], fx, fy);
-      const b = lerp2(src[i00 + 2], src[i10 + 2], src[i01 + 2], src[i11 + 2], fx, fy);
-      const a = lerp2(src[i00 + 3], src[i10 + 3], src[i01 + 3], src[i11 + 3], fx, fy) / 255;
-      const di = (dy * width + dx) * 3;
-      dest[di] = Math.round(r * a);
-      dest[di + 1] = Math.round(g * a);
-      dest[di + 2] = Math.round(b * a);
-    }
-  }
-}
-function lerp2(c00, c10, c01, c11, fx, fy) {
-  const a = c00 + (c10 - c00) * fx;
-  const b = c01 + (c11 - c01) * fx;
-  return a + (b - a) * fy;
 }
 function blitCoverage(dest, width, height, cov, px, py, color, alpha, clip) {
   const x0 = Math.round(px + cov.originX);

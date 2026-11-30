@@ -1,10 +1,10 @@
-tablet-v1 assets for the prophecy tablet template.
+tablet-v2 assets for the prophecy tablet template.
 
 slab.png
-  The blue stone slab from CAPs Mind Prophecy Tablet #1, with the carved
-  text removed so every new tablet shares the same stone, white inlay
-  and framing. Size 1022×453, including a 1px AA fringe around the
-  1020×451 slab.
+  Cap's blank tablet, used exactly as supplied (lossless PNG of the
+  original 1742×1299 JPEG). Black frame, blue veined slab, white inlay.
+  The renderer does not crop, scale or restyle this image. Text is
+  drawn only inside the inner stone panel (x 190–1553, y 362–912).
 
 montserrat-bold.json
   Outline and kerning data derived from Montserrat Bold (SIL Open Font
